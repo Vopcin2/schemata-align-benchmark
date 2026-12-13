@@ -1,0 +1,262 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2896" height="996" viewBox="72 -8 2896 996" role="img" aria-label="Antigravity Token &amp; Session Telemetry Studio">
+  <title>Antigravity Token &amp; Session Telemetry Studio</title>
+  <defs>
+    <filter id="block-shadow" x="-10%" y="-10%" width="125%" height="130%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000000" flood-opacity="0.32" />
+    </filter>
+    <marker id="marker-arrow-c0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9.5 5 L 1 8.5 L 3 5 Z" fill="#94a3b8" />
+    </marker>
+    <marker id="marker-open-arrow-c0" viewBox="0 0 10 10" refX="8.8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M 1.5 1.5 L 9 5 L 1.5 8.5" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <marker id="marker-diamond-c0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M 1 5 L 5 1.5 L 9 5 L 5 8.5 Z" fill="#94a3b8" />
+    </marker>
+    <marker id="marker-circle-c0" viewBox="0 0 10 10" refX="7.8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <circle cx="5" cy="5" r="3" fill="#94a3b8" />
+    </marker>
+  </defs>
+  <rect x="72" y="-8" width="2896" height="996" fill="#0f172a" />
+  <g id="layer-groups">
+    <g data-block-id="cli_cfg" data-block-kind="group">
+      <rect x="120" y="40" width="620" height="140" rx="12" ry="12" fill="#1e293b" fill-opacity="0.48" stroke="#64748B" stroke-width="1.5" stroke-dasharray="7 5" />
+      <rect x="132" y="50" width="160.8" height="24" rx="6" ry="6" fill="#0f172a" stroke="#64748B" stroke-opacity="0.55" stroke-width="1" />
+      <circle cx="142" cy="62" r="3" fill="#64748B" />
+      <text x="150" y="62" dominant-baseline="central" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="11" font-weight="600" fill="#f8fafc">CLI &amp; Configuration</text>
+    </g>
+    <g data-block-id="core" data-block-kind="group">
+      <rect x="120" y="280" width="2800" height="180" rx="12" ry="12" fill="#1e293b" fill-opacity="0.48" stroke="#64748B" stroke-width="1.5" stroke-dasharray="7 5" />
+      <rect x="132" y="290" width="175.2" height="24" rx="6" ry="6" fill="#0f172a" stroke="#64748B" stroke-opacity="0.55" stroke-width="1" />
+      <circle cx="142" cy="302" r="3" fill="#64748B" />
+      <text x="150" y="302" dominant-baseline="central" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="11" font-weight="600" fill="#f8fafc">Core Telemetry Engine</text>
+    </g>
+    <g data-block-id="http_layer" data-block-kind="group">
+      <rect x="120" y="560" width="1080" height="140" rx="12" ry="12" fill="#1e293b" fill-opacity="0.48" stroke="#64748B" stroke-width="1.5" stroke-dasharray="7 5" />
+      <rect x="132" y="570" width="146.4" height="24" rx="6" ry="6" fill="#0f172a" stroke="#64748B" stroke-opacity="0.55" stroke-width="1" />
+      <circle cx="142" cy="582" r="3" fill="#64748B" />
+      <text x="150" y="582" dominant-baseline="central" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="11" font-weight="600" fill="#f8fafc">HTTP &amp; SSE Server</text>
+    </g>
+    <g data-block-id="ui" data-block-kind="group">
+      <rect x="120" y="800" width="1300" height="140" rx="12" ry="12" fill="#1e293b" fill-opacity="0.48" stroke="#64748B" stroke-width="1.5" stroke-dasharray="7 5" />
+      <rect x="132" y="810" width="160.8" height="24" rx="6" ry="6" fill="#0f172a" stroke="#64748B" stroke-opacity="0.55" stroke-width="1" />
+      <circle cx="142" cy="822" r="3" fill="#64748B" />
+      <text x="150" y="822" dominant-baseline="central" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="11" font-weight="600" fill="#f8fafc">Telemetry Studio UI</text>
+    </g>
+  </g>
+  <g id="layer-blocks">
+    <g data-block-id="cli" data-block-kind="terminal" filter="url(#block-shadow)">
+      <rect x="140" y="80" width="200" height="80" rx="40" ry="40" fill="#1e293b" stroke="#059669" stroke-width="1.75" />
+      <text x="240" y="112" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="13" font-weight="600" fill="#f8fafc">CLI Entrypoint</text>
+      <text x="240" y="130" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="10.5" font-weight="400" fill="#94a3b8">[DONE] bin/cli.mjs</text>
+    </g>
+    <g data-block-id="defaults" data-block-kind="io" filter="url(#block-shadow)">
+      <polygon points="538,80 720,80 702,160 520,160" fill="#1e293b" stroke="#059669" stroke-width="1.75" stroke-linejoin="round" />
+      <text x="620" y="112" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="13" font-weight="600" fill="#f8fafc">Config Defaults</text>
+      <text x="620" y="130" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="10.5" font-weight="400" fill="#94a3b8">[DONE] src/config/defau…</text>
+    </g>
+    <g data-block-id="budgets" data-block-kind="decision" filter="url(#block-shadow)">
+      <polygon points="270,320 400,380 270,440 140,380" fill="#1e293b" stroke="#059669" stroke-width="1.75" stroke-linejoin="round" />
+      <text x="270" y="372" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="13" font-weight="600" fill="#f8fafc">Budgets &amp; Alert Evaluator</text>
+      <text x="270" y="390" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="10.5" font-weight="400" fill="#94a3b8">[DONE] src/core/budgets.mjs</text>
+    </g>
+    <g data-block-id="analytics" data-block-kind="process" filter="url(#block-shadow)">
+      <rect x="600" y="340" width="260" height="80" rx="8" ry="8" fill="#1e293b" stroke="#334155" stroke-width="1.5" />
+      <rect x="604" y="348" width="4" height="64" rx="2" fill="#059669" />
+      <text x="733" y="372" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="13" font-weight="600" fill="#f8fafc">Analytics &amp; Query Engine</text>
+      <text x="733" y="390" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="10.5" font-weight="400" fill="#94a3b8">[DONE] src/core/analytics.mjs</text>
+    </g>
+    <g data-block-id="compare" data-block-kind="process" filter="url(#block-shadow)">
+      <rect x="1000" y="340" width="220" height="80" rx="8" ry="8" fill="#1e293b" stroke="#334155" stroke-width="1.5" />
+      <rect x="1004" y="348" width="4" height="64" rx="2" fill="#059669" />
+      <text x="1113" y="372" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="13" font-weight="600" fill="#f8fafc">A/B Group Comparator</text>
+      <text x="1113" y="390" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="10.5" font-weight="400" fill="#94a3b8">[DONE] src/core/compare.mjs</text>
+    </g>
+    <g data-block-id="exporter" data-block-kind="io" filter="url(#block-shadow)">
+      <polygon points="1378,340 1600,340 1582,420 1360,420" fill="#1e293b" stroke="#059669" stroke-width="1.75" stroke-linejoin="round" />
+      <text x="1480" y="372" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="13" font-weight="600" fill="#f8fafc">CSV, JSON &amp; MD Exporter</text>
+      <text x="1480" y="390" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="10.5" font-weight="400" fill="#94a3b8">[DONE] src/core/exporter.mjs</text>
+    </g>
+    <g data-block-id="store" data-block-kind="database" filter="url(#block-shadow)">
+      <path d="M 1820 353 L 1820 407 A 120 13 0 0 0 2060 407 L 2060 353 Z" fill="#1e293b" stroke="#059669" stroke-width="1.75" />
+      <ellipse cx="1940" cy="353" rx="120" ry="13" fill="#1e293b" stroke="#059669" stroke-width="1.75" />
+      <ellipse cx="1940" cy="353" rx="119" ry="12" fill="#059669" fill-opacity="0.14" stroke="none" />
+      <text x="1940" y="378.5" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="13" font-weight="600" fill="#f8fafc">Incremental mtime Index</text>
+      <text x="1940" y="396.5" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="10.5" font-weight="400" fill="#94a3b8">[DONE] src/core/store.mjs</text>
+    </g>
+    <g data-block-id="parser" data-block-kind="process" filter="url(#block-shadow)">
+      <rect x="2280" y="340" width="240" height="80" rx="8" ry="8" fill="#1e293b" stroke="#334155" stroke-width="1.5" />
+      <rect x="2284" y="348" width="4" height="64" rx="2" fill="#059669" />
+      <text x="2403" y="372" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="13" font-weight="600" fill="#f8fafc">JSONL Transcript Parser</text>
+      <text x="2403" y="390" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="10.5" font-weight="400" fill="#94a3b8">[DONE] src/core/parser.mjs</text>
+    </g>
+    <g data-block-id="pricing" data-block-kind="process" filter="url(#block-shadow)">
+      <rect x="2660" y="340" width="240" height="80" rx="8" ry="8" fill="#1e293b" stroke="#334155" stroke-width="1.5" />
+      <rect x="2664" y="348" width="4" height="64" rx="2" fill="#059669" />
+      <text x="2783" y="372" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="13" font-weight="600" fill="#f8fafc">Model Pricing Estimator</text>
+      <text x="2783" y="390" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="10.5" font-weight="400" fill="#94a3b8">[DONE] src/core/pricing.mjs</text>
+    </g>
+    <g data-block-id="http_server" data-block-kind="service" filter="url(#block-shadow)">
+      <rect x="140" y="600" width="220" height="80" rx="8" ry="8" fill="#1e293b" stroke="#334155" stroke-width="1.5" />
+      <rect x="148" y="604" width="204" height="4" rx="2" fill="#059669" />
+      <text x="250" y="635" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="13" font-weight="600" fill="#f8fafc">HTTP Server Factory</text>
+      <text x="250" y="653" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="10.5" font-weight="400" fill="#94a3b8">[DONE] src/server/httpServer.mjs</text>
+    </g>
+    <g data-block-id="router" data-block-kind="service" filter="url(#block-shadow)">
+      <rect x="560" y="600" width="220" height="80" rx="8" ry="8" fill="#1e293b" stroke="#334155" stroke-width="1.5" />
+      <rect x="568" y="604" width="204" height="4" rx="2" fill="#059669" />
+      <text x="670" y="635" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="13" font-weight="600" fill="#f8fafc">API &amp; Static Router</text>
+      <text x="670" y="653" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="10.5" font-weight="400" fill="#94a3b8">[DONE] src/server/router.mjs</text>
+    </g>
+    <g data-block-id="sse" data-block-kind="service" filter="url(#block-shadow)">
+      <rect x="980" y="600" width="200" height="80" rx="8" ry="8" fill="#1e293b" stroke="#334155" stroke-width="1.5" />
+      <rect x="988" y="604" width="184" height="4" rx="2" fill="#059669" />
+      <text x="1080" y="635" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="13" font-weight="600" fill="#f8fafc">SSE Broadcast Hub</text>
+      <text x="1080" y="653" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="10.5" font-weight="400" fill="#94a3b8">[DONE] src/server/sse.mjs</text>
+    </g>
+    <g data-block-id="ui_shell" data-block-kind="io" filter="url(#block-shadow)">
+      <polygon points="158,840 440,840 422,920 140,920" fill="#1e293b" stroke="#059669" stroke-width="1.75" stroke-linejoin="round" />
+      <text x="290" y="872" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="13" font-weight="600" fill="#f8fafc">Studio HTML &amp; CSS</text>
+      <text x="290" y="890" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="10.5" font-weight="400" fill="#94a3b8">[DONE] public/index.html + public/style…</text>
+    </g>
+    <g data-block-id="ui_app" data-block-kind="process" filter="url(#block-shadow)">
+      <rect x="580" y="840" width="220" height="80" rx="8" ry="8" fill="#1e293b" stroke="#334155" stroke-width="1.5" />
+      <rect x="584" y="848" width="4" height="64" rx="2" fill="#059669" />
+      <text x="693" y="872" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="13" font-weight="600" fill="#f8fafc">Studio App Controller</text>
+      <text x="693" y="890" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="10.5" font-weight="400" fill="#94a3b8">[DONE] public/js/app.mjs</text>
+    </g>
+    <g data-block-id="ui_charts" data-block-kind="process" filter="url(#block-shadow)">
+      <rect x="1060" y="840" width="340" height="80" rx="8" ry="8" fill="#1e293b" stroke="#334155" stroke-width="1.5" />
+      <rect x="1064" y="848" width="4" height="64" rx="2" fill="#059669" />
+      <text x="1233" y="872" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="13" font-weight="600" fill="#f8fafc">SVG Charts &amp; Formatters</text>
+      <text x="1233" y="890" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="10.5" font-weight="400" fill="#94a3b8">[DONE] public/js/charts.mjs + public/js/formatter…</text>
+    </g>
+  </g>
+  <g id="layer-edges">
+    <g data-edge-id="e_1">
+      <path d="M 340 120 L 520 120" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#marker-arrow-c0)" />
+      <rect x="377.8" y="109" width="104.4" height="22" rx="11" ry="11" fill="#0f172a" stroke="#334155" stroke-width="1" />
+      <text x="430" y="120" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="11" font-weight="500" fill="#e2e8f0">resolve paths</text>
+    </g>
+    <g data-edge-id="e_2">
+      <path d="M 306 160 L 306 242 Q 306 250 314 250 L 1932 250 Q 1940 250 1940 258 L 1940 340" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#marker-arrow-c0)" />
+      <rect x="1067.4" y="239" width="111.2" height="22" rx="11" ry="11" fill="#0f172a" stroke="#334155" stroke-width="1" />
+      <text x="1123" y="250" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="11" font-weight="500" fill="#e2e8f0">scan / summary</text>
+    </g>
+    <g data-edge-id="e_3">
+      <path d="M 206 160 L 206 232 Q 206 240 214 240 L 262 240 Q 270 240 270 248 L 270 320" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#marker-arrow-c0)" />
+      <rect x="209.6" y="229" width="56.8" height="22" rx="11" ry="11" fill="#0f172a" stroke="#334155" stroke-width="1" />
+      <text x="238" y="240" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="11" font-weight="500" fill="#e2e8f0">alerts</text>
+    </g>
+    <g data-edge-id="e_4">
+      <path d="M 240 160 L 240 242 Q 240 250 248 250 L 1102 250 Q 1110 250 1110 258 L 1110 340" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#marker-arrow-c0)" />
+      <rect x="619.4" y="239" width="111.2" height="22" rx="11" ry="11" fill="#0f172a" stroke="#334155" stroke-width="1" />
+      <text x="675" y="250" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="11" font-weight="500" fill="#e2e8f0">compare-groups</text>
+    </g>
+    <g data-edge-id="e_5">
+      <path d="M 274 160 L 274 242 Q 274 250 282 250 L 1472 250 Q 1480 250 1480 258 L 1480 340" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#marker-arrow-c0)" />
+      <rect x="814.6" y="239" width="124.8" height="22" rx="11" ry="11" fill="#0f172a" stroke="#334155" stroke-width="1" />
+      <text x="877" y="250" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="11" font-weight="500" fill="#e2e8f0">render MD report</text>
+    </g>
+    <g data-edge-id="e_6">
+      <path d="M 174 160 L 174 300 Q 174 308 166 308 L 136 308 Q 128 308 128 316 L 128 570 Q 128 578 136 578 L 242 578 Q 250 578 250 586 L 250 600" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#marker-arrow-c0)" />
+      <rect x="103" y="407" width="50" height="22" rx="11" ry="11" fill="#0f172a" stroke="#334155" stroke-width="1" />
+      <text x="128" y="418" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="11" font-weight="500" fill="#e2e8f0">serve</text>
+    </g>
+    <g data-edge-id="e_7">
+      <path d="M 2060 366.4 L 2163.88 366.4 Q 2170 366.4 2170 372.52 L 2170 373.88 Q 2170 380 2176.12 380 L 2280 380" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#marker-arrow-c0)" />
+      <rect x="2097.4" y="362.2" width="145.2" height="22" rx="11" ry="11" fill="#0f172a" stroke="#334155" stroke-width="1" />
+      <text x="2170" y="373.2" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="11" font-weight="500" fill="#e2e8f0">parse changed JSONL</text>
+    </g>
+    <g data-edge-id="e_8">
+      <path d="M 2060 393.6 L 2260 393.6 Q 2268 393.6 2268 385.6 L 2268 336 Q 2268 328 2276 328 L 2630 328 Q 2638 328 2638 336 L 2638 358.4 Q 2638 366.4 2646 366.4 L 2660 366.4" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#marker-arrow-c0)" />
+      <rect x="2294.2" y="317" width="104.4" height="22" rx="11" ry="11" fill="#0f172a" stroke="#334155" stroke-width="1" />
+      <text x="2346.4" y="328" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="11" font-weight="500" fill="#e2e8f0">cost per step</text>
+    </g>
+    <g data-edge-id="e_9">
+      <path d="M 860 380 L 980 380 Q 988 380 988 372 L 988 336 Q 988 328 996 328 L 1790 328 Q 1798 328 1798 336 L 1798 352 Q 1798 360 1806 360 L 1820 360" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#marker-arrow-c0)" />
+      <rect x="1277.8" y="317" width="104.4" height="22" rx="11" ry="11" fill="#0f172a" stroke="#334155" stroke-width="1" />
+      <text x="1330" y="328" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="11" font-weight="500" fill="#e2e8f0">read sessions</text>
+    </g>
+    <g data-edge-id="e_10">
+      <path d="M 400 380 L 600 380" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#marker-arrow-c0)" />
+      <rect x="437.6" y="369" width="124.8" height="22" rx="11" ry="11" fill="#0f172a" stroke="#334155" stroke-width="1" />
+      <text x="500" y="380" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="11" font-weight="500" fill="#e2e8f0">evaluate rollups</text>
+    </g>
+    <g data-edge-id="e_11">
+      <path d="M 1220 366.4 L 1340 366.4 Q 1348 366.4 1348 358.4 L 1348 336 Q 1348 328 1356 328 L 1790 328 Q 1798 328 1798 336 L 1798 372 Q 1798 380 1806 380 L 1820 380" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#marker-arrow-c0)" />
+      <rect x="1474.6" y="317" width="104.4" height="22" rx="11" ry="11" fill="#0f172a" stroke="#334155" stroke-width="1" />
+      <text x="1526.8" y="328" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="11" font-weight="500" fill="#e2e8f0">read sessions</text>
+    </g>
+    <g data-edge-id="e_12">
+      <path d="M 1220 393.6 L 1340 393.6 Q 1348 393.6 1348 401.6 L 1348 424 Q 1348 432 1356 432 L 2630 432 Q 2638 432 2638 424 L 2638 401.6 Q 2638 393.6 2646 393.6 L 2660 393.6" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#marker-arrow-c0)" />
+      <rect x="1901.4" y="421" width="77.2" height="22" rx="11" ry="11" fill="#0f172a" stroke="#334155" stroke-width="1" />
+      <text x="1940" y="432" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="11" font-weight="500" fill="#e2e8f0">round USD</text>
+    </g>
+    <g data-edge-id="e_13">
+      <path d="M 1600 380 L 1702 380 Q 1710 380 1710 388 L 1710 392 Q 1710 400 1718 400 L 1820 400" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#marker-arrow-c0)" />
+      <rect x="1640.8" y="379" width="138.4" height="22" rx="11" ry="11" fill="#0f172a" stroke="#334155" stroke-width="1" />
+      <text x="1710" y="390" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="11" font-weight="500" fill="#e2e8f0">export CSV/JSON/MD</text>
+    </g>
+    <g data-edge-id="e_14">
+      <path d="M 360 626.4 L 453.88 626.4 Q 460 626.4 460 632.52 L 460 633.88 Q 460 640 466.12 640 L 560 640" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#marker-arrow-c0)" />
+      <rect x="394.2" y="622.2" width="131.6" height="22" rx="11" ry="11" fill="#0f172a" stroke="#334155" stroke-width="1" />
+      <text x="460" y="633.2" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="11" font-weight="500" fill="#e2e8f0">dispatch requests</text>
+    </g>
+    <g data-edge-id="e_15">
+      <path d="M 360 653.6 L 540 653.6 Q 548 653.6 548 645.6 L 548 596 Q 548 588 556 588 L 950 588 Q 958 588 958 596 L 958 618.4 Q 958 626.4 966 626.4 L 980 626.4" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#marker-arrow-c0)" />
+      <rect x="600.8" y="577" width="111.2" height="22" rx="11" ry="11" fill="#0f172a" stroke="#334155" stroke-width="1" />
+      <text x="656.4" y="588" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="11" font-weight="500" fill="#e2e8f0">manage streams</text>
+    </g>
+    <g data-edge-id="e_16">
+      <path d="M 742.6 600 L 742.6 518 Q 742.6 510 750.6 510 L 1932 510 Q 1940 510 1940 502 L 1940 420" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#marker-arrow-c0)" />
+      <rect x="1272.1" y="499" width="138.4" height="22" rx="11" ry="11" fill="#0f172a" stroke="#334155" stroke-width="1" />
+      <text x="1341.3" y="510" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="11" font-weight="500" fill="#e2e8f0">sessions &amp; reindex</text>
+    </g>
+    <g data-edge-id="e_17">
+      <path d="M 632.6 600 L 632.6 518 Q 632.6 510 640.6 510 L 722 510 Q 730 510 730 502 L 730 420" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#marker-arrow-c0)" />
+      <rect x="618.9" y="499" width="124.8" height="22" rx="11" ry="11" fill="#0f172a" stroke="#334155" stroke-width="1" />
+      <text x="681.3" y="510" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="11" font-weight="500" fill="#e2e8f0">rollups &amp; filter</text>
+    </g>
+    <g data-edge-id="e_18">
+      <path d="M 597.4 600 L 597.4 528 Q 597.4 520 589.4 520 L 278 520 Q 270 520 270 512 L 270 440" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#marker-arrow-c0)" />
+      <rect x="371.3" y="509" width="124.8" height="22" rx="11" ry="11" fill="#0f172a" stroke="#334155" stroke-width="1" />
+      <text x="433.7" y="520" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="11" font-weight="500" fill="#e2e8f0">budgets &amp; alerts</text>
+    </g>
+    <g data-edge-id="e_19">
+      <path d="M 670 600 L 670 518 Q 670 510 678 510 L 1102 510 Q 1110 510 1110 502 L 1110 420" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#marker-arrow-c0)" />
+      <rect x="817.4" y="499" width="145.2" height="22" rx="11" ry="11" fill="#0f172a" stroke="#334155" stroke-width="1" />
+      <text x="890" y="510" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="11" font-weight="500" fill="#e2e8f0">POST compare/groups</text>
+    </g>
+    <g data-edge-id="e_20">
+      <path d="M 707.4 600 L 707.4 518 Q 707.4 510 715.4 510 L 1472 510 Q 1480 510 1480 502 L 1480 420" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#marker-arrow-c0)" />
+      <rect x="1034.7" y="499" width="118" height="22" rx="11" ry="11" fill="#0f172a" stroke="#334155" stroke-width="1" />
+      <text x="1093.7" y="510" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="11" font-weight="500" fill="#e2e8f0">csv / json / md</text>
+    </g>
+    <g data-edge-id="e_21">
+      <path d="M 780 640 L 873.88 640 Q 880 640 880 646.12 L 880 647.48 Q 880 653.6 886.12 653.6 L 980 653.6" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#marker-arrow-c0)" />
+      <rect x="814.2" y="635.8" width="131.6" height="22" rx="11" ry="11" fill="#0f172a" stroke="#334155" stroke-width="1" />
+      <text x="880" y="646.8" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="11" font-weight="500" fill="#e2e8f0">broadcast reindex</text>
+    </g>
+    <g data-edge-id="e_22">
+      <path d="M 632.6 680 L 632.6 752 Q 632.6 760 624.6 760 L 298 760 Q 290 760 290 768 L 290 840" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#marker-arrow-c0)" />
+      <rect x="412.5" y="749" width="97.6" height="22" rx="11" ry="11" fill="#0f172a" stroke="#334155" stroke-width="1" />
+      <text x="461.3" y="760" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="11" font-weight="500" fill="#e2e8f0">serve assets</text>
+    </g>
+    <g data-edge-id="e_23">
+      <path d="M 440 880 L 580 880" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#marker-arrow-c0)" />
+      <rect x="474.8" y="869" width="70.4" height="22" rx="11" ry="11" fill="#0f172a" stroke="#334155" stroke-width="1" />
+      <text x="510" y="880" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="11" font-weight="500" fill="#e2e8f0">load ESM</text>
+    </g>
+    <g data-edge-id="e_24">
+      <path d="M 800 880 L 1060 880" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#marker-arrow-c0)" />
+      <rect x="837" y="869" width="186" height="22" rx="11" ry="11" fill="#0f172a" stroke="#334155" stroke-width="1" />
+      <text x="930" y="880" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="11" font-weight="500" fill="#e2e8f0">render SVG + compare bars</text>
+    </g>
+    <g data-edge-id="e_25">
+      <path d="M 690 840 L 690 767.83 Q 690 760 697.83 760 L 699.57 760 Q 707.4 760 707.4 752.17 L 707.4 680" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#marker-arrow-c0)" />
+      <rect x="622.7" y="749" width="152" height="22" rx="11" ry="11" fill="#0f172a" stroke="#334155" stroke-width="1" />
+      <text x="698.7" y="760" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="11" font-weight="500" fill="#e2e8f0">REST + SSE + compare</text>
+    </g>
+  </g>
+</svg>

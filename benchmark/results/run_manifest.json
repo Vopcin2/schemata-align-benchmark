@@ -1,0 +1,65 @@
+{
+  "createdAt": "2026-12-13T13:11:00-07:00",
+  "runs": {
+    "small-control-p1": {
+      "conversationId": "7cad29f8-8ba6-4c86-89c9-53fe2f9cd4cf",
+      "dir": "F:/schemata-align-benchmark/benchmark/runs/small-control",
+      "status": "done"
+    },
+    "small-control-p2": {
+      "conversationId": "d1b8d130-14ae-465e-a68d-cc51c147df08",
+      "dir": "F:/schemata-align-benchmark/benchmark/runs/small-control",
+      "status": "done"
+    },
+    "small-schemata-p1": {
+      "conversationId": "ea3af602-ee2c-4d06-9aea-61c63b9c4817",
+      "dir": "F:/schemata-align-benchmark/benchmark/runs/small-schemata",
+      "status": "done"
+    },
+    "small-schemata-p2": {
+      "conversationId": "c20f0e89-3fc8-42df-ad30-ad5f0d3b7ec4",
+      "dir": "F:/schemata-align-benchmark/benchmark/runs/small-schemata",
+      "status": "done"
+    },
+    "medium-control-p1": {
+      "conversationId": "7282910f-1dc1-4754-bfe7-2953aafdc7e9",
+      "dir": "F:/schemata-align-benchmark/benchmark/runs/medium-control",
+      "status": "done"
+    },
+    "medium-control-p2": {
+      "conversationId": "e7a69541-957a-405d-b3c0-390695b92a46",
+      "dir": "F:/schemata-align-benchmark/benchmark/runs/medium-control",
+      "status": "done"
+    },
+    "medium-schemata-p1": {
+      "conversationId": "6ec01bc2-e7d7-4a11-ba84-29120eb64b9f",
+      "dir": "F:/schemata-align-benchmark/benchmark/runs/medium-schemata",
+      "status": "done"
+    },
+    "medium-schemata-p2": {
+      "conversationId": "3dc3d9c9-da96-4c8b-add4-b39580fafca7",
+      "dir": "F:/schemata-align-benchmark/benchmark/runs/medium-schemata",
+      "status": "done"
+    },
+    "large-control-p1": {
+      "conversationId": "c6dd8663-9d66-4908-8923-8e801ac3a1f3",
+      "dir": "F:/schemata-align-benchmark/benchmark/runs/large-control",
+      "status": "done"
+    },
+    "large-control-p2": {
+      "conversationId": "156504ab-c655-4067-83fc-6e546c0e4a43",
+      "dir": "F:/schemata-align-benchmark/benchmark/runs/large-control",
+      "status": "done"
+    },
+    "large-schemata-p1": {
+      "conversationId": "a44fb048-4238-4b57-b2f4-8cc0e5de6f24",
+      "dir": "F:/schemata-align-benchmark/benchmark/runs/large-schemata",
+      "status": "done"
+    },
+    "large-schemata-p2": {
+      "conversationId": "b1693eb0-67ec-42a9-9d6c-be07fc57152e",
+      "dir": "F:/schemata-align-benchmark/benchmark/runs/large-schemata",
+      "status": "done"
+    }
+  }
+}

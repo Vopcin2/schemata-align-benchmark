@@ -1,0 +1,12 @@
+{
+  "name": "antigravity-transcript-parser",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "bin": {
+    "transcript-parser": "./bin/cli.mjs"
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}

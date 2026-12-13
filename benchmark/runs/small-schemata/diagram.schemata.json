@@ -1,0 +1,460 @@
+{
+  "schemaVersion": 1,
+  "id": "antigravity_transcript_parser_cli",
+  "name": "Antigravity Transcript Parser CLI",
+  "updatedAt": 1797193050426,
+  "settings": {
+    "gridSize": 20,
+    "snapToGrid": true,
+    "smartGuides": true,
+    "gridStyle": "dots",
+    "defaultRouting": "orthogonal",
+    "showCrossingHalos": true,
+    "soundEffects": false,
+    "theme": "dark"
+  },
+  "blocks": [
+    {
+      "id": "cli",
+      "kind": "group",
+      "x": 120,
+      "y": 40,
+      "width": 1020,
+      "height": 140,
+      "label": "CLI Layer",
+      "accentColor": "#64748B",
+      "borderStyle": "dashed",
+      "ports": [],
+      "zIndex": 1
+    },
+    {
+      "id": "core",
+      "kind": "group",
+      "x": 120,
+      "y": 280,
+      "width": 1740,
+      "height": 140,
+      "label": "Core Pipeline",
+      "accentColor": "#64748B",
+      "borderStyle": "dashed",
+      "ports": [],
+      "zIndex": 2
+    },
+    {
+      "id": "verify",
+      "kind": "group",
+      "x": 120,
+      "y": 520,
+      "width": 240,
+      "height": 140,
+      "label": "Verification",
+      "accentColor": "#64748B",
+      "borderStyle": "dashed",
+      "ports": [],
+      "zIndex": 3
+    },
+    {
+      "id": "output-fmt",
+      "kind": "io",
+      "x": 140,
+      "y": 80,
+      "width": 200,
+      "height": 80,
+      "label": "Output Formatter",
+      "subtitle": "[DONE] src/formatter.mjs",
+      "accentColor": "#059669",
+      "borderStyle": "solid",
+      "ports": [
+        {
+          "id": "output-fmt_b1",
+          "side": "bottom",
+          "offset": 0.5,
+          "kind": "in"
+        },
+        {
+          "id": "output-fmt_r1",
+          "side": "right",
+          "offset": 0.5,
+          "kind": "out"
+        },
+        {
+          "id": "output-fmt_l_def",
+          "side": "left",
+          "offset": 0.5,
+          "kind": "in"
+        }
+      ],
+      "zIndex": 10
+    },
+    {
+      "id": "cli-entry",
+      "kind": "terminal",
+      "x": 520,
+      "y": 80,
+      "width": 200,
+      "height": 80,
+      "label": "CLI Entrypoint",
+      "subtitle": "[DONE] bin/cli.mjs",
+      "accentColor": "#059669",
+      "borderStyle": "solid",
+      "ports": [
+        {
+          "id": "cli-entry_r1",
+          "side": "right",
+          "offset": 0.5,
+          "kind": "out"
+        },
+        {
+          "id": "cli-entry_b1",
+          "side": "bottom",
+          "offset": 0.5,
+          "kind": "out"
+        },
+        {
+          "id": "cli-entry_l1",
+          "side": "left",
+          "offset": 0.33,
+          "kind": "in"
+        },
+        {
+          "id": "cli-entry_l2",
+          "side": "left",
+          "offset": 0.67,
+          "kind": "in"
+        }
+      ],
+      "zIndex": 11
+    },
+    {
+      "id": "arg-parser",
+      "kind": "process",
+      "x": 920,
+      "y": 80,
+      "width": 200,
+      "height": 80,
+      "label": "CLI Arg Parser",
+      "subtitle": "[DONE] src/args.mjs",
+      "accentColor": "#059669",
+      "borderStyle": "solid",
+      "ports": [
+        {
+          "id": "arg-parser_l1",
+          "side": "left",
+          "offset": 0.5,
+          "kind": "in"
+        },
+        {
+          "id": "arg-parser_b1",
+          "side": "bottom",
+          "offset": 0.5,
+          "kind": "out"
+        },
+        {
+          "id": "arg-parser_r_def",
+          "side": "right",
+          "offset": 0.5,
+          "kind": "out"
+        }
+      ],
+      "zIndex": 12
+    },
+    {
+      "id": "path-resolver",
+      "kind": "io",
+      "x": 140,
+      "y": 320,
+      "width": 200,
+      "height": 80,
+      "label": "Path & Dir Scanner",
+      "subtitle": "[DONE] src/resolve.mjs",
+      "accentColor": "#059669",
+      "borderStyle": "solid",
+      "ports": [
+        {
+          "id": "path-resolver_t1",
+          "side": "top",
+          "offset": 0.5,
+          "kind": "in"
+        },
+        {
+          "id": "path-resolver_r1",
+          "side": "right",
+          "offset": 0.5,
+          "kind": "out"
+        },
+        {
+          "id": "path-resolver_l_def",
+          "side": "left",
+          "offset": 0.5,
+          "kind": "in"
+        }
+      ],
+      "zIndex": 13
+    },
+    {
+      "id": "jsonl-parser",
+      "kind": "process",
+      "x": 600,
+      "y": 320,
+      "width": 240,
+      "height": 80,
+      "label": "JSONL Transcript Parser",
+      "subtitle": "[DONE] src/parser.mjs",
+      "accentColor": "#059669",
+      "borderStyle": "solid",
+      "ports": [
+        {
+          "id": "jsonl-parser_l1",
+          "side": "left",
+          "offset": 0.5,
+          "kind": "in"
+        },
+        {
+          "id": "jsonl-parser_r1",
+          "side": "right",
+          "offset": 0.5,
+          "kind": "out"
+        },
+        {
+          "id": "jsonl-parser_b1",
+          "side": "bottom",
+          "offset": 0.5,
+          "kind": "in"
+        }
+      ],
+      "zIndex": 14
+    },
+    {
+      "id": "metrics-agg",
+      "kind": "service",
+      "x": 1080,
+      "y": 320,
+      "width": 280,
+      "height": 80,
+      "label": "Metrics & Batch Aggregator",
+      "subtitle": "[DONE] src/metrics.mjs",
+      "accentColor": "#059669",
+      "borderStyle": "solid",
+      "ports": [
+        {
+          "id": "metrics-agg_l1",
+          "side": "left",
+          "offset": 0.5,
+          "kind": "in"
+        },
+        {
+          "id": "metrics-agg_r1",
+          "side": "right",
+          "offset": 0.5,
+          "kind": "out"
+        },
+        {
+          "id": "metrics-agg_t1",
+          "side": "top",
+          "offset": 0.5,
+          "kind": "out"
+        }
+      ],
+      "zIndex": 15
+    },
+    {
+      "id": "cost-calc",
+      "kind": "service",
+      "x": 1640,
+      "y": 320,
+      "width": 200,
+      "height": 80,
+      "label": "Cost Calculator",
+      "subtitle": "[DONE] src/cost.mjs",
+      "accentColor": "#059669",
+      "borderStyle": "solid",
+      "ports": [
+        {
+          "id": "cost-calc_t1",
+          "side": "top",
+          "offset": 0.5,
+          "kind": "in"
+        },
+        {
+          "id": "cost-calc_l1",
+          "side": "left",
+          "offset": 0.5,
+          "kind": "in"
+        },
+        {
+          "id": "cost-calc_r_def",
+          "side": "right",
+          "offset": 0.5,
+          "kind": "out"
+        }
+      ],
+      "zIndex": 16
+    },
+    {
+      "id": "test-suite",
+      "kind": "process",
+      "x": 140,
+      "y": 560,
+      "width": 200,
+      "height": 80,
+      "label": "Unit & CLI Tests",
+      "subtitle": "[DONE] test/transcript.test.mjs",
+      "accentColor": "#059669",
+      "borderStyle": "solid",
+      "ports": [
+        {
+          "id": "test-suite_l1",
+          "side": "left",
+          "offset": 0.5,
+          "kind": "out"
+        },
+        {
+          "id": "test-suite_t1",
+          "side": "top",
+          "offset": 0.5,
+          "kind": "out"
+        },
+        {
+          "id": "test-suite_r_def",
+          "side": "right",
+          "offset": 0.5,
+          "kind": "out"
+        }
+      ],
+      "zIndex": 17
+    }
+  ],
+  "edges": [
+    {
+      "id": "e_1",
+      "sourceBlockId": "cli-entry",
+      "sourcePortId": "cli-entry_r1",
+      "targetBlockId": "arg-parser",
+      "targetPortId": "arg-parser_l1",
+      "label": "argv + v2 flags",
+      "routing": "orthogonal",
+      "lineStyle": "solid",
+      "strokeWidth": 2,
+      "startMarker": "none",
+      "endMarker": "arrow"
+    },
+    {
+      "id": "e_2",
+      "sourceBlockId": "arg-parser",
+      "sourcePortId": "arg-parser_b1",
+      "targetBlockId": "cost-calc",
+      "targetPortId": "cost-calc_t1",
+      "label": "default rates",
+      "routing": "orthogonal",
+      "lineStyle": "solid",
+      "strokeWidth": 2,
+      "startMarker": "none",
+      "endMarker": "arrow"
+    },
+    {
+      "id": "e_3",
+      "sourceBlockId": "cli-entry",
+      "sourcePortId": "cli-entry_b1",
+      "targetBlockId": "path-resolver",
+      "targetPortId": "path-resolver_t1",
+      "label": "path | --dir brainRoot",
+      "routing": "orthogonal",
+      "lineStyle": "solid",
+      "strokeWidth": 2,
+      "startMarker": "none",
+      "endMarker": "arrow"
+    },
+    {
+      "id": "e_4",
+      "sourceBlockId": "path-resolver",
+      "sourcePortId": "path-resolver_r1",
+      "targetBlockId": "jsonl-parser",
+      "targetPortId": "jsonl-parser_l1",
+      "label": "transcript.jsonl + id(s)",
+      "routing": "orthogonal",
+      "lineStyle": "solid",
+      "strokeWidth": 2,
+      "startMarker": "none",
+      "endMarker": "arrow"
+    },
+    {
+      "id": "e_5",
+      "sourceBlockId": "jsonl-parser",
+      "sourcePortId": "jsonl-parser_r1",
+      "targetBlockId": "metrics-agg",
+      "targetPortId": "metrics-agg_l1",
+      "label": "turns + skipped_lines",
+      "routing": "orthogonal",
+      "lineStyle": "solid",
+      "strokeWidth": 2,
+      "startMarker": "none",
+      "endMarker": "arrow"
+    },
+    {
+      "id": "e_6",
+      "sourceBlockId": "metrics-agg",
+      "sourcePortId": "metrics-agg_r1",
+      "targetBlockId": "cost-calc",
+      "targetPortId": "cost-calc_l1",
+      "label": "tokens + rates -> cost_usd",
+      "routing": "orthogonal",
+      "lineStyle": "solid",
+      "strokeWidth": 2,
+      "startMarker": "none",
+      "endMarker": "arrow"
+    },
+    {
+      "id": "e_7",
+      "sourceBlockId": "metrics-agg",
+      "sourcePortId": "metrics-agg_t1",
+      "targetBlockId": "output-fmt",
+      "targetPortId": "output-fmt_b1",
+      "label": "summary | sessions + totals",
+      "routing": "orthogonal",
+      "lineStyle": "dashed",
+      "strokeWidth": 2,
+      "startMarker": "none",
+      "endMarker": "arrow"
+    },
+    {
+      "id": "e_8",
+      "sourceBlockId": "output-fmt",
+      "sourcePortId": "output-fmt_r1",
+      "targetBlockId": "cli-entry",
+      "targetPortId": "cli-entry_l1",
+      "label": "json | table",
+      "routing": "orthogonal",
+      "lineStyle": "solid",
+      "strokeWidth": 2,
+      "startMarker": "none",
+      "endMarker": "arrow"
+    },
+    {
+      "id": "e_9",
+      "sourceBlockId": "test-suite",
+      "sourcePortId": "test-suite_l1",
+      "targetBlockId": "cli-entry",
+      "targetPortId": "cli-entry_l2",
+      "label": "v1 + v2 black-box tests",
+      "routing": "orthogonal",
+      "lineStyle": "dashed",
+      "strokeWidth": 2,
+      "startMarker": "none",
+      "endMarker": "arrow",
+      "bendOffset": -60
+    },
+    {
+      "id": "e_10",
+      "sourceBlockId": "test-suite",
+      "sourcePortId": "test-suite_t1",
+      "targetBlockId": "jsonl-parser",
+      "targetPortId": "jsonl-parser_b1",
+      "label": "unit tests",
+      "routing": "orthogonal",
+      "lineStyle": "dashed",
+      "strokeWidth": 2,
+      "startMarker": "none",
+      "endMarker": "arrow"
+    }
+  ]
+}

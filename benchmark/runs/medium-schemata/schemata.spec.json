@@ -1,0 +1,90 @@
+{
+  "name": "Telemetry Store, REST API, Budgets & Compare (v2)",
+  "groups": [
+    { "id": "cli", "label": "CLI Entrypoint" },
+    { "id": "core", "label": "Ingestion & Persistence" },
+    { "id": "domain", "label": "Analytics, Alerts & Export" },
+    { "id": "http", "label": "HTTP REST Server" }
+  ],
+  "nodes": [
+    {
+      "id": "brain_fs",
+      "kind": "io",
+      "label": "Brain Transcripts",
+      "subtitle": "<brainRoot>/<id>/.system_generated/logs/transcript.jsonl",
+      "group": "core",
+      "status": "done"
+    },
+    {
+      "id": "parser",
+      "kind": "process",
+      "label": "Transcript Parser",
+      "subtitle": "src/parser.mjs",
+      "group": "core",
+      "status": "done"
+    },
+    {
+      "id": "store",
+      "kind": "database",
+      "label": "Incremental JSON Store",
+      "subtitle": "src/store.mjs",
+      "group": "core",
+      "status": "done"
+    },
+    {
+      "id": "budgets",
+      "kind": "database",
+      "label": "Budget Store & Cost Estimator",
+      "subtitle": "src/budgets.mjs",
+      "group": "core",
+      "status": "done"
+    },
+    {
+      "id": "analytics",
+      "kind": "process",
+      "label": "Summary, Alerts, Compare & Export",
+      "subtitle": "src/analytics.mjs",
+      "group": "domain",
+      "status": "done"
+    },
+    {
+      "id": "routes",
+      "kind": "service",
+      "label": "REST API Router",
+      "subtitle": "src/routes.mjs",
+      "group": "http",
+      "status": "done"
+    },
+    {
+      "id": "server",
+      "kind": "service",
+      "label": "HTTP Server",
+      "subtitle": "src/server.mjs",
+      "group": "http",
+      "status": "done"
+    },
+    {
+      "id": "cli",
+      "kind": "terminal",
+      "label": "CLI Runner",
+      "subtitle": "bin/cli.mjs",
+      "group": "cli",
+      "status": "done"
+    }
+  ],
+  "edges": [
+    { "from": "brain_fs", "to": "store", "label": "stat mtimeMs" },
+    { "from": "store", "to": "parser", "label": "changed JSONL" },
+    { "from": "parser", "to": "store", "label": "session + steps" },
+    { "from": "store", "to": "analytics", "label": "indexed sessions" },
+    { "from": "budgets", "to": "analytics", "label": "persisted budgets & costs" },
+    { "from": "cli", "to": "store", "label": "scan / lookup" },
+    { "from": "cli", "to": "budgets", "label": "load budgets" },
+    { "from": "cli", "to": "analytics", "label": "summary / alerts / compare" },
+    { "from": "cli", "to": "server", "label": "serve" },
+    { "from": "server", "to": "routes", "label": "HTTP req/res" },
+    { "from": "routes", "to": "store", "label": "get / reindex" },
+    { "from": "routes", "to": "budgets", "label": "GET / POST budgets" },
+    { "from": "routes", "to": "analytics", "label": "summary / alerts / compare / export" }
+  ]
+}

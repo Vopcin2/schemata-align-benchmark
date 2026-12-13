@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<title>Schemata Align Workflow Benchmark Report</title>
+<style>
+  @page {
+    size: Letter;
+    margin: 0.36in 0.44in;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+    color: #0F172A;
+    background: #FFFFFF;
+    font-size: 9.1pt;
+    line-height: 1.38;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page {
+    page-break-after: always;
+    break-after: page;
+  }
+  .page:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+  .hero {
+    background: linear-gradient(135deg, #0F172A 0%, #1E293B 55%, #1D4ED8 100%);
+    color: #F8FAFC;
+    padding: 16px 22px 15px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+  }
+  .hero-kicker {
+    font-size: 8pt;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: #93C5FD;
+    margin-bottom: 3px;
+  }
+  .hero h1 {
+    margin: 0 0 4px;
+    font-size: 18.5pt;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+  }
+  .hero-sub {
+    margin: 0 0 9px;
+    font-size: 9.6pt;
+    color: #CBD5E1;
+  }
+  .pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .pill {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.22);
+    color: #F1F5F9;
+    padding: 2.5px 9px;
+    border-radius: 999px;
+    font-size: 7.8pt;
+    font-weight: 600;
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .kpi-card {
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-top: 3px solid #2563EB;
+    border-radius: 8px;
+    padding: 8px 10px;
+  }
+  .kpi-card.green { border-top-color: #059669; }
+  .kpi-card.violet { border-top-color: #7C3AED; }
+  .kpi-card.amber { border-top-color: #D97706; }
+  .kpi-label {
+    font-size: 7.4pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #64748B;
+    letter-spacing: 0.4px;
+  }
+  .kpi-val {
+    font-size: 13.5pt;
+    font-weight: 800;
+    color: #0F172A;
+    margin: 2px 0 1px;
+  }
+  .kpi-sub {
+    font-size: 7.6pt;
+    color: #475569;
+  }
+  .callout {
+    background: #EFF6FF;
+    border-left: 4px solid #2563EB;
+    border-radius: 6px;
+    padding: 9px 12px;
+    margin-bottom: 10px;
+  }
+  .callout.warn {
+    background: #FEF2F2;
+    border-left-color: #DC2626;
+  }
+  .callout.good {
+    background: #ECFDF5;
+    border-left-color: #059669;
+  }
+  .callout-title {
+    font-weight: 800;
+    font-size: 9.2pt;
+    margin-bottom: 2px;
+    color: #0F172A;
+  }
+  h2 {
+    font-size: 12pt;
+    font-weight: 800;
+    color: #0F172A;
+    margin: 8px 0 6px;
+    padding-bottom: 3px;
+    border-bottom: 2px solid #E2E8F0;
+  }
+  h2 .sec-num {
+    color: #2563EB;
+    margin-right: 4px;
+  }
+  h3 {
+    font-size: 9.8pt;
+    font-weight: 700;
+    color: #1E293B;
+    margin: 8px 0 4px;
+  }
+  p { margin: 0 0 6px; color: #334155; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 6px 0 8px;
+    font-size: 8.1pt;
+  }
+  table.compact th { padding: 3.6px 6px; font-size: 7.8pt; }
+  table.compact td { padding: 2.8px 6px; font-size: 7.6pt; }
+  th {
+    background: #0F172A;
+    color: #F8FAFC;
+    font-weight: 700;
+    text-align: left;
+    padding: 5px 7px;
+  }
+  th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  td {
+    padding: 4px 7px;
+    border-bottom: 1px solid #E2E8F0;
+    color: #1E293B;
+  }
+  tr:nth-child(even) td { background: #F8FAFC; }
+  .win { color: #047857; font-weight: 700; }
+  .loss { color: #B45309; font-weight: 700; }
+  .flag { color: #B91C1C; font-weight: 700; }
+  .tag {
+    display: inline-block;
+    padding: 1px 6px;
+    border-radius: 999px;
+    font-size: 7.2pt;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .tag-green { background: #DCFCE7; color: #166534; }
+  .tag-amber { background: #FEF3C7; color: #92400E; }
+  .tag-red { background: #FEE2E2; color: #991B1B; }
+  .tag-blue { background: #DBEAFE; color: #1E40AF; }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin: 6px 0 8px;
+  }
+  .card {
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    padding: 8px 10px;
+  }
+  .card h4 {
+    margin: 0 0 3px;
+    font-size: 9pt;
+    color: #0F172A;
+  }
+  .card p {
+    margin: 0;
+    font-size: 8.2pt;
+    color: #475569;
+  }
+  .chart-wrap {
+    margin: 6px 0 8px;
+  }
+  .chart-svg {
+    display: block;
+  }
+  .diag-box {
+    background: #0F172A;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    padding: 6px 8px;
+    margin-bottom: 7px;
+    text-align: center;
+  }
+  .diag-box img {
+    max-width: 100%;
+    max-height: 170px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+  }
+  .diag-cap {
+    color: #CBD5E1;
+    font-size: 8pt;
+    margin-top: 4px;
+    font-weight: 600;
+  }
+  .footer {
+    margin-top: 8px;
+    padding-top: 5px;
+    border-top: 1px solid #E2E8F0;
+    display: flex;
+    justify-content: space-between;
+    font-size: 7.5pt;
+    color: #64748B;
+  }
+  code {
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 7.9pt;
+    background: #F1F5F9;
+    padding: 0.5px 3.5px;
+    border-radius: 3px;
+    color: #0F172A;
+  }
+  ul { margin: 3px 0 6px; padding-left: 16px; }
+  li { margin-bottom: 2.5px; color: #334155; font-size: 8.4pt; }
+</style>
+</head>
+<body>
+
+<!-- ==================== PAGE 1: EXECUTIVE VERDICT ==================== -->
+<div class="page">
+  <div class="hero">
+    <div class="hero-kicker">Antigravity Agent Engineering · Empirical Benchmark Report</div>
+    <h1>Schemata Align Workflow Benchmark</h1>
+    <div class="hero-sub">Token, Discovery Efficiency, and Amortization Study Across Small, Medium, and Large Projects</div>
+    <div class="pill-row">
+      <span class="pill">Model: Gemini 4 Neon (High)</span>
+      <span class="pill">12 Isolated Subagent Runs</span>
+      <span class="pill">64 / 64 Black-Box Checks Passed</span>
+      <span class="pill">Zero-Dependency Node.js 22</span>
+      <span class="pill">December 13, 2026</span>
+    </div>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">Total Measured Tokens</div>
+      <div class="kpi-val">10.40M</div>
+      <div class="kpi-sub">12 runs · $13.18 sample API-equiv</div>
+    </div>
+    <div class="kpi-card green">
+      <div class="kpi-label">P2 Discovery Savings</div>
+      <div class="kpi-val">-46.3% / -23.3%</div>
+      <div class="kpi-sub">Pre-edit cost-equiv (Med / Large)</div>
+    </div>
+    <div class="kpi-card violet">
+      <div class="kpi-label">4x Output Reduction</div>
+      <div class="kpi-val">-2.8% to -12.5%</div>
+      <div class="kpi-sub">Lower output tokens on all 3 tiers</div>
+    </div>
+    <div class="kpi-card amber">
+      <div class="kpi-label">Break-Even Handoffs</div>
+      <div class="kpi-val">1.09 – 1.74</div>
+      <div class="kpi-sub">Cost-equiv payback (Med / Large)</div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <div class="callout-title">1. Executive Verdict — Is Schemata Align Worth Using?</div>
+    <p style="margin-bottom:4px;"><strong>Yes for Medium and Large multi-handoff projects; skip for Small tasks (Rule 1 confirmed).</strong> Across 1 build plus 1 fresh handoff, Schemata is already <strong>cost-neutral</strong> today (<code>-0.03%</code> Small, <code>+0.81%</code> Medium, <code>+1.04%</code> Large in <code>1.0x / 0.1x / 4.0x</code> cost-equivalent units) despite a Phase 1 Windows server-restart bug.</p>
+    <p style="margin-bottom:0;">In clean Phase 2 fresh handoffs, <code>schemata_ctl.mjs summary</code> cuts alignment doc context by <strong>71%–85%</strong>, cuts pre-edit discovery spend by <strong>46.3%</strong> (Medium) and <strong>23.3%</strong> (Large), and lowers expensive <code>4.0x</code> output tokens across every tier. Fixing the Windows daemon bug turns Medium and Large into immediate net wins on handoff #1.</p>
+  </div>
+
+  <h2><span class="sec-num">1.1</span> Combined Results Summary (Phase 1 Build + Phase 2 Fresh Handoff)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Tier &amp; Arm</th>
+        <th class="num">Raw Tokens</th>
+        <th class="num">Raw Delta</th>
+        <th class="num">Cost-Equiv (1/0.1/4)</th>
+        <th class="num">Cost-Equiv Delta</th>
+        <th class="num">Output Delta</th>
+        <th class="num">Time (s)</th>
+        <th>Grade</th>
+        <th>Verdict</th>
+      </tr>
+    </thead>
+    <tbody>
+      
+        <tr>
+          <td><strong>Small</strong> · Control</td>
+          <td class="num">1,273,909</td>
+          <td class="num">—</td>
+          <td class="num">450,207</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td class="num">367s</td>
+          <td>8/8</td>
+          <td>Baseline</td>
+        </tr>
+        <tr>
+          <td><strong>Small</strong> · Schemata</td>
+          <td class="num">1,261,974</td>
+          <td class="num win">-11,935 (-0.94%)</td>
+          <td class="num">450,050</td>
+          <td class="num win">-157 (-0.03%)</td>
+          <td class="num win">-2.81%</td>
+          <td class="num win">364s</td>
+          <td>8/8</td>
+          <td><span class="tag tag-amber">Tie (Skip Rule 1)</span></td>
+        </tr>
+        <tr>
+          <td><strong>Medium</strong> · Control</td>
+          <td class="num">1,571,999</td>
+          <td class="num">—</td>
+          <td class="num">571,934</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td class="num">487s</td>
+          <td>12/12</td>
+          <td>Baseline</td>
+        </tr>
+        <tr>
+          <td><strong>Medium</strong> · Schemata</td>
+          <td class="num">1,833,116</td>
+          <td class="num loss">+261,117 (+16.61%)</td>
+          <td class="num">576,558</td>
+          <td class="num loss">+4,624 (+0.81%)</td>
+          <td class="num win">-12.53%</td>
+          <td class="num win">450s</td>
+          <td>12/12</td>
+          <td><span class="tag tag-blue">Near-Tie (P1 Noise)</span></td>
+        </tr>
+        <tr>
+          <td><strong>Large</strong> · Control</td>
+          <td class="num">2,096,136</td>
+          <td class="num">—</td>
+          <td class="num">767,346</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td class="num">600s</td>
+          <td>12/12</td>
+          <td>Baseline</td>
+        </tr>
+        <tr>
+          <td><strong>Large</strong> · Schemata</td>
+          <td class="num">2,366,384</td>
+          <td class="num loss">+270,248 (+12.89%)</td>
+          <td class="num">775,356</td>
+          <td class="num loss">+8,010 (+1.04%)</td>
+          <td class="num win">-9.34%</td>
+          <td class="num win">588s</td>
+          <td>12/12</td>
+          <td><span class="tag tag-blue">Near-Tie (P1 Noise)</span></td>
+        </tr>
+    </tbody>
+  </table>
+
+  <div class="grid-2">
+    <div class="card">
+      <h4>Why Raw Tokens and Cost-Equiv Diverge</h4>
+      <p>Antigravity sessions average an <strong>88%–92% KV cache hit rate</strong>. Raw token sums weight cheap <code>0.1x</code> cache reads equally with <code>4.0x</code> output tokens. Because Schemata removes 8–9 KB of prose Markdown generation, its output-token savings offset extra cached turns.</p>
+    </div>
+    <div class="card">
+      <h4>Zero-Waste Useful Artifact</h4>
+      <p>All 3 tiers built escalating versions of <strong>Antigravity Token &amp; Session Telemetry Studio</strong>. The verified Large build (<code>ag-telemetry-studio</code>) passed 12/12 black-box checks and indexed <strong>85 real local sessions</strong> in a live smoke test.</p>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>Schemata Align Benchmark · Page 1 of 7</span>
+    <span>Source: F:\schemata-align-benchmark\benchmark\results\metrics.json</span>
+  </div>
+</div>
+
+<!-- ==================== PAGE 2: METHODOLOGY ==================== -->
+<div class="page">
+  <h2><span class="sec-num">2.</span> Experimental Methodology &amp; Validity Controls</h2>
+  <p>This benchmark uses a controlled clean-room A/B design across 3 project scales (Small, Medium, Large) to test whether compact architectural graph alignment (<code>schemata-diagram-align</code>) saves tokens and improves orientation compared to standard Markdown documentation (<code>ARCHITECTURE.md</code>).</p>
+
+  <div class="chart-wrap">
+    <svg viewBox="0 0 760 148" width="100%" xmlns="http://www.w3.org/2000/svg" class="chart-svg">
+    <defs>
+      <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+      </marker>
+    </defs>
+    <rect x="0" y="0" width="760" height="148" rx="10" fill="#0F172A"/>
+    <text x="18" y="22" font-size="11" font-weight="700" fill="#93C5FD" letter-spacing="0.5">CLEAN-ROOM 3-TIER x 2-ARM x 2-PHASE PIPELINE (12 ISOLATED SUBAGENTS)</text>
+
+    <!-- Fixtures -->
+    <rect x="18" y="46" width="118" height="74" rx="7" fill="#1E293B" stroke="#38BDF8" stroke-width="1.3"/>
+    <text x="77" y="68" font-size="10.5" font-weight="700" fill="#F8FAFC" text-anchor="middle">Black-Box Spec</text>
+    <text x="77" y="83" font-size="9" fill="#94A3B8" text-anchor="middle">Zero src/** paths</text>
+    <text x="77" y="96" font-size="9" fill="#94A3B8" text-anchor="middle">8 Shared Fixtures</text>
+    <text x="77" y="109" font-size="8.5" fill="#38BDF8" text-anchor="middle">Pure Node.js 22</text>
+
+    <!-- Arrows to P1 -->
+    <path d="M 136 68 L 166 56" stroke="#64748B" stroke-width="1.5" fill="none" marker-end="url(#arr)"/>
+    <path d="M 136 98 L 166 108" stroke="#64748B" stroke-width="1.5" fill="none" marker-end="url(#arr)"/>
+
+    <!-- Control P1 -->
+    <rect x="170" y="34" width="144" height="44" rx="7" fill="#1E293B" stroke="#94A3B8" stroke-width="1.2"/>
+    <text x="242" y="53" font-size="10" font-weight="700" fill="#E2E8F0" text-anchor="middle">Control Phase 1 (v1)</text>
+    <text x="242" y="67" font-size="8.8" fill="#94A3B8" text-anchor="middle">Design + ARCHITECTURE.md</text>
+
+    <!-- Schemata P1 -->
+    <rect x="170" y="88" width="144" height="44" rx="7" fill="#172554" stroke="#3B82F6" stroke-width="1.3"/>
+    <text x="242" y="107" font-size="10" font-weight="700" fill="#DBEAFE" text-anchor="middle">Schemata Phase 1 (v1)</text>
+    <text x="242" y="121" font-size="8.8" fill="#93C5FD" text-anchor="middle">apply spec + live /api/doc</text>
+
+    <!-- Arrows to Lock -->
+    <line x1="314" y1="56" x2="344" y2="56" stroke="#64748B" stroke-width="1.5" marker-end="url(#arr)"/>
+    <line x1="314" y1="110" x2="344" y2="110" stroke="#64748B" stroke-width="1.5" marker-end="url(#arr)"/>
+
+    <!-- Control P2 -->
+    <rect x="348" y="34" width="160" height="44" rx="7" fill="#1E293B" stroke="#94A3B8" stroke-width="1.2"/>
+    <text x="428" y="53" font-size="10" font-weight="700" fill="#E2E8F0" text-anchor="middle">Control Phase 2 (Fresh)</text>
+    <text x="428" y="67" font-size="8.8" fill="#94A3B8" text-anchor="middle">Read Markdown + Scope v2</text>
+
+    <!-- Schemata P2 -->
+    <rect x="348" y="88" width="160" height="44" rx="7" fill="#064E3B" stroke="#10B981" stroke-width="1.3"/>
+    <text x="428" y="107" font-size="10" font-weight="700" fill="#D1FAE5" text-anchor="middle">Schemata Phase 2 (Fresh)</text>
+    <text x="428" y="121" font-size="8.8" fill="#6EE7B7" text-anchor="middle">summary first + Scope v2</text>
+
+    <!-- Arrows to Grader -->
+    <path d="M 508 56 L 542 74" stroke="#64748B" stroke-width="1.5" fill="none" marker-end="url(#arr)"/>
+    <path d="M 508 110 L 542 94" stroke="#64748B" stroke-width="1.5" fill="none" marker-end="url(#arr)"/>
+
+    <!-- Grader & Telemetry -->
+    <rect x="546" y="42" width="196" height="82" rx="7" fill="#1E293B" stroke="#A78BFA" stroke-width="1.3"/>
+    <text x="644" y="61" font-size="10.5" font-weight="700" fill="#F5F3FF" text-anchor="middle">Audit &amp; Telemetry</text>
+    <text x="644" y="76" font-size="8.8" fill="#CBD5E1" text-anchor="middle">Locked run_manifest.json IDs</text>
+    <text x="644" y="90" font-size="8.8" fill="#CBD5E1" text-anchor="middle">64/64 Black-Box Checks (4101-4104)</text>
+    <text x="644" y="104" font-size="8.8" fill="#CBD5E1" text-anchor="middle">pre_edit_tokens + Noise Audit</text>
+    <text x="644" y="117" font-size="8.5" fill="#C4B5FD" text-anchor="middle">Promoted Large Studio App</text>
+  </svg>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h4>1. Black-Box Contracts Only (No File Map Leaks)</h4>
+      <p>Internal <code>src/**</code> and <code>public/**</code> paths were stripped from all prompts and grading scripts. Only black-box contracts were fixed: <code>bin/cli.mjs</code> entrypoint, CLI flags, HTTP/SSE routes, JSON/CSV/MD schemas, and acceptance tests. Phase 1 agents designed independent module trees so Phase 2 agents genuinely had to discover them.</p>
+    </div>
+    <div class="card">
+      <h4>2. Progressive App in 3 Clean-Room Tiers</h4>
+      <p>Every tier starts from an empty workspace with zero carry-over bias, using pure Node.js 22 ESM and zero npm packages so network speed cannot skew runs:<br/>
+      • <strong>Small</strong>: Transcript Parser CLI (v2: <code>--by-model</code>, <code>--cost</code>, <code>--dir</code>).<br/>
+      • <strong>Medium</strong>: Incremental Store + REST API + Alerts (v2: budgets, compare, export).<br/>
+      • <strong>Large</strong>: Full-Stack Studio + SSE Dashboard (v2: A/B group compare + MD export).</p>
+    </div>
+    <div class="card">
+      <h4>3. Locked Telemetry &amp; Discovery Metrics</h4>
+      <p>Every subagent ran in an isolated conversation on <code>Gemini 4 Neon (High)</code>. Its exact <code>conversationId</code> was locked in <code>run_manifest.json</code> immediately on launch. <code>extract_metrics.mjs</code> read ground-truth <code>PLANNER_RESPONSE</code> logs to compute raw tokens, cost-equiv units (<code>1.0x / 0.1x / 4.0x</code>), <code>pre_edit_tokens</code>, <code>files_read_count</code>, and <code>failed_commands</code>.</p>
+    </div>
+    <div class="card">
+      <h4>4. Node 22 Guardrails &amp; Rule-1 Validation</h4>
+      <p>Both subagent specs enforced identical Node 22 rules: all HTTP/SSE tests bind to port <code>0</code>, use <code>AbortController</code>, call <code>server.closeAllConnections()</code>, and never import browser DOM modules in <code>node --test</code>. Graders used isolated ports <code>4101–4104</code>. On Small, Schemata was forced (overriding Rule 1) to measure tiny-task overhead directly.</p>
+    </div>
+  </div>
+
+  <h3>Shared Deterministic Fixture Dataset</h3>
+  <p>All 12 subagent runs and all 64 grading checks ran against 1 read-only fixture set (<code>fixtures/brain</code>) matching the live Antigravity <code>transcript.jsonl</code> schema: 8 synthetic conversations across 3 models (<code>gemini-4-neon-high</code>, <code>gemini-2.5-pro</code>, <code>gemini-2.5-flash</code>), including multi-model switching (<code>conv-006</code>), truncated fields (<code>conv-007</code>), 2 malformed JSON lines (<code>conv-001</code>, <code>conv-003</code>), and 1 empty transcript (<code>conv-008</code>).</p>
+
+  <h3>Cost-Equivalent Weighting &amp; Metric Definitions</h3>
+  <div class="grid-2">
+    <div class="card">
+      <h4>Cost-Equivalent Formula (1.0x / 0.1x / 4.0x)</h4>
+      <p><code>CostEquiv = input_tokens × 1.0 + cache_read_tokens × 0.1 + output_tokens × 4.0</code><br/>
+      This mirrors real LLM billing ratios where KV cache hits cost ~10% of fresh input and generated output tokens cost ~4x fresh input. Note: Google AI Pro covers Antigravity plan usage; USD sample rates are used solely for comparative weighting.</p>
+    </div>
+    <div class="card">
+      <h4>Discovery Isolation Metrics</h4>
+      <p><strong><code>pre_edit_tokens</code></strong>: Cumulative raw and cost-equivalent tokens consumed strictly before the first turn containing a file write/edit call.<br/>
+      <strong><code>files_read_count</code></strong>: Count of file-read and view calls before the first edit and across the full run.<br/>
+      <strong><code>failed_commands</code></strong>: Count of non-zero shell command exits used to audit debug noise.</p>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>Schemata Align Benchmark · Page 2 of 7</span>
+    <span>Methodology &amp; Validity Controls</span>
+  </div>
+</div>
+
+<!-- ==================== PAGE 3: COMBINED & CONTEXT CHARTS ==================== -->
+<div class="page">
+  <h2><span class="sec-num">3.</span> Visual Analysis: Combined Spend &amp; Context Compression</h2>
+  <p>Comparing raw token volume against weighted cost-equivalent spend shows the core economic tradeoff of <code>schemata-diagram-align</code>: compact specs reduce expensive <code>4.0x</code> output tokens and shrink handoff context by 71%–85%, keeping combined cost near parity even with Phase 1 server restarts.</p>
+
+  <div class="chart-wrap">
+    <svg viewBox="0 0 760 248" width="100%" xmlns="http://www.w3.org/2000/svg" class="chart-svg"><rect x="0" y="0" width="760" height="248" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/><g transform="translate(265, 8)">
+    <rect x="0" y="2" width="11" height="11" rx="2" fill="#64748B"/>
+    <text x="16" y="11" font-size="10" fill="#334155" font-weight="600">Control (Markdown)</text>
+    <rect x="132" y="2" width="11" height="11" rx="2" fill="#2563EB"/>
+    <text x="148" y="11" font-size="10" fill="#1E40AF" font-weight="600">Schemata Align</text>
+  </g><text x="42" y="38" font-size="11" font-weight="700" fill="#0F172A">Cost-Equivalent Units (1.0x In / 0.1x Cache / 4.0x Out)</text><line x1="42" y1="204.0" x2="357" y2="204.0" stroke="#E2E8F0" stroke-dasharray=""/><text x="36" y="207.5" font-size="9.5" fill="#64748B" text-anchor="end">0</text><line x1="42" y1="172.4" x2="357" y2="172.4" stroke="#E2E8F0" stroke-dasharray="3,3"/><text x="36" y="175.9" font-size="9.5" fill="#64748B" text-anchor="end">200.0k</text><line x1="42" y1="140.7" x2="357" y2="140.7" stroke="#E2E8F0" stroke-dasharray="3,3"/><text x="36" y="144.2" font-size="9.5" fill="#64748B" text-anchor="end">400.0k</text><line x1="42" y1="109.1" x2="357" y2="109.1" stroke="#E2E8F0" stroke-dasharray="3,3"/><text x="36" y="112.6" font-size="9.5" fill="#64748B" text-anchor="end">600.0k</text><line x1="42" y1="77.5" x2="357" y2="77.5" stroke="#E2E8F0" stroke-dasharray="3,3"/><text x="36" y="81.0" font-size="9.5" fill="#64748B" text-anchor="end">800.0k</text><rect x="60" y="132.8" width="28" height="71.2" rx="3" fill="#64748B"/><text x="74" y="128.8" font-size="9" fill="#475569" text-anchor="middle" font-weight="600">450.2k</text><rect x="94" y="132.8" width="28" height="71.2" rx="3" fill="#2563EB"/><text x="108" y="128.8" font-size="9" fill="#1D4ED8" text-anchor="middle" font-weight="700">450.0k</text><text x="91" y="219" font-size="11" fill="#0F172A" text-anchor="middle" font-weight="700">Small</text><rect x="64" y="225" width="54" height="16" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="0.7"/><text x="91" y="236" font-size="9" fill="#059669" text-anchor="middle" font-weight="700">-0.03%</text><rect x="165" y="113.6" width="28" height="90.4" rx="3" fill="#64748B"/><text x="179" y="109.6" font-size="9" fill="#475569" text-anchor="middle" font-weight="600">571.9k</text><rect x="199" y="112.8" width="28" height="91.2" rx="3" fill="#2563EB"/><text x="213" y="108.8" font-size="9" fill="#1D4ED8" text-anchor="middle" font-weight="700">576.6k</text><text x="196" y="219" font-size="11" fill="#0F172A" text-anchor="middle" font-weight="700">Medium</text><rect x="169" y="225" width="54" height="16" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="0.7"/><text x="196" y="236" font-size="9" fill="#059669" text-anchor="middle" font-weight="700">+0.81%</text><rect x="270" y="82.7" width="28" height="121.3" rx="3" fill="#64748B"/><text x="284" y="78.7" font-size="9" fill="#475569" text-anchor="middle" font-weight="600">767.3k</text><rect x="304" y="81.4" width="28" height="122.6" rx="3" fill="#2563EB"/><text x="318" y="77.4" font-size="9" fill="#1D4ED8" text-anchor="middle" font-weight="700">775.4k</text><text x="301" y="219" font-size="11" fill="#0F172A" text-anchor="middle" font-weight="700">Large</text><rect x="274" y="225" width="54" height="16" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="0.7"/><text x="301" y="236" font-size="9" fill="#059669" text-anchor="middle" font-weight="700">+1.04%</text><text x="418" y="38" font-size="11" font-weight="700" fill="#0F172A">Raw Total Tokens (Input + Cache Read + Output)</text><line x1="418" y1="204.0" x2="733" y2="204.0" stroke="#E2E8F0" stroke-dasharray=""/><text x="412" y="207.5" font-size="9.5" fill="#64748B" text-anchor="end">0</text><line x1="418" y1="172.6" x2="733" y2="172.6" stroke="#E2E8F0" stroke-dasharray="3,3"/><text x="412" y="176.1" font-size="9.5" fill="#64748B" text-anchor="end">600.0k</text><line x1="418" y1="141.2" x2="733" y2="141.2" stroke="#E2E8F0" stroke-dasharray="3,3"/><text x="412" y="144.7" font-size="9.5" fill="#64748B" text-anchor="end">1.20M</text><line x1="418" y1="109.8" x2="733" y2="109.8" stroke="#E2E8F0" stroke-dasharray="3,3"/><text x="412" y="113.3" font-size="9.5" fill="#64748B" text-anchor="end">1.80M</text><line x1="418" y1="78.5" x2="733" y2="78.5" stroke="#E2E8F0" stroke-dasharray="3,3"/><text x="412" y="82.0" font-size="9.5" fill="#64748B" text-anchor="end">2.40M</text><rect x="436" y="137.4" width="28" height="66.6" rx="3" fill="#64748B"/><text x="450" y="133.4" font-size="9" fill="#475569" text-anchor="middle" font-weight="600">1.27M</text><rect x="470" y="138.0" width="28" height="66.0" rx="3" fill="#2563EB"/><text x="484" y="134.0" font-size="9" fill="#1D4ED8" text-anchor="middle" font-weight="700">1.26M</text><text x="467" y="219" font-size="11" fill="#0F172A" text-anchor="middle" font-weight="700">Small</text><rect x="440" y="225" width="54" height="16" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="0.7"/><text x="467" y="236" font-size="9" fill="#059669" text-anchor="middle" font-weight="700">-0.94%</text><rect x="541" y="121.8" width="28" height="82.2" rx="3" fill="#64748B"/><text x="555" y="117.8" font-size="9" fill="#475569" text-anchor="middle" font-weight="600">1.57M</text><rect x="575" y="108.1" width="28" height="95.9" rx="3" fill="#2563EB"/><text x="589" y="104.1" font-size="9" fill="#1D4ED8" text-anchor="middle" font-weight="700">1.83M</text><text x="572" y="219" font-size="11" fill="#0F172A" text-anchor="middle" font-weight="700">Medium</text><rect x="545" y="225" width="54" height="16" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="0.7"/><text x="572" y="236" font-size="9" fill="#D97706" text-anchor="middle" font-weight="700">+16.61%</text><rect x="646" y="94.4" width="28" height="109.6" rx="3" fill="#64748B"/><text x="660" y="90.4" font-size="9" fill="#475569" text-anchor="middle" font-weight="600">2.10M</text><rect x="680" y="80.2" width="28" height="123.8" rx="3" fill="#2563EB"/><text x="694" y="76.2" font-size="9" fill="#1D4ED8" text-anchor="middle" font-weight="700">2.37M</text><text x="677" y="219" font-size="11" fill="#0F172A" text-anchor="middle" font-weight="700">Large</text><rect x="650" y="225" width="54" height="16" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="0.7"/><text x="677" y="236" font-size="9" fill="#D97706" text-anchor="middle" font-weight="700">+12.89%</text></svg>
+  </div>
+
+  <div class="chart-wrap">
+    <svg viewBox="0 0 760 205" width="100%" xmlns="http://www.w3.org/2000/svg" class="chart-svg"><rect x="0" y="0" width="760" height="205" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/><text x="16" y="22" font-size="11.5" font-weight="700" fill="#0F172A">Schemata Percentage Delta vs. Control (Negative = Savings)</text><line x1="250.00000000000003" y1="32" x2="250.00000000000003" y2="184" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/><text x="250.00000000000003" y="196" font-size="9.5" fill="#64748B" text-anchor="middle">-50%</text><line x1="342" y1="32" x2="342" y2="184" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/><text x="342" y="196" font-size="9.5" fill="#64748B" text-anchor="middle">-30%</text><line x1="434" y1="32" x2="434" y2="184" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/><text x="434" y="196" font-size="9.5" fill="#64748B" text-anchor="middle">-10%</text><line x1="480" y1="32" x2="480" y2="184" stroke="#334155" stroke-width="1.3" stroke-dasharray=""/><text x="480" y="196" font-size="9.5" fill="#64748B" text-anchor="middle">0%</text><line x1="526" y1="32" x2="526" y2="184" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/><text x="526" y="196" font-size="9.5" fill="#64748B" text-anchor="middle">+10%</text><line x1="572" y1="32" x2="572" y2="184" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/><text x="572" y="196" font-size="9.5" fill="#64748B" text-anchor="middle">+20%</text><text x="16" y="48.5" font-size="10" fill="#1E293B" font-weight="600">Small — Output (4x)</text><rect x="467.1" y="38" width="12.9" height="12.5" rx="3" fill="#059669"/><text x="461.1" y="48" font-size="9.5" fill="#059669" font-weight="700" text-anchor="end">-2.81%</text><text x="16" y="66.5" font-size="10" fill="#1E293B" font-weight="600">Medium — Output (4x)</text><rect x="422.4" y="56" width="57.6" height="12.5" rx="3" fill="#059669"/><text x="416.4" y="66" font-size="9.5" fill="#059669" font-weight="700" text-anchor="end">-12.53%</text><text x="16" y="84.5" font-size="10" fill="#1E293B" font-weight="600">Large — Output (4x)</text><rect x="437.0" y="74" width="43.0" height="12.5" rx="3" fill="#059669"/><text x="431.0" y="84" font-size="9.5" fill="#059669" font-weight="700" text-anchor="end">-9.34%</text><text x="16" y="102.5" font-size="10" fill="#1E293B" font-weight="600">Small — Cost-Equiv Total</text><rect x="478.0" y="92" width="2.0" height="12.5" rx="3" fill="#059669"/><text x="472.0" y="102" font-size="9.5" fill="#059669" font-weight="700" text-anchor="end">-0.03%</text><text x="16" y="120.5" font-size="10" fill="#1E293B" font-weight="600">Medium — Cost-Equiv Total</text><rect x="480.0" y="110" width="3.7" height="12.5" rx="3" fill="#D97706"/><text x="489.7" y="120" font-size="9.5" fill="#D97706" font-weight="700" text-anchor="start">+0.81%</text><text x="16" y="138.5" font-size="10" fill="#1E293B" font-weight="600">Large — Cost-Equiv Total</text><rect x="480.0" y="128" width="4.8" height="12.5" rx="3" fill="#D97706"/><text x="490.8" y="138" font-size="9.5" fill="#D97706" font-weight="700" text-anchor="start">+1.04%</text><text x="16" y="156.5" font-size="10" fill="#1E293B" font-weight="600">Medium — Phase 2 Pre-Edit</text><rect x="266.9" y="146" width="213.1" height="12.5" rx="3" fill="#059669"/><text x="260.9" y="156" font-size="9.5" fill="#059669" font-weight="700" text-anchor="end">-46.33%</text><text x="16" y="174.5" font-size="10" fill="#1E293B" font-weight="600">Large — Phase 2 Pre-Edit</text><rect x="373.0" y="164" width="107.0" height="12.5" rx="3" fill="#059669"/><text x="367.0" y="174" font-size="9.5" fill="#059669" font-weight="700" text-anchor="end">-23.26%</text></svg>
+  </div>
+
+  <div class="chart-wrap">
+    <svg viewBox="0 0 760 152" width="100%" xmlns="http://www.w3.org/2000/svg" class="chart-svg"><rect x="0" y="0" width="760" height="152" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/><text x="16" y="22" font-size="11.5" font-weight="700" fill="#0F172A">Alignment Context Size: ARCHITECTURE.md vs. schemata_ctl.mjs summary (Est. Tokens)</text><text x="16" y="55" font-size="11" font-weight="700" fill="#0F172A">Small Tier</text><rect x="110" y="38" width="406.4" height="12" rx="3" fill="#94A3B8"/><text x="522.4" y="47.5" font-size="9.5" fill="#475569" font-weight="600">1,954 tok (ARCHITECTURE.md)</text><rect x="110" y="53" width="66.1" height="12" rx="3" fill="#0EA5E9"/><text x="182.1" y="62.5" font-size="9.5" fill="#0369A1" font-weight="700">318 tok (summary) · -83.7%</text><text x="16" y="91" font-size="11" font-weight="700" fill="#0F172A">Medium Tier</text><rect x="110" y="74" width="472.6" height="12" rx="3" fill="#94A3B8"/><text x="588.6" y="83.5" font-size="9.5" fill="#475569" font-weight="600">2,272 tok (ARCHITECTURE.md)</text><rect x="110" y="89" width="71.6" height="12" rx="3" fill="#0EA5E9"/><text x="187.6" y="98.5" font-size="9.5" fill="#0369A1" font-weight="700">344 tok (summary) · -84.9%</text><text x="16" y="127" font-size="11" font-weight="700" fill="#0F172A">Large Tier</text><rect x="110" y="110" width="435.6" height="12" rx="3" fill="#94A3B8"/><text x="551.6" y="119.5" font-size="9.5" fill="#475569" font-weight="600">2,094 tok (ARCHITECTURE.md)</text><rect x="110" y="125" width="124.6" height="12" rx="3" fill="#0EA5E9"/><text x="240.6" y="134.5" font-size="9.5" fill="#0369A1" font-weight="700">599 tok (summary) · -71.4%</text></svg>
+  </div>
+
+  <div class="callout good">
+    <div class="callout-title">Key Context Compression Finding</div>
+    <p style="margin:0;">Control arms generated <code>7,816</code> to <code>9,090</code> characters (~<code>1,954–2,272</code> tokens) of prose Markdown in <code>ARCHITECTURE.md</code> and had to re-read and rewrite that prose during Phase 2. Schemata arms exchanged a <code>1,273–2,397</code> character (~<code>318–599</code> token) structured graph summary showing every module path, status badge, and dependency edge at a <strong>71.4%–84.9% size reduction</strong>.</p>
+  </div>
+
+  <div class="footer">
+    <span>Schemata Align Benchmark · Page 3 of 7</span>
+    <span>Combined Token, Delta &amp; Context Charts</span>
+  </div>
+</div>
+
+<!-- ==================== PAGE 4: PHASE 1 TAX VS PHASE 2 DISCOVERY ==================== -->
+<div class="page">
+  <h2><span class="sec-num">4.</span> Phase 1 Overhead vs. Phase 2 Discovery Efficiency</h2>
+  <p>Separating Phase 1 (initial build + diagram setup) from Phase 2 (fresh subagent handoff + scope change) isolates true discovery efficiency from setup noise. <code>pre_edit_tokens</code> captures all tokens spent strictly before the agent's first file write or edit turn.</p>
+
+  <div class="chart-wrap">
+    <svg viewBox="0 0 760 200" width="100%" xmlns="http://www.w3.org/2000/svg" class="chart-svg"><rect x="0" y="0" width="760" height="200" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/><text x="16" y="24" font-size="11.5" font-weight="700" fill="#0F172A">Phase 2 Pre-Edit Discovery Cost-Equiv (Before First File Write/Edit)</text><line x1="46" y1="156.0" x2="436" y2="156.0" stroke="#E2E8F0" stroke-dasharray=""/><text x="40" y="159.5" font-size="9.5" fill="#64748B" text-anchor="end">0</text><line x1="46" y1="132.5" x2="436" y2="132.5" stroke="#E2E8F0" stroke-dasharray="3,3"/><text x="40" y="136.0" font-size="9.5" fill="#64748B" text-anchor="end">25.0k</text><line x1="46" y1="109.0" x2="436" y2="109.0" stroke="#E2E8F0" stroke-dasharray="3,3"/><text x="40" y="112.5" font-size="9.5" fill="#64748B" text-anchor="end">50.0k</text><line x1="46" y1="85.6" x2="436" y2="85.6" stroke="#E2E8F0" stroke-dasharray="3,3"/><text x="40" y="89.1" font-size="9.5" fill="#64748B" text-anchor="end">75.0k</text><line x1="46" y1="62.1" x2="436" y2="62.1" stroke="#E2E8F0" stroke-dasharray="3,3"/><text x="40" y="65.6" font-size="9.5" fill="#64748B" text-anchor="end">100.0k</text><rect x="70" y="106.2" width="34" height="49.8" rx="3" fill="#64748B"/><text x="87" y="102.2" font-size="9.5" fill="#475569" text-anchor="middle" font-weight="600">53.0k</text><rect x="112" y="100.6" width="34" height="55.4" rx="3" fill="#D97706"/><text x="129" y="96.6" font-size="9.5" fill="#B45309" text-anchor="middle" font-weight="700">59.0k</text><text x="108" y="171" font-size="11" fill="#0F172A" text-anchor="middle" font-weight="700">Small</text><rect x="78" y="177" width="60" height="16" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="0.7"/><text x="108" y="188" font-size="9.5" fill="#D97706" text-anchor="middle" font-weight="700">+11.27%</text><rect x="200" y="64.6" width="34" height="91.4" rx="3" fill="#64748B"/><text x="217" y="60.6" font-size="9.5" fill="#475569" text-anchor="middle" font-weight="600">97.3k</text><rect x="242" y="106.9" width="34" height="49.1" rx="3" fill="#059669"/><text x="259" y="102.9" font-size="9.5" fill="#047857" text-anchor="middle" font-weight="700">52.3k</text><text x="238" y="171" font-size="11" fill="#0F172A" text-anchor="middle" font-weight="700">Medium</text><rect x="208" y="177" width="60" height="16" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="0.7"/><text x="238" y="188" font-size="9.5" fill="#059669" text-anchor="middle" font-weight="700">-46.33%</text><rect x="330" y="62.5" width="34" height="93.5" rx="3" fill="#64748B"/><text x="347" y="58.5" font-size="9.5" fill="#475569" text-anchor="middle" font-weight="600">99.5k</text><rect x="372" y="84.3" width="34" height="71.7" rx="3" fill="#059669"/><text x="389" y="80.3" font-size="9.5" fill="#047857" text-anchor="middle" font-weight="700">76.4k</text><text x="368" y="171" font-size="11" fill="#0F172A" text-anchor="middle" font-weight="700">Large</text><rect x="338" y="177" width="60" height="16" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="0.7"/><text x="368" y="188" font-size="9.5" fill="#059669" text-anchor="middle" font-weight="700">-23.26%</text><text x="472" y="24" font-size="11.5" font-weight="700" fill="#0F172A">Phase 2 Files Read (Pre-Edit)</text><text x="472" y="54" font-size="10.5" font-weight="700" fill="#0F172A">Small</text><rect x="528" y="44" width="115.5" height="11" rx="3" fill="#64748B"/><text x="649.5" y="53.5" font-size="9.2" fill="#475569" font-weight="600">11 files</text><rect x="528" y="58" width="105.0" height="11" rx="3" fill="#059669"/><text x="639.0" y="67.5" font-size="9.2" fill="#047857" font-weight="700">10 files (-1)</text><text x="472" y="94" font-size="10.5" font-weight="700" fill="#0F172A">Medium</text><rect x="528" y="84" width="147.0" height="11" rx="3" fill="#64748B"/><text x="681.0" y="93.5" font-size="9.2" fill="#475569" font-weight="600">14 files</text><rect x="528" y="98" width="126.0" height="11" rx="3" fill="#059669"/><text x="660.0" y="107.5" font-size="9.2" fill="#047857" font-weight="700">12 files (-2)</text><text x="472" y="134" font-size="10.5" font-weight="700" fill="#0F172A">Large</text><rect x="528" y="124" width="178.5" height="11" rx="3" fill="#64748B"/><text x="712.5" y="133.5" font-size="9.2" fill="#475569" font-weight="600">17 files</text><rect x="528" y="138" width="157.5" height="11" rx="3" fill="#059669"/><text x="691.5" y="147.5" font-size="9.2" fill="#047857" font-weight="700">15 files (-2)</text><g transform="translate(472, 174)">
+    <rect x="0" y="2" width="10" height="10" rx="2" fill="#64748B"/>
+    <text x="15" y="10.5" font-size="9.2" fill="#475569">Control</text>
+    <rect x="64" y="2" width="10" height="10" rx="2" fill="#059669"/>
+    <text x="79" y="10.5" font-size="9.2" fill="#047857">Schemata (Win)</text>
+    <rect x="166" y="2" width="10" height="10" rx="2" fill="#D97706"/>
+    <text x="181" y="10.5" font-size="9.2" fill="#B45309">Rule-1 Tax</text>
+  </g></svg>
+  </div>
+
+  <h3>Complete Phase 1 vs. Phase 2 Breakdown</h3>
+  <table class="compact">
+    <thead>
+      <tr>
+        <th>Tier</th>
+        <th>Metric</th>
+        <th class="num">Control</th>
+        <th class="num">Schemata</th>
+        <th class="num">Delta</th>
+        <th class="num">% Change</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+            <td><strong>Small</strong></td>
+            <td>P1 Total Raw Tokens</td>
+            <td class="num">550,442</td>
+            <td class="num">633,569</td>
+            <td class="num loss">+83,127</td>
+            <td class="num loss">+15.10%</td>
+          </tr><tr>
+            <td></td>
+            <td>P1 Cost-Equiv Units</td>
+            <td class="num">204,286</td>
+            <td class="num">213,311</td>
+            <td class="num loss">+9,025</td>
+            <td class="num loss">+4.42%</td>
+          </tr><tr>
+            <td></td>
+            <td>P2 pre_edit_tokens (Raw)</td>
+            <td class="num">90,838</td>
+            <td class="num">89,580</td>
+            <td class="num win">-1,258</td>
+            <td class="num win">-1.38%</td>
+          </tr><tr>
+            <td></td>
+            <td>P2 pre_edit_tokens (Cost-Equiv)</td>
+            <td class="num">53,035</td>
+            <td class="num">59,011</td>
+            <td class="num loss">+5,976</td>
+            <td class="num loss">+11.27%</td>
+          </tr><tr>
+            <td></td>
+            <td>P2 files_read_count (Pre / Total)</td>
+            <td class="num">11 / 11</td>
+            <td class="num">10 / 10</td>
+            <td class="num win">-1</td>
+            <td class="num win">-9.1%</td>
+          </tr><tr>
+            <td></td>
+            <td>P2 Total Raw Tokens</td>
+            <td class="num">723,467</td>
+            <td class="num">628,405</td>
+            <td class="num win">-95,062</td>
+            <td class="num win">-13.14%</td>
+          </tr><tr>
+            <td></td>
+            <td>P2 Total Cost-Equiv Units</td>
+            <td class="num">245,921</td>
+            <td class="num">236,739</td>
+            <td class="num win">-9,182</td>
+            <td class="num win">-3.73%</td>
+          </tr><tr>
+            <td><strong>Medium</strong></td>
+            <td>P1 Total Raw Tokens*</td>
+            <td class="num">523,274</td>
+            <td class="num">1,035,606</td>
+            <td class="num loss">+512,332</td>
+            <td class="num loss">+97.91%</td>
+          </tr><tr>
+            <td></td>
+            <td>P1 Cost-Equiv Units*</td>
+            <td class="num">249,042</td>
+            <td class="num">306,587</td>
+            <td class="num loss">+57,545</td>
+            <td class="num loss">+23.11%</td>
+          </tr><tr>
+            <td></td>
+            <td>P2 pre_edit_tokens (Raw)</td>
+            <td class="num">203,191</td>
+            <td class="num">96,579</td>
+            <td class="num win">-106,612</td>
+            <td class="num win">-52.47%</td>
+          </tr><tr>
+            <td></td>
+            <td>P2 pre_edit_tokens (Cost-Equiv)</td>
+            <td class="num">97,350</td>
+            <td class="num">52,251</td>
+            <td class="num win">-45,098</td>
+            <td class="num win">-46.33%</td>
+          </tr><tr>
+            <td></td>
+            <td>P2 files_read_count (Pre / Total)</td>
+            <td class="num">14 / 14</td>
+            <td class="num">12 / 12</td>
+            <td class="num win">-2</td>
+            <td class="num win">-14.3%</td>
+          </tr><tr>
+            <td></td>
+            <td>P2 Total Raw Tokens</td>
+            <td class="num">1,048,725</td>
+            <td class="num">797,510</td>
+            <td class="num win">-251,215</td>
+            <td class="num win">-23.95%</td>
+          </tr><tr>
+            <td></td>
+            <td>P2 Total Cost-Equiv Units</td>
+            <td class="num">322,892</td>
+            <td class="num">269,971</td>
+            <td class="num win">-52,921</td>
+            <td class="num win">-16.39%</td>
+          </tr><tr>
+            <td><strong>Large</strong></td>
+            <td>P1 Total Raw Tokens*</td>
+            <td class="num">684,005</td>
+            <td class="num">949,616</td>
+            <td class="num loss">+265,611</td>
+            <td class="num loss">+38.83%</td>
+          </tr><tr>
+            <td></td>
+            <td>P1 Cost-Equiv Units*</td>
+            <td class="num">377,003</td>
+            <td class="num">395,865</td>
+            <td class="num loss">+18,862</td>
+            <td class="num loss">+5.00%</td>
+          </tr><tr>
+            <td></td>
+            <td>P2 pre_edit_tokens (Raw)</td>
+            <td class="num">202,633</td>
+            <td class="num">148,346</td>
+            <td class="num win">-54,287</td>
+            <td class="num win">-26.79%</td>
+          </tr><tr>
+            <td></td>
+            <td>P2 pre_edit_tokens (Cost-Equiv)</td>
+            <td class="num">99,528</td>
+            <td class="num">76,375</td>
+            <td class="num win">-23,153</td>
+            <td class="num win">-23.26%</td>
+          </tr><tr>
+            <td></td>
+            <td>P2 files_read_count (Pre / Total)</td>
+            <td class="num">17 / 17</td>
+            <td class="num">15 / 15</td>
+            <td class="num win">-2</td>
+            <td class="num win">-11.8%</td>
+          </tr><tr>
+            <td></td>
+            <td>P2 Total Raw Tokens</td>
+            <td class="num">1,412,131</td>
+            <td class="num">1,416,768</td>
+            <td class="num loss">+4,637</td>
+            <td class="num loss">+0.33%</td>
+          </tr><tr>
+            <td></td>
+            <td>P2 Total Cost-Equiv Units</td>
+            <td class="num">390,343</td>
+            <td class="num">379,491</td>
+            <td class="num win">-10,852</td>
+            <td class="num win">-2.78%</td>
+          </tr>
+    </tbody>
+  </table>
+  <p style="font-size:7.8pt;color:#64748B;">*Medium and Large Phase 1 Schemata totals include Windows daemon-restart recovery turns audited in Section 5.</p>
+
+  <div class="grid-2">
+    <div class="card">
+      <h4>Rule 1 Empirically Validated on Small</h4>
+      <p>On the Small CLI, Phase 2 <code>pre_edit_tokens</code> cost-equiv was <strong>+11.27% worse</strong> for Schemata (<code>59.0k</code> vs <code>53.0k</code>) with only 1 fewer file read. On tiny repos, fresh agents read every file regardless, confirming Rule 1 ("Skip tiny tasks").</p>
+    </div>
+    <div class="card">
+      <h4>Strong Discovery Gains on Medium &amp; Large</h4>
+      <p>Once codebases cross 10+ modules, reading <code>summary</code> first immediately maps file boundaries and data contracts, cutting pre-edit discovery spend by <strong>46.33%</strong> on Medium and <strong>23.26%</strong> on Large while reading 2 fewer files in both tiers.</p>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>Schemata Align Benchmark · Page 4 of 7</span>
+    <span>Phase 1 Overhead vs. Phase 2 Discovery Savings</span>
+  </div>
+</div>
+
+<!-- ==================== PAGE 5: AMORTIZATION & NOISE AUDIT ==================== -->
+<div class="page">
+  <h2><span class="sec-num">5.</span> Amortization Math &amp; Forensic Noise Audit</h2>
+  <p>Amortization calculates how many fresh-agent Phase 2 handoffs are needed to pay back the initial Phase 1 Schemata setup tax: <code>Handoffs = Phase 1 Tax / Phase 2 Saving</code>.</p>
+
+  <div class="chart-wrap">
+    <svg viewBox="0 0 760 204" width="100%" xmlns="http://www.w3.org/2000/svg" class="chart-svg"><rect x="0" y="0" width="760" height="204" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/><text x="54" y="21" font-size="11" font-weight="700" fill="#0F172A">Medium Tier: Net Cost-Equiv Delta vs. Handoffs</text><rect x="54" y="63.3" width="310" height="80.7" fill="#ECFDF5" opacity="0.65"/><text x="358" y="139.0" font-size="8.5" fill="#047857" text-anchor="end" font-weight="700">NET SAVINGS ZONE</text><line x1="54" y1="41.3" x2="364" y2="41.3" stroke="#CBD5E1" stroke-width="0.8" stroke-dasharray="3,3"/><text x="48" y="44.3" font-size="8.8" fill="#64748B" text-anchor="end">+60.0k</text><line x1="54" y1="63.3" x2="364" y2="63.3" stroke="#0F172A" stroke-width="1.3" stroke-dasharray=""/><text x="48" y="66.3" font-size="8.8" fill="#64748B" text-anchor="end">0</text><line x1="54" y1="85.3" x2="364" y2="85.3" stroke="#CBD5E1" stroke-width="0.8" stroke-dasharray="3,3"/><text x="48" y="88.3" font-size="8.8" fill="#64748B" text-anchor="end">-60.0k</text><line x1="54" y1="107.3" x2="364" y2="107.3" stroke="#CBD5E1" stroke-width="0.8" stroke-dasharray="3,3"/><text x="48" y="110.3" font-size="8.8" fill="#64748B" text-anchor="end">-120.0k</text><line x1="54" y1="129.3" x2="364" y2="129.3" stroke="#CBD5E1" stroke-width="0.8" stroke-dasharray="3,3"/><text x="48" y="132.3" font-size="8.8" fill="#64748B" text-anchor="end">-180.0k</text><text x="54.0" y="157" font-size="9" fill="#475569" text-anchor="middle">0</text><text x="116.0" y="157" font-size="9" fill="#475569" text-anchor="middle">1</text><text x="178.0" y="157" font-size="9" fill="#475569" text-anchor="middle">2</text><text x="240.0" y="157" font-size="9" fill="#475569" text-anchor="middle">3</text><text x="302.0" y="157" font-size="9" fill="#475569" text-anchor="middle">4</text><text x="364.0" y="157" font-size="9" fill="#475569" text-anchor="middle">5</text><text x="209" y="170" font-size="9" fill="#64748B" text-anchor="middle">Fresh-Agent Handoffs After Phase 1</text><polyline fill="none" stroke="#2563EB" stroke-width="2.3" points="54.0,42.2 116.0,61.6 178.0,81.0 240.0,100.4 302.0,119.9 364.0,139.3"/><polyline fill="none" stroke="#059669" stroke-width="2.1" stroke-dasharray="5,4" points="54.0,71.9 116.0,91.3 178.0,110.7 240.0,130.1 302.0,144.0 364.0,144.0"/><circle cx="121.6" cy="63.3" r="4.2" fill="#DC2626" stroke="#FFFFFF" stroke-width="1.4"/><text x="128.6" y="57.3" font-size="9" fill="#B91C1C" font-weight="700">Break-even: 1.09 handoffs</text><text x="426" y="21" font-size="11" font-weight="700" fill="#0F172A">Large Tier: Net Cost-Equiv Delta vs. Handoffs</text><rect x="426" y="63.3" width="310" height="80.7" fill="#ECFDF5" opacity="0.65"/><text x="730" y="139.0" font-size="8.5" fill="#047857" text-anchor="end" font-weight="700">NET SAVINGS ZONE</text><line x1="426" y1="41.3" x2="736" y2="41.3" stroke="#CBD5E1" stroke-width="0.8" stroke-dasharray="3,3"/><text x="420" y="44.3" font-size="8.8" fill="#64748B" text-anchor="end">+60.0k</text><line x1="426" y1="63.3" x2="736" y2="63.3" stroke="#0F172A" stroke-width="1.3" stroke-dasharray=""/><text x="420" y="66.3" font-size="8.8" fill="#64748B" text-anchor="end">0</text><line x1="426" y1="85.3" x2="736" y2="85.3" stroke="#CBD5E1" stroke-width="0.8" stroke-dasharray="3,3"/><text x="420" y="88.3" font-size="8.8" fill="#64748B" text-anchor="end">-60.0k</text><line x1="426" y1="107.3" x2="736" y2="107.3" stroke="#CBD5E1" stroke-width="0.8" stroke-dasharray="3,3"/><text x="420" y="110.3" font-size="8.8" fill="#64748B" text-anchor="end">-120.0k</text><line x1="426" y1="129.3" x2="736" y2="129.3" stroke="#CBD5E1" stroke-width="0.8" stroke-dasharray="3,3"/><text x="420" y="132.3" font-size="8.8" fill="#64748B" text-anchor="end">-180.0k</text><text x="426.0" y="157" font-size="9" fill="#475569" text-anchor="middle">0</text><text x="488.0" y="157" font-size="9" fill="#475569" text-anchor="middle">1</text><text x="550.0" y="157" font-size="9" fill="#475569" text-anchor="middle">2</text><text x="612.0" y="157" font-size="9" fill="#475569" text-anchor="middle">3</text><text x="674.0" y="157" font-size="9" fill="#475569" text-anchor="middle">4</text><text x="736.0" y="157" font-size="9" fill="#475569" text-anchor="middle">5</text><text x="581" y="170" font-size="9" fill="#64748B" text-anchor="middle">Fresh-Agent Handoffs After Phase 1</text><polyline fill="none" stroke="#2563EB" stroke-width="2.3" points="426.0,56.4 488.0,60.4 550.0,64.4 612.0,68.4 674.0,72.3 736.0,76.3"/><polyline fill="none" stroke="#059669" stroke-width="2.1" stroke-dasharray="5,4" points="426.0,70.8 488.0,74.8 550.0,78.8 612.0,82.8 674.0,86.7 736.0,90.7"/><circle cx="533.9" cy="63.3" r="4.2" fill="#DC2626" stroke="#FFFFFF" stroke-width="1.4"/><text x="540.9" y="57.3" font-size="9" fill="#B91C1C" font-weight="700">Break-even: 1.74 handoffs</text><g transform="translate(188, 192)">
+    <line x1="0" y1="0" x2="18" y2="0" stroke="#2563EB" stroke-width="2.3"/>
+    <text x="24" y="3.5" font-size="9.2" fill="#1E40AF" font-weight="600">Observed (Includes P1 Windows Bug)</text>
+    <line x1="225" y1="0" x2="243" y2="0" stroke="#059669" stroke-width="2.1" stroke-dasharray="5,4"/>
+    <text x="249" y="3.5" font-size="9.2" fill="#047857" font-weight="600">Projected (Daemon Fixed)</text>
+  </g></svg>
+  </div>
+
+  <table class="compact">
+    <thead>
+      <tr>
+        <th>Tier</th>
+        <th class="num">P1 Raw Tax</th>
+        <th class="num">P2 Raw Saving</th>
+        <th class="num">Raw Break-Even</th>
+        <th class="num">P1 Cost-Eq Tax</th>
+        <th class="num">P2 Cost-Eq Saving</th>
+        <th class="num">Cost-Eq Break-Even</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Small</strong></td>
+        <td class="num">+83,127</td>
+        <td class="num win">+95,062</td>
+        <td class="num"><strong>0.87</strong> (1 handoff)</td>
+        <td class="num">+9,025</td>
+        <td class="num win">+9,182</td>
+        <td class="num win"><strong>0.98</strong> (1 handoff)</td>
+      </tr>
+      <tr>
+        <td><strong>Medium</strong></td>
+        <td class="num">+512,332*</td>
+        <td class="num win">+251,215</td>
+        <td class="num"><strong>2.04</strong> (3 handoffs)</td>
+        <td class="num">+57,545*</td>
+        <td class="num win">+52,921</td>
+        <td class="num win"><strong>1.09</strong> (2 handoffs)</td>
+      </tr>
+      <tr>
+        <td><strong>Large</strong></td>
+        <td class="num">+265,611*</td>
+        <td class="num loss">-4,637</td>
+        <td class="num loss">Never (cache vol.)</td>
+        <td class="num">+18,862*</td>
+        <td class="num win">+10,852</td>
+        <td class="num win"><strong>1.74</strong> (2 handoffs)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="chart-wrap">
+    <svg viewBox="0 0 760 138" width="100%" xmlns="http://www.w3.org/2000/svg" class="chart-svg"><rect x="0" y="0" width="760" height="138" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/><text x="16" y="19" font-size="11" font-weight="700" fill="#0F172A">Noise Audit: Observed Phase 1 Tax vs. Pure Windows Daemon-Restart Overhead (Cost-Equiv)</text><text x="16" y="45" font-size="10.5" font-weight="700" fill="#0F172A">Small P1</text><rect x="115" y="30" width="47.6" height="10" rx="3" fill="#F59E0B"/><text x="168.6" y="38.5" font-size="9" fill="#B45309" font-weight="600">+9.0k Observed P1 Tax</text><rect x="115" y="42.5" width="126.2" height="10" rx="3" fill="#EF4444"/><text x="247.2" y="51" font-size="9" fill="#B91C1C" font-weight="700">23.9k Pure Daemon Recovery (3 turns)</text><text x="16" y="78" font-size="10.5" font-weight="700" fill="#0F172A">Medium P1</text><rect x="115" y="63" width="303.7" height="10" rx="3" fill="#F59E0B"/><text x="424.7" y="71.5" font-size="9" fill="#B45309" font-weight="600">+57.5k Observed P1 Tax</text><rect x="115" y="75.5" width="427.0" height="10" rx="3" fill="#EF4444"/><text x="548.0" y="84" font-size="9" fill="#B91C1C" font-weight="700">80.9k Pure Daemon Recovery (9 turns)</text><text x="16" y="111" font-size="10.5" font-weight="700" fill="#0F172A">Large P1</text><rect x="115" y="96" width="99.5" height="10" rx="3" fill="#F59E0B"/><text x="220.5" y="104.5" font-size="9" fill="#B45309" font-weight="600">+18.9k Observed P1 Tax</text><rect x="115" y="108.5" width="207.5" height="10" rx="3" fill="#EF4444"/><text x="328.5" y="117" font-size="9" fill="#B91C1C" font-weight="700">39.3k Pure Daemon Recovery (6 turns)</text></svg>
+  </div>
+
+  <div class="callout warn">
+    <div class="callout-title">Forensic Noise Audit Root Cause: Windows Job Object Server Teardown</div>
+    <p style="margin:0;">Every Schemata Phase 1 run encountered <code>{"ok":false,"error":"No Schemata instance running on port 809x."}</code> because Windows tool-command Job Objects terminated the detached child <code>node server.mjs</code> when the short <code>run_command</code> exited. Agents spent <strong>3 turns</strong> (Small, <code>23.9k</code> cost-eq), <strong>9 turns</strong> (Medium, <code>80.9k</code> cost-eq), and <strong>6 turns</strong> (Large, <code>39.3k</code> cost-eq) recovering the server as a daemon — exceeding 100% of the observed Phase 1 tax on every tier.</p>
+  </div>
+
+  <h3>Quality Grades &amp; Noise Flags (<code>results/grades.json</code>)</h3>
+  <table class="compact">
+    <thead>
+      <tr>
+        <th>Arm</th>
+        <th class="num">Files / LOC</th>
+        <th class="num">node --test</th>
+        <th class="num">Black-Box Grade</th>
+        <th class="num">Failed Cmds (P1/P2)</th>
+        <th>Noise Audit Flag</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+            <td><strong>small-control</strong></td>
+            <td class="num">10 / 2,022</td>
+            <td class="num">32 / 32</td>
+            <td class="num win">8 / 8 (100%)</td>
+            <td class="num">0 / 0</td>
+            <td><span class="tag tag-green">Clean</span></td>
+          </tr><tr>
+            <td><strong>small-schemata</strong></td>
+            <td class="num">13 / 2,052</td>
+            <td class="num">22 / 22</td>
+            <td class="num win">8 / 8 (100%)</td>
+            <td class="num">1 / 0</td>
+            <td><span class="tag tag-red">P1 Daemon Restarts (3t)</span></td>
+          </tr><tr>
+            <td><strong>medium-control</strong></td>
+            <td class="num">14 / 2,720</td>
+            <td class="num">32 / 32</td>
+            <td class="num win">12 / 12 (100%)</td>
+            <td class="num">1 / 0</td>
+            <td><span class="tag tag-amber">1 P1 Unit-Test Fix</span></td>
+          </tr><tr>
+            <td><strong>medium-schemata</strong></td>
+            <td class="num">17 / 3,254</td>
+            <td class="num">28 / 28</td>
+            <td class="num win">12 / 12 (100%)</td>
+            <td class="num">3 / 1</td>
+            <td><span class="tag tag-red">P1 Daemon Restarts (9t)</span></td>
+          </tr><tr>
+            <td><strong>large-control</strong></td>
+            <td class="num">28 / 7,251</td>
+            <td class="num">20 / 20</td>
+            <td class="num win">12 / 12 (100%)</td>
+            <td class="num">0 / 0</td>
+            <td><span class="tag tag-green">Clean</span></td>
+          </tr><tr>
+            <td><strong>large-schemata</strong></td>
+            <td class="num">27 / 6,443</td>
+            <td class="num">20 / 20</td>
+            <td class="num win">12 / 12 (100%)</td>
+            <td class="num">1 / 0</td>
+            <td><span class="tag tag-red">P1 Daemon Restarts (6t)</span></td>
+          </tr>
+    </tbody>
+  </table>
+
+  <div class="footer">
+    <span>Schemata Align Benchmark · Page 5 of 7</span>
+    <span>Amortization Curves &amp; Forensic Noise Audit</span>
+  </div>
+</div>
+
+<!-- ==================== PAGE 6: DIAGRAMS & RECOMMENDATIONS ==================== -->
+<div class="page">
+  <h2><span class="sec-num">6.</span> Exported Schemata Diagrams &amp; Actionable Next Steps</h2>
+  <p>Each Schemata arm compiled its compact JSON graph specification locally at zero token cost via <code>schemata_ctl.mjs apply</code>, exporting orthogonal vector SVGs and Mermaid diagrams while maintaining live <code>/api/doc</code> sync.</p>
+
+  <div class="diag-box">
+    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxODk4IiBoZWlnaHQ9IjcxNiIgdmlld0JveD0iMTAgLTggMTg5OCA3MTYiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0iQW50aWdyYXZpdHkgVHJhbnNjcmlwdCBQYXJzZXIgQ0xJIj4KICA8dGl0bGU+QW50aWdyYXZpdHkgVHJhbnNjcmlwdCBQYXJzZXIgQ0xJPC90aXRsZT4KICA8ZGVmcz4KICAgIDxmaWx0ZXIgaWQ9ImJsb2NrLXNoYWRvdyIgeD0iLTEwJSIgeT0iLTEwJSIgd2lkdGg9IjEyNSUiIGhlaWdodD0iMTMwJSI+CiAgICAgIDxmZURyb3BTaGFkb3cgZHg9IjAiIGR5PSIyIiBzdGREZXZpYXRpb249IjMiIGZsb29kLWNvbG9yPSIjMDAwMDAwIiBmbG9vZC1vcGFjaXR5PSIwLjMyIiAvPgogICAgPC9maWx0ZXI+CiAgICA8bWFya2VyIGlkPSJtYXJrZXItYXJyb3ctYzAiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOSIgcmVmWT0iNSIgbWFya2VyV2lkdGg9IjEwIiBtYXJrZXJIZWlnaHQ9IjEwIiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIG9yaWVudD0iYXV0by1zdGFydC1yZXZlcnNlIj4KICAgICAgPHBhdGggZD0iTSAxIDEuNSBMIDkuNSA1IEwgMSA4LjUgTCAzIDUgWiIgZmlsbD0iIzk0YTNiOCIgLz4KICAgIDwvbWFya2VyPgogICAgPG1hcmtlciBpZD0ibWFya2VyLW9wZW4tYXJyb3ctYzAiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOC44IiByZWZZPSI1IiBtYXJrZXJXaWR0aD0iMTAiIG1hcmtlckhlaWdodD0iMTAiIG1hcmtlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgb3JpZW50PSJhdXRvLXN0YXJ0LXJldmVyc2UiPgogICAgICA8cGF0aCBkPSJNIDEuNSAxLjUgTCA5IDUgTCAxLjUgOC41IiBmaWxsPSJub25lIiBzdHJva2U9IiM5NGEzYjgiIHN0cm9rZS13aWR0aD0iMS42IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIC8+CiAgICA8L21hcmtlcj4KICAgIDxtYXJrZXIgaWQ9Im1hcmtlci1kaWFtb25kLWMwIiB2aWV3Qm94PSIwIDAgMTAgMTAiIHJlZlg9IjkiIHJlZlk9IjUiIG1hcmtlcldpZHRoPSIxMCIgbWFya2VySGVpZ2h0PSIxMCIgbWFya2VyVW5pdHM9InVzZXJTcGFjZU9uVXNlIiBvcmllbnQ9ImF1dG8tc3RhcnQtcmV2ZXJzZSI+CiAgICAgIDxwYXRoIGQ9Ik0gMSA1IEwgNSAxLjUgTCA5IDUgTCA1IDguNSBaIiBmaWxsPSIjOTRhM2I4IiAvPgogICAgPC9tYXJrZXI+CiAgICA8bWFya2VyIGlkPSJtYXJrZXItY2lyY2xlLWMwIiB2aWV3Qm94PSIwIDAgMTAgMTAiIHJlZlg9IjcuOCIgcmVmWT0iNSIgbWFya2VyV2lkdGg9IjEwIiBtYXJrZXJIZWlnaHQ9IjEwIiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIG9yaWVudD0iYXV0by1zdGFydC1yZXZlcnNlIj4KICAgICAgPGNpcmNsZSBjeD0iNSIgY3k9IjUiIHI9IjMiIGZpbGw9IiM5NGEzYjgiIC8+CiAgICA8L21hcmtlcj4KICA8L2RlZnM+CiAgPHJlY3QgeD0iMTAiIHk9Ii04IiB3aWR0aD0iMTg5OCIgaGVpZ2h0PSI3MTYiIGZpbGw9IiMwZjE3MmEiIC8+CiAgPGcgaWQ9ImxheWVyLWdyb3VwcyI+CiAgICA8ZyBkYXRhLWJsb2NrLWlkPSJjbGkiIGRhdGEtYmxvY2sta2luZD0iZ3JvdXAiPgogICAgICA8cmVjdCB4PSIxMjAiIHk9IjQwIiB3aWR0aD0iMTAyMCIgaGVpZ2h0PSIxNDAiIHJ4PSIxMiIgcnk9IjEyIiBmaWxsPSIjMWUyOTNiIiBmaWxsLW9wYWNpdHk9IjAuNDgiIHN0cm9rZT0iIzY0NzQ4QiIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1kYXNoYXJyYXk9IjcgNSIgLz4KICAgICAgPHJlY3QgeD0iMTMyIiB5PSI1MCIgd2lkdGg9Ijg4LjgiIGhlaWdodD0iMjQiIHJ4PSI2IiByeT0iNiIgZmlsbD0iIzBmMTcyYSIgc3Ryb2tlPSIjNjQ3NDhCIiBzdHJva2Utb3BhY2l0eT0iMC41NSIgc3Ryb2tlLXdpZHRoPSIxIiAvPgogICAgICA8Y2lyY2xlIGN4PSIxNDIiIGN5PSI2MiIgcj0iMyIgZmlsbD0iIzY0NzQ4QiIgLz4KICAgICAgPHRleHQgeD0iMTUwIiB5PSI2MiIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZvbnQtZmFtaWx5PSItYXBwbGUtc3lzdGVtLCBCbGlua01hY1N5c3RlbUZvbnQsICdTZWdvZSBVSScsIEludGVyLCBSb2JvdG8sIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTEiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiNmOGZhZmMiPkNMSSBMYXllcjwvdGV4dD4KICAgIDwvZz4KICAgIDxnIGRhdGEtYmxvY2staWQ9ImNvcmUiIGRhdGEtYmxvY2sta2luZD0iZ3JvdXAiPgogICAgICA8cmVjdCB4PSIxMjAiIHk9IjI4MCIgd2lkdGg9IjE3NDAiIGhlaWdodD0iMTQwIiByeD0iMTIiIHJ5PSIxMiIgZmlsbD0iIzFlMjkzYiIgZmlsbC1vcGFjaXR5PSIwLjQ4IiBzdHJva2U9IiM2NDc0OEIiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtZGFzaGFycmF5PSI3IDUiIC8+CiAgICAgIDxyZWN0IHg9IjEzMiIgeT0iMjkwIiB3aWR0aD0iMTE3LjYiIGhlaWdodD0iMjQiIHJ4PSI2IiByeT0iNiIgZmlsbD0iIzBmMTcyYSIgc3Ryb2tlPSIjNjQ3NDhCIiBzdHJva2Utb3BhY2l0eT0iMC41NSIgc3Ryb2tlLXdpZHRoPSIxIiAvPgogICAgICA8Y2lyY2xlIGN4PSIxNDIiIGN5PSIzMDIiIHI9IjMiIGZpbGw9IiM2NDc0OEIiIC8+CiAgICAgIDx0ZXh0IHg9IjE1MCIgeT0iMzAyIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9Ii1hcHBsZS1zeXN0ZW0sIEJsaW5rTWFjU3lzdGVtRm9udCwgJ1NlZ29lIFVJJywgSW50ZXIsIFJvYm90bywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMSIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iI2Y4ZmFmYyI+Q29yZSBQaXBlbGluZTwvdGV4dD4KICAgIDwvZz4KICAgIDxnIGRhdGEtYmxvY2staWQ9InZlcmlmeSIgZGF0YS1ibG9jay1raW5kPSJncm91cCI+CiAgICAgIDxyZWN0IHg9IjEyMCIgeT0iNTIwIiB3aWR0aD0iMjQwIiBoZWlnaHQ9IjE0MCIgcng9IjEyIiByeT0iMTIiIGZpbGw9IiMxZTI5M2IiIGZpbGwtb3BhY2l0eT0iMC40OCIgc3Ryb2tlPSIjNjQ3NDhCIiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWRhc2hhcnJheT0iNyA1IiAvPgogICAgICA8cmVjdCB4PSIxMzIiIHk9IjUzMCIgd2lkdGg9IjExMC40IiBoZWlnaHQ9IjI0IiByeD0iNiIgcnk9IjYiIGZpbGw9IiMwZjE3MmEiIHN0cm9rZT0iIzY0NzQ4QiIgc3Ryb2tlLW9wYWNpdHk9IjAuNTUiIHN0cm9rZS13aWR0aD0iMSIgLz4KICAgICAgPGNpcmNsZSBjeD0iMTQyIiBjeT0iNTQyIiByPSIzIiBmaWxsPSIjNjQ3NDhCIiAvPgogICAgICA8dGV4dCB4PSIxNTAiIHk9IjU0MiIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZvbnQtZmFtaWx5PSItYXBwbGUtc3lzdGVtLCBCbGlua01hY1N5c3RlbUZvbnQsICdTZWdvZSBVSScsIEludGVyLCBSb2JvdG8sIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTEiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiNmOGZhZmMiPlZlcmlmaWNhdGlvbjwvdGV4dD4KICAgIDwvZz4KICA8L2c+CiAgPGcgaWQ9ImxheWVyLWJsb2NrcyI+CiAgICA8ZyBkYXRhLWJsb2NrLWlkPSJvdXRwdXQtZm10IiBkYXRhLWJsb2NrLWtpbmQ9ImlvIiBmaWx0ZXI9InVybCgjYmxvY2stc2hhZG93KSI+CiAgICAgIDxwb2x5Z29uIHBvaW50cz0iMTU4LDgwIDM0MCw4MCAzMjIsMTYwIDE0MCwxNjAiIGZpbGw9IiMxZTI5M2IiIHN0cm9rZT0iIzA1OTY2OSIgc3Ryb2tlLXdpZHRoPSIxLjc1IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiAvPgogICAgICA8dGV4dCB4PSIyNDAiIHk9IjExMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZvbnQtZmFtaWx5PSItYXBwbGUtc3lzdGVtLCBCbGlua01hY1N5c3RlbUZvbnQsICdTZWdvZSBVSScsIEludGVyLCBSb2JvdG8sIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiNmOGZhZmMiPk91dHB1dCBGb3JtYXR0ZXI8L3RleHQ+CiAgICAgIDx0ZXh0IHg9IjI0MCIgeT0iMTMwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9Ii1hcHBsZS1zeXN0ZW0sIEJsaW5rTWFjU3lzdGVtRm9udCwgJ1NlZ29lIFVJJywgSW50ZXIsIFJvYm90bywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMC41IiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjOTRhM2I4Ij5bRE9ORV0gc3JjL2Zvcm1hdHRlci5tanM8L3RleHQ+CiAgICA8L2c+CiAgICA8ZyBkYXRhLWJsb2NrLWlkPSJjbGktZW50cnkiIGRhdGEtYmxvY2sta2luZD0idGVybWluYWwiIGZpbHRlcj0idXJsKCNibG9jay1zaGFkb3cpIj4KICAgICAgPHJlY3QgeD0iNTIwIiB5PSI4MCIgd2lkdGg9IjIwMCIgaGVpZ2h0PSI4MCIgcng9IjQwIiByeT0iNDAiIGZpbGw9IiMxZTI5M2IiIHN0cm9rZT0iIzA1OTY2OSIgc3Ryb2tlLXdpZHRoPSIxLjc1IiAvPgogICAgICA8dGV4dCB4PSI2MjAiIHk9IjExMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZvbnQtZmFtaWx5PSItYXBwbGUtc3lzdGVtLCBCbGlua01hY1N5c3RlbUZvbnQsICdTZWdvZSBVSScsIEludGVyLCBSb2JvdG8sIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiNmOGZhZmMiPkNMSSBFbnRyeXBvaW50PC90ZXh0PgogICAgICA8dGV4dCB4PSI2MjAiIHk9IjEzMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZvbnQtZmFtaWx5PSItYXBwbGUtc3lzdGVtLCBCbGlua01hY1N5c3RlbUZvbnQsICdTZWdvZSBVSScsIEludGVyLCBSb2JvdG8sIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTAuNSIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzk0YTNiOCI+W0RPTkVdIGJpbi9jbGkubWpzPC90ZXh0PgogICAgPC9nPgogICAgPGcgZGF0YS1ibG9jay1pZD0iYXJnLXBhcnNlciIgZGF0YS1ibG9jay1raW5kPSJwcm9jZXNzIiBmaWx0ZXI9InVybCgjYmxvY2stc2hhZG93KSI+CiAgICAgIDxyZWN0IHg9IjkyMCIgeT0iODAiIHdpZHRoPSIyMDAiIGhlaWdodD0iODAiIHJ4PSI4IiByeT0iOCIgZmlsbD0iIzFlMjkzYiIgc3Ryb2tlPSIjMzM0MTU1IiBzdHJva2Utd2lkdGg9IjEuNSIgLz4KICAgICAgPHJlY3QgeD0iOTI0IiB5PSI4OCIgd2lkdGg9IjQiIGhlaWdodD0iNjQiIHJ4PSIyIiBmaWxsPSIjMDU5NjY5IiAvPgogICAgICA8dGV4dCB4PSIxMDIzIiB5PSIxMTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJjZW50cmFsIiBmb250LWZhbWlseT0iLWFwcGxlLXN5c3RlbSwgQmxpbmtNYWNTeXN0ZW1Gb250LCAnU2Vnb2UgVUknLCBJbnRlciwgUm9ib3RvLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEzIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjZjhmYWZjIj5DTEkgQXJnIFBhcnNlcjwvdGV4dD4KICAgICAgPHRleHQgeD0iMTAyMyIgeT0iMTMwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9Ii1hcHBsZS1zeXN0ZW0sIEJsaW5rTWFjU3lzdGVtRm9udCwgJ1NlZ29lIFVJJywgSW50ZXIsIFJvYm90bywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMC41IiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjOTRhM2I4Ij5bRE9ORV0gc3JjL2FyZ3MubWpzPC90ZXh0PgogICAgPC9nPgogICAgPGcgZGF0YS1ibG9jay1pZD0icGF0aC1yZXNvbHZlciIgZGF0YS1ibG9jay1raW5kPSJpbyIgZmlsdGVyPSJ1cmwoI2Jsb2NrLXNoYWRvdykiPgogICAgICA8cG9seWdvbiBwb2ludHM9IjE1OCwzMjAgMzQwLDMyMCAzMjIsNDAwIDE0MCw0MDAiIGZpbGw9IiMxZTI5M2IiIHN0cm9rZT0iIzA1OTY2OSIgc3Ryb2tlLXdpZHRoPSIxLjc1IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiAvPgogICAgICA8dGV4dCB4PSIyNDAiIHk9IjM1MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZvbnQtZmFtaWx5PSItYXBwbGUtc3lzdGVtLCBCbGlua01hY1N5c3RlbUZvbnQsICdTZWdvZSBVSScsIEludGVyLCBSb2JvdG8sIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiNmOGZhZmMiPlBhdGggJmFtcDsgRGlyIFNjYW5uZXI8L3RleHQ+CiAgICAgIDx0ZXh0IHg9IjI0MCIgeT0iMzcwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9Ii1hcHBsZS1zeXN0ZW0sIEJsaW5rTWFjU3lzdGVtRm9udCwgJ1NlZ29lIFVJJywgSW50ZXIsIFJvYm90bywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMC41IiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjOTRhM2I4Ij5bRE9ORV0gc3JjL3Jlc29sdmUubWpzPC90ZXh0PgogICAgPC9nPgogICAgPGcgZGF0YS1ibG9jay1pZD0ianNvbmwtcGFyc2VyIiBkYXRhLWJsb2NrLWtpbmQ9InByb2Nlc3MiIGZpbHRlcj0idXJsKCNibG9jay1zaGFkb3cpIj4KICAgICAgPHJlY3QgeD0iNjAwIiB5PSIzMjAiIHdpZHRoPSIyNDAiIGhlaWdodD0iODAiIHJ4PSI4IiByeT0iOCIgZmlsbD0iIzFlMjkzYiIgc3Ryb2tlPSIjMzM0MTU1IiBzdHJva2Utd2lkdGg9IjEuNSIgLz4KICAgICAgPHJlY3QgeD0iNjA0IiB5PSIzMjgiIHdpZHRoPSI0IiBoZWlnaHQ9IjY0IiByeD0iMiIgZmlsbD0iIzA1OTY2OSIgLz4KICAgICAgPHRleHQgeD0iNzIzIiB5PSIzNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJjZW50cmFsIiBmb250LWZhbWlseT0iLWFwcGxlLXN5c3RlbSwgQmxpbmtNYWNTeXN0ZW1Gb250LCAnU2Vnb2UgVUknLCBJbnRlciwgUm9ib3RvLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEzIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjZjhmYWZjIj5KU09OTCBUcmFuc2NyaXB0IFBhcnNlcjwvdGV4dD4KICAgICAgPHRleHQgeD0iNzIzIiB5PSIzNzAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJjZW50cmFsIiBmb250LWZhbWlseT0iLWFwcGxlLXN5c3RlbSwgQmxpbmtNYWNTeXN0ZW1Gb250LCAnU2Vnb2UgVUknLCBJbnRlciwgUm9ib3RvLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEwLjUiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiM5NGEzYjgiPltET05FXSBzcmMvcGFyc2VyLm1qczwvdGV4dD4KICAgIDwvZz4KICAgIDxnIGRhdGEtYmxvY2staWQ9Im1ldHJpY3MtYWdnIiBkYXRhLWJsb2NrLWtpbmQ9InNlcnZpY2UiIGZpbHRlcj0idXJsKCNibG9jay1zaGFkb3cpIj4KICAgICAgPHJlY3QgeD0iMTA4MCIgeT0iMzIwIiB3aWR0aD0iMjgwIiBoZWlnaHQ9IjgwIiByeD0iOCIgcnk9IjgiIGZpbGw9IiMxZTI5M2IiIHN0cm9rZT0iIzMzNDE1NSIgc3Ryb2tlLXdpZHRoPSIxLjUiIC8+CiAgICAgIDxyZWN0IHg9IjEwODgiIHk9IjMyNCIgd2lkdGg9IjI2NCIgaGVpZ2h0PSI0IiByeD0iMiIgZmlsbD0iIzA1OTY2OSIgLz4KICAgICAgPHRleHQgeD0iMTIyMCIgeT0iMzU1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9Ii1hcHBsZS1zeXN0ZW0sIEJsaW5rTWFjU3lzdGVtRm9udCwgJ1NlZ29lIFVJJywgSW50ZXIsIFJvYm90bywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMyIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iI2Y4ZmFmYyI+TWV0cmljcyAmYW1wOyBCYXRjaCBBZ2dyZWdhdG9yPC90ZXh0PgogICAgICA8dGV4dCB4PSIxMjIwIiB5PSIzNzMiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJjZW50cmFsIiBmb250LWZhbWlseT0iLWFwcGxlLXN5c3RlbSwgQmxpbmtNYWNTeXN0ZW1Gb250LCAnU2Vnb2UgVUknLCBJbnRlciwgUm9ib3RvLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEwLjUiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiM5NGEzYjgiPltET05FXSBzcmMvbWV0cmljcy5tanM8L3RleHQ+CiAgICA8L2c+CiAgICA8ZyBkYXRhLWJsb2NrLWlkPSJjb3N0LWNhbGMiIGRhdGEtYmxvY2sta2luZD0ic2VydmljZSIgZmlsdGVyPSJ1cmwoI2Jsb2NrLXNoYWRvdykiPgogICAgICA8cmVjdCB4PSIxNjQwIiB5PSIzMjAiIHdpZHRoPSIyMDAiIGhlaWdodD0iODAiIHJ4PSI4IiByeT0iOCIgZmlsbD0iIzFlMjkzYiIgc3Ryb2tlPSIjMzM0MTU1IiBzdHJva2Utd2lkdGg9IjEuNSIgLz4KICAgICAgPHJlY3QgeD0iMTY0OCIgeT0iMzI0IiB3aWR0aD0iMTg0IiBoZWlnaHQ9IjQiIHJ4PSIyIiBmaWxsPSIjMDU5NjY5IiAvPgogICAgICA8dGV4dCB4PSIxNzQwIiB5PSIzNTUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJjZW50cmFsIiBmb250LWZhbWlseT0iLWFwcGxlLXN5c3RlbSwgQmxpbmtNYWNTeXN0ZW1Gb250LCAnU2Vnb2UgVUknLCBJbnRlciwgUm9ib3RvLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEzIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjZjhmYWZjIj5Db3N0IENhbGN1bGF0b3I8L3RleHQ+CiAgICAgIDx0ZXh0IHg9IjE3NDAiIHk9IjM3MyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZvbnQtZmFtaWx5PSItYXBwbGUtc3lzdGVtLCBCbGlua01hY1N5c3RlbUZvbnQsICdTZWdvZSBVSScsIEludGVyLCBSb2JvdG8sIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTAuNSIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzk0YTNiOCI+W0RPTkVdIHNyYy9jb3N0Lm1qczwvdGV4dD4KICAgIDwvZz4KICAgIDxnIGRhdGEtYmxvY2staWQ9InRlc3Qtc3VpdGUiIGRhdGEtYmxvY2sta2luZD0icHJvY2VzcyIgZmlsdGVyPSJ1cmwoI2Jsb2NrLXNoYWRvdykiPgogICAgICA8cmVjdCB4PSIxNDAiIHk9IjU2MCIgd2lkdGg9IjIwMCIgaGVpZ2h0PSI4MCIgcng9IjgiIHJ5PSI4IiBmaWxsPSIjMWUyOTNiIiBzdHJva2U9IiMzMzQxNTUiIHN0cm9rZS13aWR0aD0iMS41IiAvPgogICAgICA8cmVjdCB4PSIxNDQiIHk9IjU2OCIgd2lkdGg9IjQiIGhlaWdodD0iNjQiIHJ4PSIyIiBmaWxsPSIjMDU5NjY5IiAvPgogICAgICA8dGV4dCB4PSIyNDMiIHk9IjU5MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZvbnQtZmFtaWx5PSItYXBwbGUtc3lzdGVtLCBCbGlua01hY1N5c3RlbUZvbnQsICdTZWdvZSBVSScsIEludGVyLCBSb2JvdG8sIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiNmOGZhZmMiPlVuaXQgJmFtcDsgQ0xJIFRlc3RzPC90ZXh0PgogICAgICA8dGV4dCB4PSIyNDMiIHk9IjYxMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZvbnQtZmFtaWx5PSItYXBwbGUtc3lzdGVtLCBCbGlua01hY1N5c3RlbUZvbnQsICdTZWdvZSBVSScsIEludGVyLCBSb2JvdG8sIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTAuNSIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzk0YTNiOCI+W0RPTkVdIHRlc3QvdHJhbnNjcmlwdC50ZXN04oCmPC90ZXh0PgogICAgPC9nPgogIDwvZz4KICA8ZyBpZD0ibGF5ZXItZWRnZXMiPgogICAgPGcgZGF0YS1lZGdlLWlkPSJlXzEiPgogICAgICA8cGF0aCBkPSJNIDcyMCAxMjAgTCA5MjAgMTIwIiBmaWxsPSJub25lIiBzdHJva2U9IiM5NGEzYjgiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBtYXJrZXItZW5kPSJ1cmwoI21hcmtlci1hcnJvdy1jMCkiIC8+CiAgICAgIDxyZWN0IHg9Ijc2MSIgeT0iMTA5IiB3aWR0aD0iMTE4IiBoZWlnaHQ9IjIyIiByeD0iMTEiIHJ5PSIxMSIgZmlsbD0iIzBmMTcyYSIgc3Ryb2tlPSIjMzM0MTU1IiBzdHJva2Utd2lkdGg9IjEiIC8+CiAgICAgIDx0ZXh0IHg9IjgyMCIgeT0iMTIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9Ii1hcHBsZS1zeXN0ZW0sIEJsaW5rTWFjU3lzdGVtRm9udCwgJ1NlZ29lIFVJJywgSW50ZXIsIFJvYm90bywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMSIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0iI2UyZThmMCI+YXJndiArIHYyIGZsYWdzPC90ZXh0PgogICAgPC9nPgogICAgPGcgZGF0YS1lZGdlLWlkPSJlXzIiPgogICAgICA8cGF0aCBkPSJNIDEwMjAgMTYwIEwgMTAyMCAyMzIgUSAxMDIwIDI0MCAxMDI4IDI0MCBMIDE3MzIgMjQwIFEgMTc0MCAyNDAgMTc0MCAyNDggTCAxNzQwIDMyMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOTRhM2I4IiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgbWFya2VyLWVuZD0idXJsKCNtYXJrZXItYXJyb3ctYzApIiAvPgogICAgICA8cmVjdCB4PSIxMzI3LjgiIHk9IjIyOSIgd2lkdGg9IjEwNC40IiBoZWlnaHQ9IjIyIiByeD0iMTEiIHJ5PSIxMSIgZmlsbD0iIzBmMTcyYSIgc3Ryb2tlPSIjMzM0MTU1IiBzdHJva2Utd2lkdGg9IjEiIC8+CiAgICAgIDx0ZXh0IHg9IjEzODAiIHk9IjI0MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZvbnQtZmFtaWx5PSItYXBwbGUtc3lzdGVtLCBCbGlua01hY1N5c3RlbUZvbnQsICdTZWdvZSBVSScsIEludGVyLCBSb2JvdG8sIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTEiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9IiNlMmU4ZjAiPmRlZmF1bHQgcmF0ZXM8L3RleHQ+CiAgICA8L2c+CiAgICA8ZyBkYXRhLWVkZ2UtaWQ9ImVfMyI+CiAgICAgIDxwYXRoIGQ9Ik0gNjIwIDE2MCBMIDYyMCAyMzIgUSA2MjAgMjQwIDYxMiAyNDAgTCAyNDggMjQwIFEgMjQwIDI0MCAyNDAgMjQ4IEwgMjQwIDMyMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOTRhM2I4IiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgbWFya2VyLWVuZD0idXJsKCNtYXJrZXItYXJyb3ctYzApIiAvPgogICAgICA8cmVjdCB4PSIzNDcuMiIgeT0iMjI5IiB3aWR0aD0iMTY1LjYiIGhlaWdodD0iMjIiIHJ4PSIxMSIgcnk9IjExIiBmaWxsPSIjMGYxNzJhIiBzdHJva2U9IiMzMzQxNTUiIHN0cm9rZS13aWR0aD0iMSIgLz4KICAgICAgPHRleHQgeD0iNDMwIiB5PSIyNDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJjZW50cmFsIiBmb250LWZhbWlseT0iLWFwcGxlLXN5c3RlbSwgQmxpbmtNYWNTeXN0ZW1Gb250LCAnU2Vnb2UgVUknLCBJbnRlciwgUm9ib3RvLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjExIiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjZTJlOGYwIj5wYXRoIHwgLS1kaXIgYnJhaW5Sb290PC90ZXh0PgogICAgPC9nPgogICAgPGcgZGF0YS1lZGdlLWlkPSJlXzQiPgogICAgICA8cGF0aCBkPSJNIDM0MCAzNjAgTCA2MDAgMzYwIiBmaWxsPSJub25lIiBzdHJva2U9IiM5NGEzYjgiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBtYXJrZXItZW5kPSJ1cmwoI21hcmtlci1hcnJvdy1jMCkiIC8+CiAgICAgIDxyZWN0IHg9IjM4MC40IiB5PSIzNDkiIHdpZHRoPSIxNzkuMiIgaGVpZ2h0PSIyMiIgcng9IjExIiByeT0iMTEiIGZpbGw9IiMwZjE3MmEiIHN0cm9rZT0iIzMzNDE1NSIgc3Ryb2tlLXdpZHRoPSIxIiAvPgogICAgICA8dGV4dCB4PSI0NzAiIHk9IjM2MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZvbnQtZmFtaWx5PSItYXBwbGUtc3lzdGVtLCBCbGlua01hY1N5c3RlbUZvbnQsICdTZWdvZSBVSScsIEludGVyLCBSb2JvdG8sIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTEiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9IiNlMmU4ZjAiPnRyYW5zY3JpcHQuanNvbmwgKyBpZChzKTwvdGV4dD4KICAgIDwvZz4KICAgIDxnIGRhdGEtZWRnZS1pZD0iZV81Ij4KICAgICAgPHBhdGggZD0iTSA4NDAgMzYwIEwgMTA4MCAzNjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzk0YTNiOCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG1hcmtlci1lbmQ9InVybCgjbWFya2VyLWFycm93LWMwKSIgLz4KICAgICAgPHJlY3QgeD0iODgwLjYiIHk9IjM0OSIgd2lkdGg9IjE1OC44IiBoZWlnaHQ9IjIyIiByeD0iMTEiIHJ5PSIxMSIgZmlsbD0iIzBmMTcyYSIgc3Ryb2tlPSIjMzM0MTU1IiBzdHJva2Utd2lkdGg9IjEiIC8+CiAgICAgIDx0ZXh0IHg9Ijk2MCIgeT0iMzYwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9Ii1hcHBsZS1zeXN0ZW0sIEJsaW5rTWFjU3lzdGVtRm9udCwgJ1NlZ29lIFVJJywgSW50ZXIsIFJvYm90bywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMSIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0iI2UyZThmMCI+dHVybnMgKyBza2lwcGVkX2xpbmVzPC90ZXh0PgogICAgPC9nPgogICAgPGcgZGF0YS1lZGdlLWlkPSJlXzYiPgogICAgICA8cGF0aCBkPSJNIDEzNjAgMzYwIEwgMTY0MCAzNjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzk0YTNiOCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG1hcmtlci1lbmQ9InVybCgjbWFya2VyLWFycm93LWMwKSIgLz4KICAgICAgPHJlY3QgeD0iMTQwMy42IiB5PSIzNDkiIHdpZHRoPSIxOTIuOCIgaGVpZ2h0PSIyMiIgcng9IjExIiByeT0iMTEiIGZpbGw9IiMwZjE3MmEiIHN0cm9rZT0iIzMzNDE1NSIgc3Ryb2tlLXdpZHRoPSIxIiAvPgogICAgICA8dGV4dCB4PSIxNTAwIiB5PSIzNjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJjZW50cmFsIiBmb250LWZhbWlseT0iLWFwcGxlLXN5c3RlbSwgQmxpbmtNYWNTeXN0ZW1Gb250LCAnU2Vnb2UgVUknLCBJbnRlciwgUm9ib3RvLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjExIiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjZTJlOGYwIj50b2tlbnMgKyByYXRlcyAtJmd0OyBjb3N0X3VzZDwvdGV4dD4KICAgIDwvZz4KICAgIDxnIGRhdGEtZWRnZS1pZD0iZV83Ij4KICAgICAgPHBhdGggZD0iTSAxMjIwIDMyMCBMIDEyMjAgMjQ4IFEgMTIyMCAyNDAgMTIxMiAyNDAgTCAyNDggMjQwIFEgMjQwIDI0MCAyNDAgMjMyIEwgMjQwIDE2MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOTRhM2I4IiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWRhc2hhcnJheT0iNyA1IiBtYXJrZXItZW5kPSJ1cmwoI21hcmtlci1hcnJvdy1jMCkiIC8+CiAgICAgIDxyZWN0IHg9IjYzMC4yIiB5PSIyMjkiIHdpZHRoPSIxOTkuNiIgaGVpZ2h0PSIyMiIgcng9IjExIiByeT0iMTEiIGZpbGw9IiMwZjE3MmEiIHN0cm9rZT0iIzMzNDE1NSIgc3Ryb2tlLXdpZHRoPSIxIiAvPgogICAgICA8dGV4dCB4PSI3MzAiIHk9IjI0MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZvbnQtZmFtaWx5PSItYXBwbGUtc3lzdGVtLCBCbGlua01hY1N5c3RlbUZvbnQsICdTZWdvZSBVSScsIEludGVyLCBSb2JvdG8sIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTEiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9IiNlMmU4ZjAiPnN1bW1hcnkgfCBzZXNzaW9ucyArIHRvdGFsczwvdGV4dD4KICAgIDwvZz4KICAgIDxnIGRhdGEtZWRnZS1pZD0iZV84Ij4KICAgICAgPHBhdGggZD0iTSAzNDAgMTIwIEwgNDIzLjg4IDEyMCBRIDQzMCAxMjAgNDMwIDExMy44OCBMIDQzMCAxMTIuNTIgUSA0MzAgMTA2LjQgNDM2LjEyIDEwNi40IEwgNTIwIDEwNi40IiBmaWxsPSJub25lIiBzdHJva2U9IiM5NGEzYjgiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBtYXJrZXItZW5kPSJ1cmwoI21hcmtlci1hcnJvdy1jMCkiIC8+CiAgICAgIDxyZWN0IHg9IjM4MS4yIiB5PSIxMDIuMiIgd2lkdGg9Ijk3LjYiIGhlaWdodD0iMjIiIHJ4PSIxMSIgcnk9IjExIiBmaWxsPSIjMGYxNzJhIiBzdHJva2U9IiMzMzQxNTUiIHN0cm9rZS13aWR0aD0iMSIgLz4KICAgICAgPHRleHQgeD0iNDMwIiB5PSIxMTMuMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZvbnQtZmFtaWx5PSItYXBwbGUtc3lzdGVtLCBCbGlua01hY1N5c3RlbUZvbnQsICdTZWdvZSBVSScsIEludGVyLCBSb2JvdG8sIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTEiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9IiNlMmU4ZjAiPmpzb24gfCB0YWJsZTwvdGV4dD4KICAgIDwvZz4KICAgIDxnIGRhdGEtZWRnZS1pZD0iZV85Ij4KICAgICAgPHBhdGggZD0iTSAxNDAgNjAwIEwgNjYgNjAwIFEgNTggNjAwIDU4IDU5MiBMIDU4IDE4MCBRIDU4IDE3MiA2NiAxNzIgTCA0OTAgMTcyIFEgNDk4IDE3MiA0OTggMTY0IEwgNDk4IDE0MS42IFEgNDk4IDEzMy42IDUwNiAxMzMuNiBMIDUyMCAxMzMuNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOTRhM2I4IiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWRhc2hhcnJheT0iNyA1IiBtYXJrZXItZW5kPSJ1cmwoI21hcmtlci1hcnJvdy1jMCkiIC8+CiAgICAgIDxyZWN0IHg9Ii0yOC4yIiB5PSIxNjUuOCIgd2lkdGg9IjE3Mi40IiBoZWlnaHQ9IjIyIiByeD0iMTEiIHJ5PSIxMSIgZmlsbD0iIzBmMTcyYSIgc3Ryb2tlPSIjMzM0MTU1IiBzdHJva2Utd2lkdGg9IjEiIC8+CiAgICAgIDx0ZXh0IHg9IjU4IiB5PSIxNzYuOCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZvbnQtZmFtaWx5PSItYXBwbGUtc3lzdGVtLCBCbGlua01hY1N5c3RlbUZvbnQsICdTZWdvZSBVSScsIEludGVyLCBSb2JvdG8sIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTEiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9IiNlMmU4ZjAiPnYxICsgdjIgYmxhY2stYm94IHRlc3RzPC90ZXh0PgogICAgPC9nPgogICAgPGcgZGF0YS1lZGdlLWlkPSJlXzEwIj4KICAgICAgPHBhdGggZD0iTSAyNDAgNTYwIEwgMjQwIDQ4OCBRIDI0MCA0ODAgMjQ4IDQ4MCBMIDcxMiA0ODAgUSA3MjAgNDgwIDcyMCA0NzIgTCA3MjAgNDAwIiBmaWxsPSJub25lIiBzdHJva2U9IiM5NGEzYjgiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtZGFzaGFycmF5PSI3IDUiIG1hcmtlci1lbmQ9InVybCgjbWFya2VyLWFycm93LWMwKSIgLz4KICAgICAgPHJlY3QgeD0iNDM4IiB5PSI0NjkiIHdpZHRoPSI4NCIgaGVpZ2h0PSIyMiIgcng9IjExIiByeT0iMTEiIGZpbGw9IiMwZjE3MmEiIHN0cm9rZT0iIzMzNDE1NSIgc3Ryb2tlLXdpZHRoPSIxIiAvPgogICAgICA8dGV4dCB4PSI0ODAiIHk9IjQ4MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZvbnQtZmFtaWx5PSItYXBwbGUtc3lzdGVtLCBCbGlua01hY1N5c3RlbUZvbnQsICdTZWdvZSBVSScsIEludGVyLCBSb2JvdG8sIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTEiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9IiNlMmU4ZjAiPnVuaXQgdGVzdHM8L3RleHQ+CiAgICA8L2c+CiAgPC9nPgo8L3N2Zz4=" alt="Small Tier Architecture"/>
+    <div class="diag-cap">Small Tier (bench-small · Port 8091) — 8 nodes, 3 groups, 10 edges · summary = ~318 tokens</div>
+  </div>
+
+  <div class="diag-box">
+    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNzM2IiBoZWlnaHQ9Ijk1NiIgdmlld0JveD0iNzIgLTggMTczNiA5NTYiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0iVGVsZW1ldHJ5IFN0b3JlLCBSRVNUIEFQSSwgQnVkZ2V0cyAmYW1wOyBDb21wYXJlICh2MikiPgogIDx0aXRsZT5UZWxlbWV0cnkgU3RvcmUsIFJFU1QgQVBJLCBCdWRnZXRzICZhbXA7IENvbXBhcmUgKHYyKTwvdGl0bGU+CiAgPGRlZnM+CiAgICA8ZmlsdGVyIGlkPSJibG9jay1zaGFkb3ciIHg9Ii0xMCUiIHk9Ii0xMCUiIHdpZHRoPSIxMjUlIiBoZWlnaHQ9IjEzMCUiPgogICAgICA8ZmVEcm9wU2hhZG93IGR4PSIwIiBkeT0iMiIgc3RkRGV2aWF0aW9uPSIzIiBmbG9vZC1jb2xvcj0iIzAwMDAwMCIgZmxvb2Qtb3BhY2l0eT0iMC4zMiIgLz4KICAgIDwvZmlsdGVyPgogICAgPG1hcmtlciBpZD0ibWFya2VyLWFycm93LWMwIiB2aWV3Qm94PSIwIDAgMTAgMTAiIHJlZlg9IjkiIHJlZlk9IjUiIG1hcmtlcldpZHRoPSIxMCIgbWFya2VySGVpZ2h0PSIxMCIgbWFya2VyVW5pdHM9InVzZXJTcGFjZU9uVXNlIiBvcmllbnQ9ImF1dG8tc3RhcnQtcmV2ZXJzZSI+CiAgICAgIDxwYXRoIGQ9Ik0gMSAxLjUgTCA5LjUgNSBMIDEgOC41IEwgMyA1IFoiIGZpbGw9IiM5NGEzYjgiIC8+CiAgICA8L21hcmtlcj4KICAgIDxtYXJrZXIgaWQ9Im1hcmtlci1vcGVuLWFycm93LWMwIiB2aWV3Qm94PSIwIDAgMTAgMTAiIHJlZlg9IjguOCIgcmVmWT0iNSIgbWFya2VyV2lkdGg9IjEwIiBtYXJrZXJIZWlnaHQ9IjEwIiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIG9yaWVudD0iYXV0by1zdGFydC1yZXZlcnNlIj4KICAgICAgPHBhdGggZD0iTSAxLjUgMS41IEwgOSA1IEwgMS41IDguNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOTRhM2I4IiBzdHJva2Utd2lkdGg9IjEuNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiAvPgogICAgPC9tYXJrZXI+CiAgICA8bWFya2VyIGlkPSJtYXJrZXItZGlhbW9uZC1jMCIgdmlld0JveD0iMCAwIDEwIDEwIiByZWZYPSI5IiByZWZZPSI1IiBtYXJrZXJXaWR0aD0iMTAiIG1hcmtlckhlaWdodD0iMTAiIG1hcmtlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgb3JpZW50PSJhdXRvLXN0YXJ0LXJldmVyc2UiPgogICAgICA8cGF0aCBkPSJNIDEgNSBMIDUgMS41IEwgOSA1IEwgNSA4LjUgWiIgZmlsbD0iIzk0YTNiOCIgLz4KICAgIDwvbWFya2VyPgogICAgPG1hcmtlciBpZD0ibWFya2VyLWNpcmNsZS1jMCIgdmlld0JveD0iMCAwIDEwIDEwIiByZWZYPSI3LjgiIHJlZlk9IjUiIG1hcmtlcldpZHRoPSIxMCIgbWFya2VySGVpZ2h0PSIxMCIgbWFya2VyVW5pdHM9InVzZXJTcGFjZU9uVXNlIiBvcmllbnQ9ImF1dG8tc3RhcnQtcmV2ZXJzZSI+CiAgICAgIDxjaXJjbGUgY3g9IjUiIGN5PSI1IiByPSIzIiBmaWxsPSIjOTRhM2I4IiAvPgogICAgPC9tYXJrZXI+CiAgPC9kZWZzPgogIDxyZWN0IHg9IjcyIiB5PSItOCIgd2lkdGg9IjE3MzYiIGhlaWdodD0iOTU2IiBmaWxsPSIjMGYxNzJhIiAvPgogIDxnIGlkPSJsYXllci1ncm91cHMiPgogICAgPGcgZGF0YS1ibG9jay1pZD0iY2xpIiBkYXRhLWJsb2NrLWtpbmQ9Imdyb3VwIj4KICAgICAgPHJlY3QgeD0iMTIwIiB5PSI0MCIgd2lkdGg9IjI0MCIgaGVpZ2h0PSIxNDAiIHJ4PSIxMiIgcnk9IjEyIiBmaWxsPSIjMWUyOTNiIiBmaWxsLW9wYWNpdHk9IjAuNDgiIHN0cm9rZT0iIzY0NzQ4QiIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1kYXNoYXJyYXk9IjcgNSIgLz4KICAgICAgPHJlY3QgeD0iMTMyIiB5PSI1MCIgd2lkdGg9IjEyNC44IiBoZWlnaHQ9IjI0IiByeD0iNiIgcnk9IjYiIGZpbGw9IiMwZjE3MmEiIHN0cm9rZT0iIzY0NzQ4QiIgc3Ryb2tlLW9wYWNpdHk9IjAuNTUiIHN0cm9rZS13aWR0aD0iMSIgLz4KICAgICAgPGNpcmNsZSBjeD0iMTQyIiBjeT0iNjIiIHI9IjMiIGZpbGw9IiM2NDc0OEIiIC8+CiAgICAgIDx0ZXh0IHg9IjE1MCIgeT0iNjIiIGRvbWluYW50LWJhc2VsaW5lPSJjZW50cmFsIiBmb250LWZhbWlseT0iLWFwcGxlLXN5c3RlbSwgQmxpbmtNYWNTeXN0ZW1Gb250LCAnU2Vnb2UgVUknLCBJbnRlciwgUm9ib3RvLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjExIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjZjhmYWZjIj5DTEkgRW50cnlwb2ludDwvdGV4dD4KICAgIDwvZz4KICAgIDxnIGRhdGEtYmxvY2staWQ9ImNvcmUiIGRhdGEtYmxvY2sta2luZD0iZ3JvdXAiPgogICAgICA8cmVjdCB4PSIxMjAiIHk9IjI4MCIgd2lkdGg9IjE2NDAiIGhlaWdodD0iMTQwIiByeD0iMTIiIHJ5PSIxMiIgZmlsbD0iIzFlMjkzYiIgZmlsbC1vcGFjaXR5PSIwLjQ4IiBzdHJva2U9IiM2NDc0OEIiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtZGFzaGFycmF5PSI3IDUiIC8+CiAgICAgIDxyZWN0IHg9IjEzMiIgeT0iMjkwIiB3aWR0aD0iMTg5LjYiIGhlaWdodD0iMjQiIHJ4PSI2IiByeT0iNiIgZmlsbD0iIzBmMTcyYSIgc3Ryb2tlPSIjNjQ3NDhCIiBzdHJva2Utb3BhY2l0eT0iMC41NSIgc3Ryb2tlLXdpZHRoPSIxIiAvPgogICAgICA8Y2lyY2xlIGN4PSIxNDIiIGN5PSIzMDIiIHI9IjMiIGZpbGw9IiM2NDc0OEIiIC8+CiAgICAgIDx0ZXh0IHg9IjE1MCIgeT0iMzAyIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9Ii1hcHBsZS1zeXN0ZW0sIEJsaW5rTWFjU3lzdGVtRm9udCwgJ1NlZ29lIFVJJywgSW50ZXIsIFJvYm90bywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMSIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iI2Y4ZmFmYyI+SW5nZXN0aW9uICZhbXA7IFBlcnNpc3RlbmNlPC90ZXh0PgogICAgPC9nPgogICAgPGcgZGF0YS1ibG9jay1pZD0iZG9tYWluIiBkYXRhLWJsb2NrLWtpbmQ9Imdyb3VwIj4KICAgICAgPHJlY3QgeD0iMTIwIiB5PSI1MjAiIHdpZHRoPSIzNjAiIGhlaWdodD0iMTQwIiByeD0iMTIiIHJ5PSIxMiIgZmlsbD0iIzFlMjkzYiIgZmlsbC1vcGFjaXR5PSIwLjQ4IiBzdHJva2U9IiM2NDc0OEIiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtZGFzaGFycmF5PSI3IDUiIC8+CiAgICAgIDxyZWN0IHg9IjEzMiIgeT0iNTMwIiB3aWR0aD0iMjExLjIiIGhlaWdodD0iMjQiIHJ4PSI2IiByeT0iNiIgZmlsbD0iIzBmMTcyYSIgc3Ryb2tlPSIjNjQ3NDhCIiBzdHJva2Utb3BhY2l0eT0iMC41NSIgc3Ryb2tlLXdpZHRoPSIxIiAvPgogICAgICA8Y2lyY2xlIGN4PSIxNDIiIGN5PSI1NDIiIHI9IjMiIGZpbGw9IiM2NDc0OEIiIC8+CiAgICAgIDx0ZXh0IHg9IjE1MCIgeT0iNTQyIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9Ii1hcHBsZS1zeXN0ZW0sIEJsaW5rTWFjU3lzdGVtRm9udCwgJ1NlZ29lIFVJJywgSW50ZXIsIFJvYm90bywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMSIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iI2Y4ZmFmYyI+QW5hbHl0aWNzLCBBbGVydHMgJmFtcDsgRXhwb3J0PC90ZXh0PgogICAgPC9nPgogICAgPGcgZGF0YS1ibG9jay1pZD0iaHR0cCIgZGF0YS1ibG9jay1raW5kPSJncm91cCI+CiAgICAgIDxyZWN0IHg9IjEyMCIgeT0iNzYwIiB3aWR0aD0iNjIwIiBoZWlnaHQ9IjE0MCIgcng9IjEyIiByeT0iMTIiIGZpbGw9IiMxZTI5M2IiIGZpbGwtb3BhY2l0eT0iMC40OCIgc3Ryb2tlPSIjNjQ3NDhCIiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWRhc2hhcnJheT0iNyA1IiAvPgogICAgICA8cmVjdCB4PSIxMzIiIHk9Ijc3MCIgd2lkdGg9IjEzOS4yIiBoZWlnaHQ9IjI0IiByeD0iNiIgcnk9IjYiIGZpbGw9IiMwZjE3MmEiIHN0cm9rZT0iIzY0NzQ4QiIgc3Ryb2tlLW9wYWNpdHk9IjAuNTUiIHN0cm9rZS13aWR0aD0iMSIgLz4KICAgICAgPGNpcmNsZSBjeD0iMTQyIiBjeT0iNzgyIiByPSIzIiBmaWxsPSIjNjQ3NDhCIiAvPgogICAgICA8dGV4dCB4PSIxNTAiIHk9Ijc4MiIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZvbnQtZmFtaWx5PSItYXBwbGUtc3lzdGVtLCBCbGlua01hY1N5c3RlbUZvbnQsICdTZWdvZSBVSScsIEludGVyLCBSb2JvdG8sIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTEiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiNmOGZhZmMiPkhUVFAgUkVTVCBTZXJ2ZXI8L3RleHQ+CiAgICA8L2c+CiAgPC9nPgogIDxnIGlkPSJsYXllci1ibG9ja3MiPgogICAgPGcgZGF0YS1ibG9jay1pZD0iY2xpIiBkYXRhLWJsb2NrLWtpbmQ9InRlcm1pbmFsIiBmaWx0ZXI9InVybCgjYmxvY2stc2hhZG93KSI+CiAgICAgIDxyZWN0IHg9IjE0MCIgeT0iODAiIHdpZHRoPSIyMDAiIGhlaWdodD0iODAiIHJ4PSI0MCIgcnk9IjQwIiBmaWxsPSIjMWUyOTNiIiBzdHJva2U9IiMwNTk2NjkiIHN0cm9rZS13aWR0aD0iMS43NSIgLz4KICAgICAgPHRleHQgeD0iMjQwIiB5PSIxMTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJjZW50cmFsIiBmb250LWZhbWlseT0iLWFwcGxlLXN5c3RlbSwgQmxpbmtNYWNTeXN0ZW1Gb250LCAnU2Vnb2UgVUknLCBJbnRlciwgUm9ib3RvLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEzIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjZjhmYWZjIj5DTEkgUnVubmVyPC90ZXh0PgogICAgICA8dGV4dCB4PSIyNDAiIHk9IjEzMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZvbnQtZmFtaWx5PSItYXBwbGUtc3lzdGVtLCBCbGlua01hY1N5c3RlbUZvbnQsICdTZWdvZSBVSScsIEludGVyLCBSb2JvdG8sIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTAuNSIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzk0YTNiOCI+W0RPTkVdIGJpbi9jbGkubWpzPC90ZXh0PgogICAgPC9nPgogICAgPGcgZGF0YS1ibG9jay1pZD0iYnJhaW5fZnMiIGRhdGEtYmxvY2sta2luZD0iaW8iIGZpbHRlcj0idXJsKCNibG9jay1zaGFkb3cpIj4KICAgICAgPHBvbHlnb24gcG9pbnRzPSIxNTgsMzIwIDQ4MCwzMjAgNDYyLDQwMCAxNDAsNDAwIiBmaWxsPSIjMWUyOTNiIiBzdHJva2U9IiMwNTk2NjkiIHN0cm9rZS13aWR0aD0iMS43NSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgLz4KICAgICAgPHRleHQgeD0iMzEwIiB5PSIzNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJjZW50cmFsIiBmb250LWZhbWlseT0iLWFwcGxlLXN5c3RlbSwgQmxpbmtNYWNTeXN0ZW1Gb250LCAnU2Vnb2UgVUknLCBJbnRlciwgUm9ib3RvLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEzIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjZjhmYWZjIj5CcmFpbiBUcmFuc2NyaXB0czwvdGV4dD4KICAgICAgPHRleHQgeD0iMzEwIiB5PSIzNzAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJjZW50cmFsIiBmb250LWZhbWlseT0iLWFwcGxlLXN5c3RlbSwgQmxpbmtNYWNTeXN0ZW1Gb250LCAnU2Vnb2UgVUknLCBJbnRlciwgUm9ib3RvLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEwLjUiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiM5NGEzYjgiPltET05FXSAmbHQ7YnJhaW5Sb290Jmd0Oy8mbHQ7aWQmZ3Q7Ly5zeXN0ZW1fZ2VuZXJhdGVkL2xvZ3PigKY8L3RleHQ+CiAgICA8L2c+CiAgICA8ZyBkYXRhLWJsb2NrLWlkPSJzdG9yZSIgZGF0YS1ibG9jay1raW5kPSJkYXRhYmFzZSIgZmlsdGVyPSJ1cmwoI2Jsb2NrLXNoYWRvdykiPgogICAgICA8cGF0aCBkPSJNIDY2MCAzMzMgTCA2NjAgMzg3IEEgMTIwIDEzIDAgMCAwIDkwMCAzODcgTCA5MDAgMzMzIFoiIGZpbGw9IiMxZTI5M2IiIHN0cm9rZT0iIzA1OTY2OSIgc3Ryb2tlLXdpZHRoPSIxLjc1IiAvPgogICAgICA8ZWxsaXBzZSBjeD0iNzgwIiBjeT0iMzMzIiByeD0iMTIwIiByeT0iMTMiIGZpbGw9IiMxZTI5M2IiIHN0cm9rZT0iIzA1OTY2OSIgc3Ryb2tlLXdpZHRoPSIxLjc1IiAvPgogICAgICA8ZWxsaXBzZSBjeD0iNzgwIiBjeT0iMzMzIiByeD0iMTE5IiByeT0iMTIiIGZpbGw9IiMwNTk2NjkiIGZpbGwtb3BhY2l0eT0iMC4xNCIgc3Ryb2tlPSJub25lIiAvPgogICAgICA8dGV4dCB4PSI3ODAiIHk9IjM1OC41IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9Ii1hcHBsZS1zeXN0ZW0sIEJsaW5rTWFjU3lzdGVtRm9udCwgJ1NlZ29lIFVJJywgSW50ZXIsIFJvYm90bywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMyIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iI2Y4ZmFmYyI+SW5jcmVtZW50YWwgSlNPTiBTdG9yZTwvdGV4dD4KICAgICAgPHRleHQgeD0iNzgwIiB5PSIzNzYuNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZvbnQtZmFtaWx5PSItYXBwbGUtc3lzdGVtLCBCbGlua01hY1N5c3RlbUZvbnQsICdTZWdvZSBVSScsIEludGVyLCBSb2JvdG8sIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTAuNSIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzk0YTNiOCI+W0RPTkVdIHNyYy9zdG9yZS5tanM8L3RleHQ+CiAgICA8L2c+CiAgICA8ZyBkYXRhLWJsb2NrLWlkPSJwYXJzZXIiIGRhdGEtYmxvY2sta2luZD0icHJvY2VzcyIgZmlsdGVyPSJ1cmwoI2Jsb2NrLXNoYWRvdykiPgogICAgICA8cmVjdCB4PSIxMTAwIiB5PSIzMjAiIHdpZHRoPSIyMDAiIGhlaWdodD0iODAiIHJ4PSI4IiByeT0iOCIgZmlsbD0iIzFlMjkzYiIgc3Ryb2tlPSIjMzM0MTU1IiBzdHJva2Utd2lkdGg9IjEuNSIgLz4KICAgICAgPHJlY3QgeD0iMTEwNCIgeT0iMzI4IiB3aWR0aD0iNCIgaGVpZ2h0PSI2NCIgcng9IjIiIGZpbGw9IiMwNTk2NjkiIC8+CiAgICAgIDx0ZXh0IHg9IjEyMDMiIHk9IjM1MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZvbnQtZmFtaWx5PSItYXBwbGUtc3lzdGVtLCBCbGlua01hY1N5c3RlbUZvbnQsICdTZWdvZSBVSScsIEludGVyLCBSb2JvdG8sIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiNmOGZhZmMiPlRyYW5zY3JpcHQgUGFyc2VyPC90ZXh0PgogICAgICA8dGV4dCB4PSIxMjAzIiB5PSIzNzAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJjZW50cmFsIiBmb250LWZhbWlseT0iLWFwcGxlLXN5c3RlbSwgQmxpbmtNYWNTeXN0ZW1Gb250LCAnU2Vnb2UgVUknLCBJbnRlciwgUm9ib3RvLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEwLjUiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiM5NGEzYjgiPltET05FXSBzcmMvcGFyc2VyLm1qczwvdGV4dD4KICAgIDwvZz4KICAgIDxnIGRhdGEtYmxvY2staWQ9ImJ1ZGdldHMiIGRhdGEtYmxvY2sta2luZD0iZGF0YWJhc2UiIGZpbHRlcj0idXJsKCNibG9jay1zaGFkb3cpIj4KICAgICAgPHBhdGggZD0iTSAxNDQwIDMzMyBMIDE0NDAgMzg3IEEgMTUwIDEzIDAgMCAwIDE3NDAgMzg3IEwgMTc0MCAzMzMgWiIgZmlsbD0iIzFlMjkzYiIgc3Ryb2tlPSIjMDU5NjY5IiBzdHJva2Utd2lkdGg9IjEuNzUiIC8+CiAgICAgIDxlbGxpcHNlIGN4PSIxNTkwIiBjeT0iMzMzIiByeD0iMTUwIiByeT0iMTMiIGZpbGw9IiMxZTI5M2IiIHN0cm9rZT0iIzA1OTY2OSIgc3Ryb2tlLXdpZHRoPSIxLjc1IiAvPgogICAgICA8ZWxsaXBzZSBjeD0iMTU5MCIgY3k9IjMzMyIgcng9IjE0OSIgcnk9IjEyIiBmaWxsPSIjMDU5NjY5IiBmaWxsLW9wYWNpdHk9IjAuMTQiIHN0cm9rZT0ibm9uZSIgLz4KICAgICAgPHRleHQgeD0iMTU5MCIgeT0iMzU4LjUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJjZW50cmFsIiBmb250LWZhbWlseT0iLWFwcGxlLXN5c3RlbSwgQmxpbmtNYWNTeXN0ZW1Gb250LCAnU2Vnb2UgVUknLCBJbnRlciwgUm9ib3RvLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEzIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjZjhmYWZjIj5CdWRnZXQgU3RvcmUgJmFtcDsgQ29zdCBFc3RpbWF0b3I8L3RleHQ+CiAgICAgIDx0ZXh0IHg9IjE1OTAiIHk9IjM3Ni41IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9Ii1hcHBsZS1zeXN0ZW0sIEJsaW5rTWFjU3lzdGVtRm9udCwgJ1NlZ29lIFVJJywgSW50ZXIsIFJvYm90bywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMC41IiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjOTRhM2I4Ij5bRE9ORV0gc3JjL2J1ZGdldHMubWpzPC90ZXh0PgogICAgPC9nPgogICAgPGcgZGF0YS1ibG9jay1pZD0iYW5hbHl0aWNzIiBkYXRhLWJsb2NrLWtpbmQ9InByb2Nlc3MiIGZpbHRlcj0idXJsKCNibG9jay1zaGFkb3cpIj4KICAgICAgPHJlY3QgeD0iMTQwIiB5PSI1NjAiIHdpZHRoPSIzMjAiIGhlaWdodD0iODAiIHJ4PSI4IiByeT0iOCIgZmlsbD0iIzFlMjkzYiIgc3Ryb2tlPSIjMzM0MTU1IiBzdHJva2Utd2lkdGg9IjEuNSIgLz4KICAgICAgPHJlY3QgeD0iMTQ0IiB5PSI1NjgiIHdpZHRoPSI0IiBoZWlnaHQ9IjY0IiByeD0iMiIgZmlsbD0iIzA1OTY2OSIgLz4KICAgICAgPHRleHQgeD0iMzAzIiB5PSI1OTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJjZW50cmFsIiBmb250LWZhbWlseT0iLWFwcGxlLXN5c3RlbSwgQmxpbmtNYWNTeXN0ZW1Gb250LCAnU2Vnb2UgVUknLCBJbnRlciwgUm9ib3RvLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEzIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjZjhmYWZjIj5TdW1tYXJ5LCBBbGVydHMsIENvbXBhcmUgJmFtcDsgRXhwb3J0PC90ZXh0PgogICAgICA8dGV4dCB4PSIzMDMiIHk9IjYxMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZvbnQtZmFtaWx5PSItYXBwbGUtc3lzdGVtLCBCbGlua01hY1N5c3RlbUZvbnQsICdTZWdvZSBVSScsIEludGVyLCBSb2JvdG8sIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTAuNSIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzk0YTNiOCI+W0RPTkVdIHNyYy9hbmFseXRpY3MubWpzPC90ZXh0PgogICAgPC9nPgogICAgPGcgZGF0YS1ibG9jay1pZD0ic2VydmVyIiBkYXRhLWJsb2NrLWtpbmQ9InNlcnZpY2UiIGZpbHRlcj0idXJsKCNibG9jay1zaGFkb3cpIj4KICAgICAgPHJlY3QgeD0iMTQwIiB5PSI4MDAiIHdpZHRoPSIyMDAiIGhlaWdodD0iODAiIHJ4PSI4IiByeT0iOCIgZmlsbD0iIzFlMjkzYiIgc3Ryb2tlPSIjMzM0MTU1IiBzdHJva2Utd2lkdGg9IjEuNSIgLz4KICAgICAgPHJlY3QgeD0iMTQ4IiB5PSI4MDQiIHdpZHRoPSIxODQiIGhlaWdodD0iNCIgcng9IjIiIGZpbGw9IiMwNTk2NjkiIC8+CiAgICAgIDx0ZXh0IHg9IjI0MCIgeT0iODM1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9Ii1hcHBsZS1zeXN0ZW0sIEJsaW5rTWFjU3lzdGVtRm9udCwgJ1NlZ29lIFVJJywgSW50ZXIsIFJvYm90bywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMyIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iI2Y4ZmFmYyI+SFRUUCBTZXJ2ZXI8L3RleHQ+CiAgICAgIDx0ZXh0IHg9IjI0MCIgeT0iODUzIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9Ii1hcHBsZS1zeXN0ZW0sIEJsaW5rTWFjU3lzdGVtRm9udCwgJ1NlZ29lIFVJJywgSW50ZXIsIFJvYm90bywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMC41IiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjOTRhM2I4Ij5bRE9ORV0gc3JjL3NlcnZlci5tanM8L3RleHQ+CiAgICA8L2c+CiAgICA8ZyBkYXRhLWJsb2NrLWlkPSJyb3V0ZXMiIGRhdGEtYmxvY2sta2luZD0ic2VydmljZSIgZmlsdGVyPSJ1cmwoI2Jsb2NrLXNoYWRvdykiPgogICAgICA8cmVjdCB4PSI1MjAiIHk9IjgwMCIgd2lkdGg9IjIwMCIgaGVpZ2h0PSI4MCIgcng9IjgiIHJ5PSI4IiBmaWxsPSIjMWUyOTNiIiBzdHJva2U9IiMzMzQxNTUiIHN0cm9rZS13aWR0aD0iMS41IiAvPgogICAgICA8cmVjdCB4PSI1MjgiIHk9IjgwNCIgd2lkdGg9IjE4NCIgaGVpZ2h0PSI0IiByeD0iMiIgZmlsbD0iIzA1OTY2OSIgLz4KICAgICAgPHRleHQgeD0iNjIwIiB5PSI4MzUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJjZW50cmFsIiBmb250LWZhbWlseT0iLWFwcGxlLXN5c3RlbSwgQmxpbmtNYWNTeXN0ZW1Gb250LCAnU2Vnb2UgVUknLCBJbnRlciwgUm9ib3RvLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEzIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjZjhmYWZjIj5SRVNUIEFQSSBSb3V0ZXI8L3RleHQ+CiAgICAgIDx0ZXh0IHg9IjYyMCIgeT0iODUzIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9Ii1hcHBsZS1zeXN0ZW0sIEJsaW5rTWFjU3lzdGVtRm9udCwgJ1NlZ29lIFVJJywgSW50ZXIsIFJvYm90bywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMC41IiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjOTRhM2I4Ij5bRE9ORV0gc3JjL3JvdXRlcy5tanM8L3RleHQ+CiAgICA8L2c+CiAgPC9nPgogIDxnIGlkPSJsYXllci1lZGdlcyI+CiAgICA8ZyBkYXRhLWVkZ2UtaWQ9ImVfMSI+CiAgICAgIDxwYXRoIGQ9Ik0gNDgwIDM2MCBMIDU2My44OCAzNjAgUSA1NzAgMzYwIDU3MCAzNTMuODggTCA1NzAgMzUyLjUyIFEgNTcwIDM0Ni40IDU3Ni4xMiAzNDYuNCBMIDY2MCAzNDYuNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOTRhM2I4IiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgbWFya2VyLWVuZD0idXJsKCNtYXJrZXItYXJyb3ctYzApIiAvPgogICAgICA8cmVjdCB4PSI1MjEuMiIgeT0iMzQyLjIiIHdpZHRoPSI5Ny42IiBoZWlnaHQ9IjIyIiByeD0iMTEiIHJ5PSIxMSIgZmlsbD0iIzBmMTcyYSIgc3Ryb2tlPSIjMzM0MTU1IiBzdHJva2Utd2lkdGg9IjEiIC8+CiAgICAgIDx0ZXh0IHg9IjU3MCIgeT0iMzUzLjIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJjZW50cmFsIiBmb250LWZhbWlseT0iLWFwcGxlLXN5c3RlbSwgQmxpbmtNYWNTeXN0ZW1Gb250LCAnU2Vnb2UgVUknLCBJbnRlciwgUm9ib3RvLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjExIiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjZTJlOGYwIj5zdGF0IG10aW1lTXM8L3RleHQ+CiAgICA8L2c+CiAgICA8ZyBkYXRhLWVkZ2UtaWQ9ImVfMiI+CiAgICAgIDxwYXRoIGQ9Ik0gOTAwIDM2MCBMIDExMDAgMzYwIiBmaWxsPSJub25lIiBzdHJva2U9IiM5NGEzYjgiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBtYXJrZXItZW5kPSJ1cmwoI21hcmtlci1hcnJvdy1jMCkiIC8+CiAgICAgIDxyZWN0IHg9Ijk0Ny44IiB5PSIzNDkiIHdpZHRoPSIxMDQuNCIgaGVpZ2h0PSIyMiIgcng9IjExIiByeT0iMTEiIGZpbGw9IiMwZjE3MmEiIHN0cm9rZT0iIzMzNDE1NSIgc3Ryb2tlLXdpZHRoPSIxIiAvPgogICAgICA8dGV4dCB4PSIxMDAwIiB5PSIzNjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJjZW50cmFsIiBmb250LWZhbWlseT0iLWFwcGxlLXN5c3RlbSwgQmxpbmtNYWNTeXN0ZW1Gb250LCAnU2Vnb2UgVUknLCBJbnRlciwgUm9ib3RvLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjExIiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjZTJlOGYwIj5jaGFuZ2VkIEpTT05MPC90ZXh0PgogICAgPC9nPgogICAgPGcgZGF0YS1lZGdlLWlkPSJlXzMiPgogICAgICA8cGF0aCBkPSJNIDEyMDAgMzIwIEwgMTIwMCAzMDYgUSAxMjAwIDI5OCAxMTkyIDI5OCBMIDgyOC44IDI5OCBRIDgyMC44IDI5OCA4MjAuOCAzMDYgTCA4MjAuOCAzMjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzk0YTNiOCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1kYXNoYXJyYXk9IjcgNSIgbWFya2VyLWVuZD0idXJsKCNtYXJrZXItYXJyb3ctYzApIiAvPgogICAgICA8cmVjdCB4PSI5NTEuNCIgeT0iMjg3IiB3aWR0aD0iMTE4IiBoZWlnaHQ9IjIyIiByeD0iMTEiIHJ5PSIxMSIgZmlsbD0iIzBmMTcyYSIgc3Ryb2tlPSIjMzM0MTU1IiBzdHJva2Utd2lkdGg9IjEiIC8+CiAgICAgIDx0ZXh0IHg9IjEwMTAuNCIgeT0iMjk4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9Ii1hcHBsZS1zeXN0ZW0sIEJsaW5rTWFjU3lzdGVtRm9udCwgJ1NlZ29lIFVJJywgSW50ZXIsIFJvYm90bywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMSIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0iI2UyZThmMCI+c2Vzc2lvbiArIHN0ZXBzPC90ZXh0PgogICAgPC9nPgogICAgPGcgZGF0YS1lZGdlLWlkPSJlXzQiPgogICAgICA8cGF0aCBkPSJNIDc4MCA0MDAgTCA3ODAgNDcyIFEgNzgwIDQ4MCA3NzIgNDgwIEwgMzA4IDQ4MCBRIDMwMCA0ODAgMzAwIDQ4OCBMIDMwMCA1NjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzk0YTNiOCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG1hcmtlci1lbmQ9InVybCgjbWFya2VyLWFycm93LWMwKSIgLz4KICAgICAgPHJlY3QgeD0iNDc3LjYiIHk9IjQ2OSIgd2lkdGg9IjEyNC44IiBoZWlnaHQ9IjIyIiByeD0iMTEiIHJ5PSIxMSIgZmlsbD0iIzBmMTcyYSIgc3Ryb2tlPSIjMzM0MTU1IiBzdHJva2Utd2lkdGg9IjEiIC8+CiAgICAgIDx0ZXh0IHg9IjU0MCIgeT0iNDgwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9Ii1hcHBsZS1zeXN0ZW0sIEJsaW5rTWFjU3lzdGVtRm9udCwgJ1NlZ29lIFVJJywgSW50ZXIsIFJvYm90bywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMSIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0iI2UyZThmMCI+aW5kZXhlZCBzZXNzaW9uczwvdGV4dD4KICAgIDwvZz4KICAgIDxnIGRhdGEtZWRnZS1pZD0iZV81Ij4KICAgICAgPHBhdGggZD0iTSAxNTkwIDQwMCBMIDE1OTAgNDcyIFEgMTU5MCA0ODAgMTU4MiA0ODAgTCAzODggNDgwIFEgMzgwIDQ4MCAzODAgNDg4IEwgMzgwIDU2MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOTRhM2I4IiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgbWFya2VyLWVuZD0idXJsKCNtYXJrZXItYXJyb3ctYzApIiAvPgogICAgICA8cmVjdCB4PSI4OTIiIHk9IjQ2OSIgd2lkdGg9IjE4NiIgaGVpZ2h0PSIyMiIgcng9IjExIiByeT0iMTEiIGZpbGw9IiMwZjE3MmEiIHN0cm9rZT0iIzMzNDE1NSIgc3Ryb2tlLXdpZHRoPSIxIiAvPgogICAgICA8dGV4dCB4PSI5ODUiIHk9IjQ4MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZvbnQtZmFtaWx5PSItYXBwbGUtc3lzdGVtLCBCbGlua01hY1N5c3RlbUZvbnQsICdTZWdvZSBVSScsIEludGVyLCBSb2JvdG8sIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTEiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9IiNlMmU4ZjAiPnBlcnNpc3RlZCBidWRnZXRzICZhbXA7IGNvc3RzPC90ZXh0PgogICAgPC9nPgogICAgPGcgZGF0YS1lZGdlLWlkPSJlXzYiPgogICAgICA8cGF0aCBkPSJNIDI2MCAxNjAgTCAyNjAgMjMyIFEgMjYwIDI0MCAyNjggMjQwIEwgNzMxLjIgMjQwIFEgNzM5LjIgMjQwIDczOS4yIDI0OCBMIDczOS4yIDMyMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOTRhM2I4IiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgbWFya2VyLWVuZD0idXJsKCNtYXJrZXItYXJyb3ctYzApIiAvPgogICAgICA8cmVjdCB4PSI0NDcuNCIgeT0iMjI5IiB3aWR0aD0iMTA0LjQiIGhlaWdodD0iMjIiIHJ4PSIxMSIgcnk9IjExIiBmaWxsPSIjMGYxNzJhIiBzdHJva2U9IiMzMzQxNTUiIHN0cm9rZS13aWR0aD0iMSIgLz4KICAgICAgPHRleHQgeD0iNDk5LjYiIHk9IjI0MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZvbnQtZmFtaWx5PSItYXBwbGUtc3lzdGVtLCBCbGlua01hY1N5c3RlbUZvbnQsICdTZWdvZSBVSScsIEludGVyLCBSb2JvdG8sIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTEiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9IiNlMmU4ZjAiPnNjYW4gLyBsb29rdXA8L3RleHQ+CiAgICA8L2c+CiAgICA8ZyBkYXRhLWVkZ2UtaWQ9ImVfNyI+CiAgICAgIDxwYXRoIGQ9Ik0gMzAwIDE2MCBMIDMwMCAyMzIgUSAzMDAgMjQwIDMwOCAyNDAgTCAxNTgyIDI0MCBRIDE1OTAgMjQwIDE1OTAgMjQ4IEwgMTU5MCAzMjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzk0YTNiOCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG1hcmtlci1lbmQ9InVybCgjbWFya2VyLWFycm93LWMwKSIgLz4KICAgICAgPHJlY3QgeD0iODk2LjIiIHk9IjIyOSIgd2lkdGg9Ijk3LjYiIGhlaWdodD0iMjIiIHJ4PSIxMSIgcnk9IjExIiBmaWxsPSIjMGYxNzJhIiBzdHJva2U9IiMzMzQxNTUiIHN0cm9rZS13aWR0aD0iMSIgLz4KICAgICAgPHRleHQgeD0iOTQ1IiB5PSIyNDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJjZW50cmFsIiBmb250LWZhbWlseT0iLWFwcGxlLXN5c3RlbSwgQmxpbmtNYWNTeXN0ZW1Gb250LCAnU2Vnb2UgVUknLCBJbnRlciwgUm9ib3RvLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjExIiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjZTJlOGYwIj5sb2FkIGJ1ZGdldHM8L3RleHQ+CiAgICA8L2c+CiAgICA8ZyBkYXRhLWVkZ2UtaWQ9ImVfOCI+CiAgICAgIDxwYXRoIGQ9Ik0gMjIwIDE2MCBMIDIyMCAzMDAgUSAyMjAgMzA4IDIxMiAzMDggTCAxMzYgMzA4IFEgMTI4IDMwOCAxMjggMzE2IEwgMTI4IDUzMCBRIDEyOCA1MzggMTM2IDUzOCBMIDIxMiA1MzggUSAyMjAgNTM4IDIyMCA1NDYgTCAyMjAgNTYwIiBmaWxsPSJub25lIiBzdHJva2U9IiM5NGEzYjgiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBtYXJrZXItZW5kPSJ1cmwoI21hcmtlci1hcnJvdy1jMCkiIC8+CiAgICAgIDxyZWN0IHg9IjMxLjYiIHk9IjM0OSIgd2lkdGg9IjE5Mi44IiBoZWlnaHQ9IjIyIiByeD0iMTEiIHJ5PSIxMSIgZmlsbD0iIzBmMTcyYSIgc3Ryb2tlPSIjMzM0MTU1IiBzdHJva2Utd2lkdGg9IjEiIC8+CiAgICAgIDx0ZXh0IHg9IjEyOCIgeT0iMzYwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9Ii1hcHBsZS1zeXN0ZW0sIEJsaW5rTWFjU3lzdGVtRm9udCwgJ1NlZ29lIFVJJywgSW50ZXIsIFJvYm90bywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMSIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0iI2UyZThmMCI+c3VtbWFyeSAvIGFsZXJ0cyAvIGNvbXBhcmU8L3RleHQ+CiAgICA8L2c+CiAgICA8ZyBkYXRhLWVkZ2UtaWQ9ImVfOSI+CiAgICAgIDxwYXRoIGQ9Ik0gMTgwIDE2MCBMIDE4MCAzMDAgUSAxODAgMzA4IDE3MiAzMDggTCAxMzYgMzA4IFEgMTI4IDMwOCAxMjggMzE2IEwgMTI4IDc3MCBRIDEyOCA3NzggMTM2IDc3OCBMIDIzMiA3NzggUSAyNDAgNzc4IDI0MCA3ODYgTCAyNDAgODAwIiBmaWxsPSJub25lIiBzdHJva2U9IiM5NGEzYjgiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBtYXJrZXItZW5kPSJ1cmwoI21hcmtlci1hcnJvdy1jMCkiIC8+CiAgICAgIDxyZWN0IHg9IjEwMyIgeT0iNDk5IiB3aWR0aD0iNTAiIGhlaWdodD0iMjIiIHJ4PSIxMSIgcnk9IjExIiBmaWxsPSIjMGYxNzJhIiBzdHJva2U9IiMzMzQxNTUiIHN0cm9rZS13aWR0aD0iMSIgLz4KICAgICAgPHRleHQgeD0iMTI4IiB5PSI1MTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJjZW50cmFsIiBmb250LWZhbWlseT0iLWFwcGxlLXN5c3RlbSwgQmxpbmtNYWNTeXN0ZW1Gb250LCAnU2Vnb2UgVUknLCBJbnRlciwgUm9ib3RvLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjExIiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjZTJlOGYwIj5zZXJ2ZTwvdGV4dD4KICAgIDwvZz4KICAgIDxnIGRhdGEtZWRnZS1pZD0iZV8xMCI+CiAgICAgIDxwYXRoIGQ9Ik0gMzQwIDg0MCBMIDQyMiA4NDAgUSA0MzAgODQwIDQzMCA4NDggTCA0MzAgODUyIFEgNDMwIDg2MCA0MzggODYwIEwgNTIwIDg2MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOTRhM2I4IiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgbWFya2VyLWVuZD0idXJsKCNtYXJrZXItYXJyb3ctYzApIiAvPgogICAgICA8cmVjdCB4PSIzODEuMiIgeT0iODM5IiB3aWR0aD0iOTcuNiIgaGVpZ2h0PSIyMiIgcng9IjExIiByeT0iMTEiIGZpbGw9IiMwZjE3MmEiIHN0cm9rZT0iIzMzNDE1NSIgc3Ryb2tlLXdpZHRoPSIxIiAvPgogICAgICA8dGV4dCB4PSI0MzAiIHk9Ijg1MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZvbnQtZmFtaWx5PSItYXBwbGUtc3lzdGVtLCBCbGlua01hY1N5c3RlbUZvbnQsICdTZWdvZSBVSScsIEludGVyLCBSb2JvdG8sIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTEiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9IiNlMmU4ZjAiPkhUVFAgcmVxL3JlczwvdGV4dD4KICAgIDwvZz4KICAgIDxnIGRhdGEtZWRnZS1pZD0iZV8xMSI+CiAgICAgIDxwYXRoIGQ9Ik0gNTIwIDgyMCBMIDQ0NiA4MjAgUSA0MzggODIwIDQzOCA4MTIgTCA0MzggMzgxLjYgUSA0MzggMzczLjYgNDQ2IDM3My42IEwgNjYwIDM3My42IiBmaWxsPSJub25lIiBzdHJva2U9IiM5NGEzYjgiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtZGFzaGFycmF5PSI3IDUiIG1hcmtlci1lbmQ9InVybCgjbWFya2VyLWFycm93LWMwKSIgLz4KICAgICAgPHJlY3QgeD0iMzg1LjgiIHk9IjUxNS44IiB3aWR0aD0iMTA0LjQiIGhlaWdodD0iMjIiIHJ4PSIxMSIgcnk9IjExIiBmaWxsPSIjMGYxNzJhIiBzdHJva2U9IiMzMzQxNTUiIHN0cm9rZS13aWR0aD0iMSIgLz4KICAgICAgPHRleHQgeD0iNDM4IiB5PSI1MjYuOCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZvbnQtZmFtaWx5PSItYXBwbGUtc3lzdGVtLCBCbGlua01hY1N5c3RlbUZvbnQsICdTZWdvZSBVSScsIEludGVyLCBSb2JvdG8sIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTEiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9IiNlMmU4ZjAiPmdldCAvIHJlaW5kZXg8L3RleHQ+CiAgICA8L2c+CiAgICA8ZyBkYXRhLWVkZ2UtaWQ9ImVfMTIiPgogICAgICA8cGF0aCBkPSJNIDUyMCA4NDAgTCA1MDYgODQwIFEgNDk4IDg0MCA0OTggODMyIEwgNDk4IDU0OCBRIDQ5OCA1NDAgNTA2IDU0MCBMIDE0MTAgNTQwIFEgMTQxOCA1NDAgMTQxOCA1MzIgTCAxNDE4IDM2OCBRIDE0MTggMzYwIDE0MjYgMzYwIEwgMTQ0MCAzNjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzk0YTNiOCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1kYXNoYXJyYXk9IjcgNSIgbWFya2VyLWVuZD0idXJsKCNtYXJrZXItYXJyb3ctYzApIiAvPgogICAgICA8cmVjdCB4PSI4MjguOCIgeT0iNTI5IiB3aWR0aD0iMTM4LjQiIGhlaWdodD0iMjIiIHJ4PSIxMSIgcnk9IjExIiBmaWxsPSIjMGYxNzJhIiBzdHJva2U9IiMzMzQxNTUiIHN0cm9rZS13aWR0aD0iMSIgLz4KICAgICAgPHRleHQgeD0iODk4IiB5PSI1NDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJjZW50cmFsIiBmb250LWZhbWlseT0iLWFwcGxlLXN5c3RlbSwgQmxpbmtNYWNTeXN0ZW1Gb250LCAnU2Vnb2UgVUknLCBJbnRlciwgUm9ib3RvLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjExIiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjZTJlOGYwIj5HRVQgLyBQT1NUIGJ1ZGdldHM8L3RleHQ+CiAgICA8L2c+CiAgICA8ZyBkYXRhLWVkZ2UtaWQ9ImVfMTMiPgogICAgICA8cGF0aCBkPSJNIDYyMCA4MDAgTCA2MjAgNzI4IFEgNjIwIDcyMCA2MTIgNzIwIEwgMzA4IDcyMCBRIDMwMCA3MjAgMzAwIDcxMiBMIDMwMCA2NDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzk0YTNiOCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1kYXNoYXJyYXk9IjcgNSIgbWFya2VyLWVuZD0idXJsKCNtYXJrZXItYXJyb3ctYzApIiAvPgogICAgICA8cmVjdCB4PSIzMzMiIHk9IjcwOSIgd2lkdGg9IjI1NCIgaGVpZ2h0PSIyMiIgcng9IjExIiByeT0iMTEiIGZpbGw9IiMwZjE3MmEiIHN0cm9rZT0iIzMzNDE1NSIgc3Ryb2tlLXdpZHRoPSIxIiAvPgogICAgICA8dGV4dCB4PSI0NjAiIHk9IjcyMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZvbnQtZmFtaWx5PSItYXBwbGUtc3lzdGVtLCBCbGlua01hY1N5c3RlbUZvbnQsICdTZWdvZSBVSScsIEludGVyLCBSb2JvdG8sIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTEiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9IiNlMmU4ZjAiPnN1bW1hcnkgLyBhbGVydHMgLyBjb21wYXJlIC8gZXhwb3J0PC90ZXh0PgogICAgPC9nPgogIDwvZz4KPC9zdmc+" alt="Medium Tier Architecture"/>
+    <div class="diag-cap">Medium Tier (bench-medium · Port 8092) — 8 nodes, 4 groups, 13 edges · summary = ~344 tokens</div>
+  </div>
+
+  <div class="diag-box">
+    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyODk2IiBoZWlnaHQ9Ijk5NiIgdmlld0JveD0iNzIgLTggMjg5NiA5OTYiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0iQW50aWdyYXZpdHkgVG9rZW4gJmFtcDsgU2Vzc2lvbiBUZWxlbWV0cnkgU3R1ZGlvIj4KICA8dGl0bGU+QW50aWdyYXZpdHkgVG9rZW4gJmFtcDsgU2Vzc2lvbiBUZWxlbWV0cnkgU3R1ZGlvPC90aXRsZT4KICA8ZGVmcz4KICAgIDxmaWx0ZXIgaWQ9ImJsb2NrLXNoYWRvdyIgeD0iLTEwJSIgeT0iLTEwJSIgd2lkdGg9IjEyNSUiIGhlaWdodD0iMTMwJSI+CiAgICAgIDxmZURyb3BTaGFkb3cgZHg9IjAiIGR5PSIyIiBzdGREZXZpYXRpb249IjMiIGZsb29kLWNvbG9yPSIjMDAwMDAwIiBmbG9vZC1vcGFjaXR5PSIwLjMyIiAvPgogICAgPC9maWx0ZXI+CiAgICA8bWFya2VyIGlkPSJtYXJrZXItYXJyb3ctYzAiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOSIgcmVmWT0iNSIgbWFya2VyV2lkdGg9IjEwIiBtYXJrZXJIZWlnaHQ9IjEwIiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIG9yaWVudD0iYXV0by1zdGFydC1yZXZlcnNlIj4KICAgICAgPHBhdGggZD0iTSAxIDEuNSBMIDkuNSA1IEwgMSA4LjUgTCAzIDUgWiIgZmlsbD0iIzk0YTNiOCIgLz4KICAgIDwvbWFya2VyPgogICAgPG1hcmtlciBpZD0ibWFya2VyLW9wZW4tYXJyb3ctYzAiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOC44IiByZWZZPSI1IiBtYXJrZXJXaWR0aD0iMTAiIG1hcmtlckhlaWdodD0iMTAiIG1hcmtlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgb3JpZW50PSJhdXRvLXN0YXJ0LXJldmVyc2UiPgogICAgICA8cGF0aCBkPSJNIDEuNSAxLjUgTCA5IDUgTCAxLjUgOC41IiBmaWxsPSJub25lIiBzdHJva2U9IiM5NGEzYjgiIHN0cm9rZS13aWR0aD0iMS42IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIC8+CiAgICA8L21hcmtlcj4KICAgIDxtYXJrZXIgaWQ9Im1hcmtlci1kaWFtb25kLWMwIiB2aWV3Qm94PSIwIDAgMTAgMTAiIHJlZlg9IjkiIHJlZlk9IjUiIG1hcmtlcldpZHRoPSIxMCIgbWFya2VySGVpZ2h0PSIxMCIgbWFya2VyVW5pdHM9InVzZXJTcGFjZU9uVXNlIiBvcmllbnQ9ImF1dG8tc3RhcnQtcmV2ZXJzZSI+CiAgICAgIDxwYXRoIGQ9Ik0gMSA1IEwgNSAxLjUgTCA5IDUgTCA1IDguNSBaIiBmaWxsPSIjOTRhM2I4IiAvPgogICAgPC9tYXJrZXI+CiAgICA8bWFya2VyIGlkPSJtYXJrZXItY2lyY2xlLWMwIiB2aWV3Qm94PSIwIDAgMTAgMTAiIHJlZlg9IjcuOCIgcmVmWT0iNSIgbWFya2VyV2lkdGg9IjEwIiBtYXJrZXJIZWlnaHQ9IjEwIiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIG9yaWVudD0iYXV0by1zdGFydC1yZXZlcnNlIj4KICAgICAgPGNpcmNsZSBjeD0iNSIgY3k9IjUiIHI9IjMiIGZpbGw9IiM5NGEzYjgiIC8+CiAgICA8L21hcmtlcj4KICA8L2RlZnM+CiAgPHJlY3QgeD0iNzIiIHk9Ii04IiB3aWR0aD0iMjg5NiIgaGVpZ2h0PSI5OTYiIGZpbGw9IiMwZjE3MmEiIC8+CiAgPGcgaWQ9ImxheWVyLWdyb3VwcyI+CiAgICA8ZyBkYXRhLWJsb2NrLWlkPSJjbGlfY2ZnIiBkYXRhLWJsb2NrLWtpbmQ9Imdyb3VwIj4KICAgICAgPHJlY3QgeD0iMTIwIiB5PSI0MCIgd2lkdGg9IjYyMCIgaGVpZ2h0PSIxNDAiIHJ4PSIxMiIgcnk9IjEyIiBmaWxsPSIjMWUyOTNiIiBmaWxsLW9wYWNpdHk9IjAuNDgiIHN0cm9rZT0iIzY0NzQ4QiIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1kYXNoYXJyYXk9IjcgNSIgLz4KICAgICAgPHJlY3QgeD0iMTMyIiB5PSI1MCIgd2lkdGg9IjE2MC44IiBoZWlnaHQ9IjI0IiByeD0iNiIgcnk9IjYiIGZpbGw9IiMwZjE3MmEiIHN0cm9rZT0iIzY0NzQ4QiIgc3Ryb2tlLW9wYWNpdHk9IjAuNTUiIHN0cm9rZS13aWR0aD0iMSIgLz4KICAgICAgPGNpcmNsZSBjeD0iMTQyIiBjeT0iNjIiIHI9IjMiIGZpbGw9IiM2NDc0OEIiIC8+CiAgICAgIDx0ZXh0IHg9IjE1MCIgeT0iNjIiIGRvbWluYW50LWJhc2VsaW5lPSJjZW50cmFsIiBmb250LWZhbWlseT0iLWFwcGxlLXN5c3RlbSwgQmxpbmtNYWNTeXN0ZW1Gb250LCAnU2Vnb2UgVUknLCBJbnRlciwgUm9ib3RvLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjExIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjZjhmYWZjIj5DTEkgJmFtcDsgQ29uZmlndXJhdGlvbjwvdGV4dD4KICAgIDwvZz4KICAgIDxnIGRhdGEtYmxvY2staWQ9ImNvcmUiIGRhdGEtYmxvY2sta2luZD0iZ3JvdXAiPgogICAgICA8cmVjdCB4PSIxMjAiIHk9IjI4MCIgd2lkdGg9IjI4MDAiIGhlaWdodD0iMTgwIiByeD0iMTIiIHJ5PSIxMiIgZmlsbD0iIzFlMjkzYiIgZmlsbC1vcGFjaXR5PSIwLjQ4IiBzdHJva2U9IiM2NDc0OEIiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtZGFzaGFycmF5PSI3IDUiIC8+CiAgICAgIDxyZWN0IHg9IjEzMiIgeT0iMjkwIiB3aWR0aD0iMTc1LjIiIGhlaWdodD0iMjQiIHJ4PSI2IiByeT0iNiIgZmlsbD0iIzBmMTcyYSIgc3Ryb2tlPSIjNjQ3NDhCIiBzdHJva2Utb3BhY2l0eT0iMC41NSIgc3Ryb2tlLXdpZHRoPSIxIiAvPgogICAgICA8Y2lyY2xlIGN4PSIxNDIiIGN5PSIzMDIiIHI9IjMiIGZpbGw9IiM2NDc0OEIiIC8+CiAgICAgIDx0ZXh0IHg9IjE1MCIgeT0iMzAyIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9Ii1hcHBsZS1zeXN0ZW0sIEJsaW5rTWFjU3lzdGVtRm9udCwgJ1NlZ29lIFVJJywgSW50ZXIsIFJvYm90bywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMSIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iI2Y4ZmFmYyI+Q29yZSBUZWxlbWV0cnkgRW5naW5lPC90ZXh0PgogICAgPC9nPgogICAgPGcgZGF0YS1ibG9jay1pZD0iaHR0cF9sYXllciIgZGF0YS1ibG9jay1raW5kPSJncm91cCI+CiAgICAgIDxyZWN0IHg9IjEyMCIgeT0iNTYwIiB3aWR0aD0iMTA4MCIgaGVpZ2h0PSIxNDAiIHJ4PSIxMiIgcnk9IjEyIiBmaWxsPSIjMWUyOTNiIiBmaWxsLW9wYWNpdHk9IjAuNDgiIHN0cm9rZT0iIzY0NzQ4QiIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1kYXNoYXJyYXk9IjcgNSIgLz4KICAgICAgPHJlY3QgeD0iMTMyIiB5PSI1NzAiIHdpZHRoPSIxNDYuNCIgaGVpZ2h0PSIyNCIgcng9IjYiIHJ5PSI2IiBmaWxsPSIjMGYxNzJhIiBzdHJva2U9IiM2NDc0OEIiIHN0cm9rZS1vcGFjaXR5PSIwLjU1IiBzdHJva2Utd2lkdGg9IjEiIC8+CiAgICAgIDxjaXJjbGUgY3g9IjE0MiIgY3k9IjU4MiIgcj0iMyIgZmlsbD0iIzY0NzQ4QiIgLz4KICAgICAgPHRleHQgeD0iMTUwIiB5PSI1ODIiIGRvbWluYW50LWJhc2VsaW5lPSJjZW50cmFsIiBmb250LWZhbWlseT0iLWFwcGxlLXN5c3RlbSwgQmxpbmtNYWNTeXN0ZW1Gb250LCAnU2Vnb2UgVUknLCBJbnRlciwgUm9ib3RvLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjExIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjZjhmYWZjIj5IVFRQICZhbXA7IFNTRSBTZXJ2ZXI8L3RleHQ+CiAgICA8L2c+CiAgICA8ZyBkYXRhLWJsb2NrLWlkPSJ1aSIgZGF0YS1ibG9jay1raW5kPSJncm91cCI+CiAgICAgIDxyZWN0IHg9IjEyMCIgeT0iODAwIiB3aWR0aD0iMTMwMCIgaGVpZ2h0PSIxNDAiIHJ4PSIxMiIgcnk9IjEyIiBmaWxsPSIjMWUyOTNiIiBmaWxsLW9wYWNpdHk9IjAuNDgiIHN0cm9rZT0iIzY0NzQ4QiIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1kYXNoYXJyYXk9IjcgNSIgLz4KICAgICAgPHJlY3QgeD0iMTMyIiB5PSI4MTAiIHdpZHRoPSIxNjAuOCIgaGVpZ2h0PSIyNCIgcng9IjYiIHJ5PSI2IiBmaWxsPSIjMGYxNzJhIiBzdHJva2U9IiM2NDc0OEIiIHN0cm9rZS1vcGFjaXR5PSIwLjU1IiBzdHJva2Utd2lkdGg9IjEiIC8+CiAgICAgIDxjaXJjbGUgY3g9IjE0MiIgY3k9IjgyMiIgcj0iMyIgZmlsbD0iIzY0NzQ4QiIgLz4KICAgICAgPHRleHQgeD0iMTUwIiB5PSI4MjIiIGRvbWluYW50LWJhc2VsaW5lPSJjZW50cmFsIiBmb250LWZhbWlseT0iLWFwcGxlLXN5c3RlbSwgQmxpbmtNYWNTeXN0ZW1Gb250LCAnU2Vnb2UgVUknLCBJbnRlciwgUm9ib3RvLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjExIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjZjhmYWZjIj5UZWxlbWV0cnkgU3R1ZGlvIFVJPC90ZXh0PgogICAgPC9nPgogIDwvZz4KICA8ZyBpZD0ibGF5ZXItYmxvY2tzIj4KICAgIDxnIGRhdGEtYmxvY2staWQ9ImNsaSIgZGF0YS1ibG9jay1raW5kPSJ0ZXJtaW5hbCIgZmlsdGVyPSJ1cmwoI2Jsb2NrLXNoYWRvdykiPgogICAgICA8cmVjdCB4PSIxNDAiIHk9IjgwIiB3aWR0aD0iMjAwIiBoZWlnaHQ9IjgwIiByeD0iNDAiIHJ5PSI0MCIgZmlsbD0iIzFlMjkzYiIgc3Ryb2tlPSIjMDU5NjY5IiBzdHJva2Utd2lkdGg9IjEuNzUiIC8+CiAgICAgIDx0ZXh0IHg9IjI0MCIgeT0iMTEyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9Ii1hcHBsZS1zeXN0ZW0sIEJsaW5rTWFjU3lzdGVtRm9udCwgJ1NlZ29lIFVJJywgSW50ZXIsIFJvYm90bywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMyIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iI2Y4ZmFmYyI+Q0xJIEVudHJ5cG9pbnQ8L3RleHQ+CiAgICAgIDx0ZXh0IHg9IjI0MCIgeT0iMTMwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9Ii1hcHBsZS1zeXN0ZW0sIEJsaW5rTWFjU3lzdGVtRm9udCwgJ1NlZ29lIFVJJywgSW50ZXIsIFJvYm90bywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMC41IiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjOTRhM2I4Ij5bRE9ORV0gYmluL2NsaS5tanM8L3RleHQ+CiAgICA8L2c+CiAgICA8ZyBkYXRhLWJsb2NrLWlkPSJkZWZhdWx0cyIgZGF0YS1ibG9jay1raW5kPSJpbyIgZmlsdGVyPSJ1cmwoI2Jsb2NrLXNoYWRvdykiPgogICAgICA8cG9seWdvbiBwb2ludHM9IjUzOCw4MCA3MjAsODAgNzAyLDE2MCA1MjAsMTYwIiBmaWxsPSIjMWUyOTNiIiBzdHJva2U9IiMwNTk2NjkiIHN0cm9rZS13aWR0aD0iMS43NSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgLz4KICAgICAgPHRleHQgeD0iNjIwIiB5PSIxMTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJjZW50cmFsIiBmb250LWZhbWlseT0iLWFwcGxlLXN5c3RlbSwgQmxpbmtNYWNTeXN0ZW1Gb250LCAnU2Vnb2UgVUknLCBJbnRlciwgUm9ib3RvLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEzIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjZjhmYWZjIj5Db25maWcgRGVmYXVsdHM8L3RleHQ+CiAgICAgIDx0ZXh0IHg9IjYyMCIgeT0iMTMwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9Ii1hcHBsZS1zeXN0ZW0sIEJsaW5rTWFjU3lzdGVtRm9udCwgJ1NlZ29lIFVJJywgSW50ZXIsIFJvYm90bywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMC41IiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjOTRhM2I4Ij5bRE9ORV0gc3JjL2NvbmZpZy9kZWZhdeKApjwvdGV4dD4KICAgIDwvZz4KICAgIDxnIGRhdGEtYmxvY2staWQ9ImJ1ZGdldHMiIGRhdGEtYmxvY2sta2luZD0iZGVjaXNpb24iIGZpbHRlcj0idXJsKCNibG9jay1zaGFkb3cpIj4KICAgICAgPHBvbHlnb24gcG9pbnRzPSIyNzAsMzIwIDQwMCwzODAgMjcwLDQ0MCAxNDAsMzgwIiBmaWxsPSIjMWUyOTNiIiBzdHJva2U9IiMwNTk2NjkiIHN0cm9rZS13aWR0aD0iMS43NSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgLz4KICAgICAgPHRleHQgeD0iMjcwIiB5PSIzNzIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJjZW50cmFsIiBmb250LWZhbWlseT0iLWFwcGxlLXN5c3RlbSwgQmxpbmtNYWNTeXN0ZW1Gb250LCAnU2Vnb2UgVUknLCBJbnRlciwgUm9ib3RvLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEzIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjZjhmYWZjIj5CdWRnZXRzICZhbXA7IEFsZXJ0IEV2YWx1YXRvcjwvdGV4dD4KICAgICAgPHRleHQgeD0iMjcwIiB5PSIzOTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJjZW50cmFsIiBmb250LWZhbWlseT0iLWFwcGxlLXN5c3RlbSwgQmxpbmtNYWNTeXN0ZW1Gb250LCAnU2Vnb2UgVUknLCBJbnRlciwgUm9ib3RvLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEwLjUiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiM5NGEzYjgiPltET05FXSBzcmMvY29yZS9idWRnZXRzLm1qczwvdGV4dD4KICAgIDwvZz4KICAgIDxnIGRhdGEtYmxvY2staWQ9ImFuYWx5dGljcyIgZGF0YS1ibG9jay1raW5kPSJwcm9jZXNzIiBmaWx0ZXI9InVybCgjYmxvY2stc2hhZG93KSI+CiAgICAgIDxyZWN0IHg9IjYwMCIgeT0iMzQwIiB3aWR0aD0iMjYwIiBoZWlnaHQ9IjgwIiByeD0iOCIgcnk9IjgiIGZpbGw9IiMxZTI5M2IiIHN0cm9rZT0iIzMzNDE1NSIgc3Ryb2tlLXdpZHRoPSIxLjUiIC8+CiAgICAgIDxyZWN0IHg9IjYwNCIgeT0iMzQ4IiB3aWR0aD0iNCIgaGVpZ2h0PSI2NCIgcng9IjIiIGZpbGw9IiMwNTk2NjkiIC8+CiAgICAgIDx0ZXh0IHg9IjczMyIgeT0iMzcyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9Ii1hcHBsZS1zeXN0ZW0sIEJsaW5rTWFjU3lzdGVtRm9udCwgJ1NlZ29lIFVJJywgSW50ZXIsIFJvYm90bywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMyIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iI2Y4ZmFmYyI+QW5hbHl0aWNzICZhbXA7IFF1ZXJ5IEVuZ2luZTwvdGV4dD4KICAgICAgPHRleHQgeD0iNzMzIiB5PSIzOTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJjZW50cmFsIiBmb250LWZhbWlseT0iLWFwcGxlLXN5c3RlbSwgQmxpbmtNYWNTeXN0ZW1Gb250LCAnU2Vnb2UgVUknLCBJbnRlciwgUm9ib3RvLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEwLjUiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiM5NGEzYjgiPltET05FXSBzcmMvY29yZS9hbmFseXRpY3MubWpzPC90ZXh0PgogICAgPC9nPgogICAgPGcgZGF0YS1ibG9jay1pZD0iY29tcGFyZSIgZGF0YS1ibG9jay1raW5kPSJwcm9jZXNzIiBmaWx0ZXI9InVybCgjYmxvY2stc2hhZG93KSI+CiAgICAgIDxyZWN0IHg9IjEwMDAiIHk9IjM0MCIgd2lkdGg9IjIyMCIgaGVpZ2h0PSI4MCIgcng9IjgiIHJ5PSI4IiBmaWxsPSIjMWUyOTNiIiBzdHJva2U9IiMzMzQxNTUiIHN0cm9rZS13aWR0aD0iMS41IiAvPgogICAgICA8cmVjdCB4PSIxMDA0IiB5PSIzNDgiIHdpZHRoPSI0IiBoZWlnaHQ9IjY0IiByeD0iMiIgZmlsbD0iIzA1OTY2OSIgLz4KICAgICAgPHRleHQgeD0iMTExMyIgeT0iMzcyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9Ii1hcHBsZS1zeXN0ZW0sIEJsaW5rTWFjU3lzdGVtRm9udCwgJ1NlZ29lIFVJJywgSW50ZXIsIFJvYm90bywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMyIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iI2Y4ZmFmYyI+QS9CIEdyb3VwIENvbXBhcmF0b3I8L3RleHQ+CiAgICAgIDx0ZXh0IHg9IjExMTMiIHk9IjM5MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZvbnQtZmFtaWx5PSItYXBwbGUtc3lzdGVtLCBCbGlua01hY1N5c3RlbUZvbnQsICdTZWdvZSBVSScsIEludGVyLCBSb2JvdG8sIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTAuNSIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzk0YTNiOCI+W0RPTkVdIHNyYy9jb3JlL2NvbXBhcmUubWpzPC90ZXh0PgogICAgPC9nPgogICAgPGcgZGF0YS1ibG9jay1pZD0iZXhwb3J0ZXIiIGRhdGEtYmxvY2sta2luZD0iaW8iIGZpbHRlcj0idXJsKCNibG9jay1zaGFkb3cpIj4KICAgICAgPHBvbHlnb24gcG9pbnRzPSIxMzc4LDM0MCAxNjAwLDM0MCAxNTgyLDQyMCAxMzYwLDQyMCIgZmlsbD0iIzFlMjkzYiIgc3Ryb2tlPSIjMDU5NjY5IiBzdHJva2Utd2lkdGg9IjEuNzUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIC8+CiAgICAgIDx0ZXh0IHg9IjE0ODAiIHk9IjM3MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZvbnQtZmFtaWx5PSItYXBwbGUtc3lzdGVtLCBCbGlua01hY1N5c3RlbUZvbnQsICdTZWdvZSBVSScsIEludGVyLCBSb2JvdG8sIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiNmOGZhZmMiPkNTViwgSlNPTiAmYW1wOyBNRCBFeHBvcnRlcjwvdGV4dD4KICAgICAgPHRleHQgeD0iMTQ4MCIgeT0iMzkwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9Ii1hcHBsZS1zeXN0ZW0sIEJsaW5rTWFjU3lzdGVtRm9udCwgJ1NlZ29lIFVJJywgSW50ZXIsIFJvYm90bywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMC41IiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjOTRhM2I4Ij5bRE9ORV0gc3JjL2NvcmUvZXhwb3J0ZXIubWpzPC90ZXh0PgogICAgPC9nPgogICAgPGcgZGF0YS1ibG9jay1pZD0ic3RvcmUiIGRhdGEtYmxvY2sta2luZD0iZGF0YWJhc2UiIGZpbHRlcj0idXJsKCNibG9jay1zaGFkb3cpIj4KICAgICAgPHBhdGggZD0iTSAxODIwIDM1MyBMIDE4MjAgNDA3IEEgMTIwIDEzIDAgMCAwIDIwNjAgNDA3IEwgMjA2MCAzNTMgWiIgZmlsbD0iIzFlMjkzYiIgc3Ryb2tlPSIjMDU5NjY5IiBzdHJva2Utd2lkdGg9IjEuNzUiIC8+CiAgICAgIDxlbGxpcHNlIGN4PSIxOTQwIiBjeT0iMzUzIiByeD0iMTIwIiByeT0iMTMiIGZpbGw9IiMxZTI5M2IiIHN0cm9rZT0iIzA1OTY2OSIgc3Ryb2tlLXdpZHRoPSIxLjc1IiAvPgogICAgICA8ZWxsaXBzZSBjeD0iMTk0MCIgY3k9IjM1MyIgcng9IjExOSIgcnk9IjEyIiBmaWxsPSIjMDU5NjY5IiBmaWxsLW9wYWNpdHk9IjAuMTQiIHN0cm9rZT0ibm9uZSIgLz4KICAgICAgPHRleHQgeD0iMTk0MCIgeT0iMzc4LjUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJjZW50cmFsIiBmb250LWZhbWlseT0iLWFwcGxlLXN5c3RlbSwgQmxpbmtNYWNTeXN0ZW1Gb250LCAnU2Vnb2UgVUknLCBJbnRlciwgUm9ib3RvLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEzIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjZjhmYWZjIj5JbmNyZW1lbnRhbCBtdGltZSBJbmRleDwvdGV4dD4KICAgICAgPHRleHQgeD0iMTk0MCIgeT0iMzk2LjUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJjZW50cmFsIiBmb250LWZhbWlseT0iLWFwcGxlLXN5c3RlbSwgQmxpbmtNYWNTeXN0ZW1Gb250LCAnU2Vnb2UgVUknLCBJbnRlciwgUm9ib3RvLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEwLjUiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiM5NGEzYjgiPltET05FXSBzcmMvY29yZS9zdG9yZS5tanM8L3RleHQ+CiAgICA8L2c+CiAgICA8ZyBkYXRhLWJsb2NrLWlkPSJwYXJzZXIiIGRhdGEtYmxvY2sta2luZD0icHJvY2VzcyIgZmlsdGVyPSJ1cmwoI2Jsb2NrLXNoYWRvdykiPgogICAgICA8cmVjdCB4PSIyMjgwIiB5PSIzNDAiIHdpZHRoPSIyNDAiIGhlaWdodD0iODAiIHJ4PSI4IiByeT0iOCIgZmlsbD0iIzFlMjkzYiIgc3Ryb2tlPSIjMzM0MTU1IiBzdHJva2Utd2lkdGg9IjEuNSIgLz4KICAgICAgPHJlY3QgeD0iMjI4NCIgeT0iMzQ4IiB3aWR0aD0iNCIgaGVpZ2h0PSI2NCIgcng9IjIiIGZpbGw9IiMwNTk2NjkiIC8+CiAgICAgIDx0ZXh0IHg9IjI0MDMiIHk9IjM3MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZvbnQtZmFtaWx5PSItYXBwbGUtc3lzdGVtLCBCbGlua01hY1N5c3RlbUZvbnQsICdTZWdvZSBVSScsIEludGVyLCBSb2JvdG8sIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiNmOGZhZmMiPkpTT05MIFRyYW5zY3JpcHQgUGFyc2VyPC90ZXh0PgogICAgICA8dGV4dCB4PSIyNDAzIiB5PSIzOTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJjZW50cmFsIiBmb250LWZhbWlseT0iLWFwcGxlLXN5c3RlbSwgQmxpbmtNYWNTeXN0ZW1Gb250LCAnU2Vnb2UgVUknLCBJbnRlciwgUm9ib3RvLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEwLjUiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiM5NGEzYjgiPltET05FXSBzcmMvY29yZS9wYXJzZXIubWpzPC90ZXh0PgogICAgPC9nPgogICAgPGcgZGF0YS1ibG9jay1pZD0icHJpY2luZyIgZGF0YS1ibG9jay1raW5kPSJwcm9jZXNzIiBmaWx0ZXI9InVybCgjYmxvY2stc2hhZG93KSI+CiAgICAgIDxyZWN0IHg9IjI2NjAiIHk9IjM0MCIgd2lkdGg9IjI0MCIgaGVpZ2h0PSI4MCIgcng9IjgiIHJ5PSI4IiBmaWxsPSIjMWUyOTNiIiBzdHJva2U9IiMzMzQxNTUiIHN0cm9rZS13aWR0aD0iMS41IiAvPgogICAgICA8cmVjdCB4PSIyNjY0IiB5PSIzNDgiIHdpZHRoPSI0IiBoZWlnaHQ9IjY0IiByeD0iMiIgZmlsbD0iIzA1OTY2OSIgLz4KICAgICAgPHRleHQgeD0iMjc4MyIgeT0iMzcyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9Ii1hcHBsZS1zeXN0ZW0sIEJsaW5rTWFjU3lzdGVtRm9udCwgJ1NlZ29lIFVJJywgSW50ZXIsIFJvYm90bywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMyIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iI2Y4ZmFmYyI+TW9kZWwgUHJpY2luZyBFc3RpbWF0b3I8L3RleHQ+CiAgICAgIDx0ZXh0IHg9IjI3ODMiIHk9IjM5MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZvbnQtZmFtaWx5PSItYXBwbGUtc3lzdGVtLCBCbGlua01hY1N5c3RlbUZvbnQsICdTZWdvZSBVSScsIEludGVyLCBSb2JvdG8sIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTAuNSIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzk0YTNiOCI+W0RPTkVdIHNyYy9jb3JlL3ByaWNpbmcubWpzPC90ZXh0PgogICAgPC9nPgogICAgPGcgZGF0YS1ibG9jay1pZD0iaHR0cF9zZXJ2ZXIiIGRhdGEtYmxvY2sta2luZD0ic2VydmljZSIgZmlsdGVyPSJ1cmwoI2Jsb2NrLXNoYWRvdykiPgogICAgICA8cmVjdCB4PSIxNDAiIHk9IjYwMCIgd2lkdGg9IjIyMCIgaGVpZ2h0PSI4MCIgcng9IjgiIHJ5PSI4IiBmaWxsPSIjMWUyOTNiIiBzdHJva2U9IiMzMzQxNTUiIHN0cm9rZS13aWR0aD0iMS41IiAvPgogICAgICA8cmVjdCB4PSIxNDgiIHk9IjYwNCIgd2lkdGg9IjIwNCIgaGVpZ2h0PSI0IiByeD0iMiIgZmlsbD0iIzA1OTY2OSIgLz4KICAgICAgPHRleHQgeD0iMjUwIiB5PSI2MzUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJjZW50cmFsIiBmb250LWZhbWlseT0iLWFwcGxlLXN5c3RlbSwgQmxpbmtNYWNTeXN0ZW1Gb250LCAnU2Vnb2UgVUknLCBJbnRlciwgUm9ib3RvLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEzIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjZjhmYWZjIj5IVFRQIFNlcnZlciBGYWN0b3J5PC90ZXh0PgogICAgICA8dGV4dCB4PSIyNTAiIHk9IjY1MyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZvbnQtZmFtaWx5PSItYXBwbGUtc3lzdGVtLCBCbGlua01hY1N5c3RlbUZvbnQsICdTZWdvZSBVSScsIEludGVyLCBSb2JvdG8sIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTAuNSIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzk0YTNiOCI+W0RPTkVdIHNyYy9zZXJ2ZXIvaHR0cFNlcnZlci5tanM8L3RleHQ+CiAgICA8L2c+CiAgICA8ZyBkYXRhLWJsb2NrLWlkPSJyb3V0ZXIiIGRhdGEtYmxvY2sta2luZD0ic2VydmljZSIgZmlsdGVyPSJ1cmwoI2Jsb2NrLXNoYWRvdykiPgogICAgICA8cmVjdCB4PSI1NjAiIHk9IjYwMCIgd2lkdGg9IjIyMCIgaGVpZ2h0PSI4MCIgcng9IjgiIHJ5PSI4IiBmaWxsPSIjMWUyOTNiIiBzdHJva2U9IiMzMzQxNTUiIHN0cm9rZS13aWR0aD0iMS41IiAvPgogICAgICA8cmVjdCB4PSI1NjgiIHk9IjYwNCIgd2lkdGg9IjIwNCIgaGVpZ2h0PSI0IiByeD0iMiIgZmlsbD0iIzA1OTY2OSIgLz4KICAgICAgPHRleHQgeD0iNjcwIiB5PSI2MzUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJjZW50cmFsIiBmb250LWZhbWlseT0iLWFwcGxlLXN5c3RlbSwgQmxpbmtNYWNTeXN0ZW1Gb250LCAnU2Vnb2UgVUknLCBJbnRlciwgUm9ib3RvLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEzIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjZjhmYWZjIj5BUEkgJmFtcDsgU3RhdGljIFJvdXRlcjwvdGV4dD4KICAgICAgPHRleHQgeD0iNjcwIiB5PSI2NTMiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJjZW50cmFsIiBmb250LWZhbWlseT0iLWFwcGxlLXN5c3RlbSwgQmxpbmtNYWNTeXN0ZW1Gb250LCAnU2Vnb2UgVUknLCBJbnRlciwgUm9ib3RvLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEwLjUiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiM5NGEzYjgiPltET05FXSBzcmMvc2VydmVyL3JvdXRlci5tanM8L3RleHQ+CiAgICA8L2c+CiAgICA8ZyBkYXRhLWJsb2NrLWlkPSJzc2UiIGRhdGEtYmxvY2sta2luZD0ic2VydmljZSIgZmlsdGVyPSJ1cmwoI2Jsb2NrLXNoYWRvdykiPgogICAgICA8cmVjdCB4PSI5ODAiIHk9IjYwMCIgd2lkdGg9IjIwMCIgaGVpZ2h0PSI4MCIgcng9IjgiIHJ5PSI4IiBmaWxsPSIjMWUyOTNiIiBzdHJva2U9IiMzMzQxNTUiIHN0cm9rZS13aWR0aD0iMS41IiAvPgogICAgICA8cmVjdCB4PSI5ODgiIHk9IjYwNCIgd2lkdGg9IjE4NCIgaGVpZ2h0PSI0IiByeD0iMiIgZmlsbD0iIzA1OTY2OSIgLz4KICAgICAgPHRleHQgeD0iMTA4MCIgeT0iNjM1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9Ii1hcHBsZS1zeXN0ZW0sIEJsaW5rTWFjU3lzdGVtRm9udCwgJ1NlZ29lIFVJJywgSW50ZXIsIFJvYm90bywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMyIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iI2Y4ZmFmYyI+U1NFIEJyb2FkY2FzdCBIdWI8L3RleHQ+CiAgICAgIDx0ZXh0IHg9IjEwODAiIHk9IjY1MyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZvbnQtZmFtaWx5PSItYXBwbGUtc3lzdGVtLCBCbGlua01hY1N5c3RlbUZvbnQsICdTZWdvZSBVSScsIEludGVyLCBSb2JvdG8sIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTAuNSIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzk0YTNiOCI+W0RPTkVdIHNyYy9zZXJ2ZXIvc3NlLm1qczwvdGV4dD4KICAgIDwvZz4KICAgIDxnIGRhdGEtYmxvY2staWQ9InVpX3NoZWxsIiBkYXRhLWJsb2NrLWtpbmQ9ImlvIiBmaWx0ZXI9InVybCgjYmxvY2stc2hhZG93KSI+CiAgICAgIDxwb2x5Z29uIHBvaW50cz0iMTU4LDg0MCA0NDAsODQwIDQyMiw5MjAgMTQwLDkyMCIgZmlsbD0iIzFlMjkzYiIgc3Ryb2tlPSIjMDU5NjY5IiBzdHJva2Utd2lkdGg9IjEuNzUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIC8+CiAgICAgIDx0ZXh0IHg9IjI5MCIgeT0iODcyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9Ii1hcHBsZS1zeXN0ZW0sIEJsaW5rTWFjU3lzdGVtRm9udCwgJ1NlZ29lIFVJJywgSW50ZXIsIFJvYm90bywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMyIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iI2Y4ZmFmYyI+U3R1ZGlvIEhUTUwgJmFtcDsgQ1NTPC90ZXh0PgogICAgICA8dGV4dCB4PSIyOTAiIHk9Ijg5MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZvbnQtZmFtaWx5PSItYXBwbGUtc3lzdGVtLCBCbGlua01hY1N5c3RlbUZvbnQsICdTZWdvZSBVSScsIEludGVyLCBSb2JvdG8sIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTAuNSIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzk0YTNiOCI+W0RPTkVdIHB1YmxpYy9pbmRleC5odG1sICsgcHVibGljL3N0eWxl4oCmPC90ZXh0PgogICAgPC9nPgogICAgPGcgZGF0YS1ibG9jay1pZD0idWlfYXBwIiBkYXRhLWJsb2NrLWtpbmQ9InByb2Nlc3MiIGZpbHRlcj0idXJsKCNibG9jay1zaGFkb3cpIj4KICAgICAgPHJlY3QgeD0iNTgwIiB5PSI4NDAiIHdpZHRoPSIyMjAiIGhlaWdodD0iODAiIHJ4PSI4IiByeT0iOCIgZmlsbD0iIzFlMjkzYiIgc3Ryb2tlPSIjMzM0MTU1IiBzdHJva2Utd2lkdGg9IjEuNSIgLz4KICAgICAgPHJlY3QgeD0iNTg0IiB5PSI4NDgiIHdpZHRoPSI0IiBoZWlnaHQ9IjY0IiByeD0iMiIgZmlsbD0iIzA1OTY2OSIgLz4KICAgICAgPHRleHQgeD0iNjkzIiB5PSI4NzIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJjZW50cmFsIiBmb250LWZhbWlseT0iLWFwcGxlLXN5c3RlbSwgQmxpbmtNYWNTeXN0ZW1Gb250LCAnU2Vnb2UgVUknLCBJbnRlciwgUm9ib3RvLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEzIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjZjhmYWZjIj5TdHVkaW8gQXBwIENvbnRyb2xsZXI8L3RleHQ+CiAgICAgIDx0ZXh0IHg9IjY5MyIgeT0iODkwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9Ii1hcHBsZS1zeXN0ZW0sIEJsaW5rTWFjU3lzdGVtRm9udCwgJ1NlZ29lIFVJJywgSW50ZXIsIFJvYm90bywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMC41IiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjOTRhM2I4Ij5bRE9ORV0gcHVibGljL2pzL2FwcC5tanM8L3RleHQ+CiAgICA8L2c+CiAgICA8ZyBkYXRhLWJsb2NrLWlkPSJ1aV9jaGFydHMiIGRhdGEtYmxvY2sta2luZD0icHJvY2VzcyIgZmlsdGVyPSJ1cmwoI2Jsb2NrLXNoYWRvdykiPgogICAgICA8cmVjdCB4PSIxMDYwIiB5PSI4NDAiIHdpZHRoPSIzNDAiIGhlaWdodD0iODAiIHJ4PSI4IiByeT0iOCIgZmlsbD0iIzFlMjkzYiIgc3Ryb2tlPSIjMzM0MTU1IiBzdHJva2Utd2lkdGg9IjEuNSIgLz4KICAgICAgPHJlY3QgeD0iMTA2NCIgeT0iODQ4IiB3aWR0aD0iNCIgaGVpZ2h0PSI2NCIgcng9IjIiIGZpbGw9IiMwNTk2NjkiIC8+CiAgICAgIDx0ZXh0IHg9IjEyMzMiIHk9Ijg3MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZvbnQtZmFtaWx5PSItYXBwbGUtc3lzdGVtLCBCbGlua01hY1N5c3RlbUZvbnQsICdTZWdvZSBVSScsIEludGVyLCBSb2JvdG8sIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiNmOGZhZmMiPlNWRyBDaGFydHMgJmFtcDsgRm9ybWF0dGVyczwvdGV4dD4KICAgICAgPHRleHQgeD0iMTIzMyIgeT0iODkwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9Ii1hcHBsZS1zeXN0ZW0sIEJsaW5rTWFjU3lzdGVtRm9udCwgJ1NlZ29lIFVJJywgSW50ZXIsIFJvYm90bywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMC41IiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjOTRhM2I4Ij5bRE9ORV0gcHVibGljL2pzL2NoYXJ0cy5tanMgKyBwdWJsaWMvanMvZm9ybWF0dGVy4oCmPC90ZXh0PgogICAgPC9nPgogIDwvZz4KICA8ZyBpZD0ibGF5ZXItZWRnZXMiPgogICAgPGcgZGF0YS1lZGdlLWlkPSJlXzEiPgogICAgICA8cGF0aCBkPSJNIDM0MCAxMjAgTCA1MjAgMTIwIiBmaWxsPSJub25lIiBzdHJva2U9IiM5NGEzYjgiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBtYXJrZXItZW5kPSJ1cmwoI21hcmtlci1hcnJvdy1jMCkiIC8+CiAgICAgIDxyZWN0IHg9IjM3Ny44IiB5PSIxMDkiIHdpZHRoPSIxMDQuNCIgaGVpZ2h0PSIyMiIgcng9IjExIiByeT0iMTEiIGZpbGw9IiMwZjE3MmEiIHN0cm9rZT0iIzMzNDE1NSIgc3Ryb2tlLXdpZHRoPSIxIiAvPgogICAgICA8dGV4dCB4PSI0MzAiIHk9IjEyMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZvbnQtZmFtaWx5PSItYXBwbGUtc3lzdGVtLCBCbGlua01hY1N5c3RlbUZvbnQsICdTZWdvZSBVSScsIEludGVyLCBSb2JvdG8sIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTEiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9IiNlMmU4ZjAiPnJlc29sdmUgcGF0aHM8L3RleHQ+CiAgICA8L2c+CiAgICA8ZyBkYXRhLWVkZ2UtaWQ9ImVfMiI+CiAgICAgIDxwYXRoIGQ9Ik0gMzA2IDE2MCBMIDMwNiAyNDIgUSAzMDYgMjUwIDMxNCAyNTAgTCAxOTMyIDI1MCBRIDE5NDAgMjUwIDE5NDAgMjU4IEwgMTk0MCAzNDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzk0YTNiOCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG1hcmtlci1lbmQ9InVybCgjbWFya2VyLWFycm93LWMwKSIgLz4KICAgICAgPHJlY3QgeD0iMTA2Ny40IiB5PSIyMzkiIHdpZHRoPSIxMTEuMiIgaGVpZ2h0PSIyMiIgcng9IjExIiByeT0iMTEiIGZpbGw9IiMwZjE3MmEiIHN0cm9rZT0iIzMzNDE1NSIgc3Ryb2tlLXdpZHRoPSIxIiAvPgogICAgICA8dGV4dCB4PSIxMTIzIiB5PSIyNTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJjZW50cmFsIiBmb250LWZhbWlseT0iLWFwcGxlLXN5c3RlbSwgQmxpbmtNYWNTeXN0ZW1Gb250LCAnU2Vnb2UgVUknLCBJbnRlciwgUm9ib3RvLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjExIiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjZTJlOGYwIj5zY2FuIC8gc3VtbWFyeTwvdGV4dD4KICAgIDwvZz4KICAgIDxnIGRhdGEtZWRnZS1pZD0iZV8zIj4KICAgICAgPHBhdGggZD0iTSAyMDYgMTYwIEwgMjA2IDIzMiBRIDIwNiAyNDAgMjE0IDI0MCBMIDI2MiAyNDAgUSAyNzAgMjQwIDI3MCAyNDggTCAyNzAgMzIwIiBmaWxsPSJub25lIiBzdHJva2U9IiM5NGEzYjgiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBtYXJrZXItZW5kPSJ1cmwoI21hcmtlci1hcnJvdy1jMCkiIC8+CiAgICAgIDxyZWN0IHg9IjIwOS42IiB5PSIyMjkiIHdpZHRoPSI1Ni44IiBoZWlnaHQ9IjIyIiByeD0iMTEiIHJ5PSIxMSIgZmlsbD0iIzBmMTcyYSIgc3Ryb2tlPSIjMzM0MTU1IiBzdHJva2Utd2lkdGg9IjEiIC8+CiAgICAgIDx0ZXh0IHg9IjIzOCIgeT0iMjQwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9Ii1hcHBsZS1zeXN0ZW0sIEJsaW5rTWFjU3lzdGVtRm9udCwgJ1NlZ29lIFVJJywgSW50ZXIsIFJvYm90bywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMSIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0iI2UyZThmMCI+YWxlcnRzPC90ZXh0PgogICAgPC9nPgogICAgPGcgZGF0YS1lZGdlLWlkPSJlXzQiPgogICAgICA8cGF0aCBkPSJNIDI0MCAxNjAgTCAyNDAgMjQyIFEgMjQwIDI1MCAyNDggMjUwIEwgMTEwMiAyNTAgUSAxMTEwIDI1MCAxMTEwIDI1OCBMIDExMTAgMzQwIiBmaWxsPSJub25lIiBzdHJva2U9IiM5NGEzYjgiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBtYXJrZXItZW5kPSJ1cmwoI21hcmtlci1hcnJvdy1jMCkiIC8+CiAgICAgIDxyZWN0IHg9IjYxOS40IiB5PSIyMzkiIHdpZHRoPSIxMTEuMiIgaGVpZ2h0PSIyMiIgcng9IjExIiByeT0iMTEiIGZpbGw9IiMwZjE3MmEiIHN0cm9rZT0iIzMzNDE1NSIgc3Ryb2tlLXdpZHRoPSIxIiAvPgogICAgICA8dGV4dCB4PSI2NzUiIHk9IjI1MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZvbnQtZmFtaWx5PSItYXBwbGUtc3lzdGVtLCBCbGlua01hY1N5c3RlbUZvbnQsICdTZWdvZSBVSScsIEludGVyLCBSb2JvdG8sIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTEiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9IiNlMmU4ZjAiPmNvbXBhcmUtZ3JvdXBzPC90ZXh0PgogICAgPC9nPgogICAgPGcgZGF0YS1lZGdlLWlkPSJlXzUiPgogICAgICA8cGF0aCBkPSJNIDI3NCAxNjAgTCAyNzQgMjQyIFEgMjc0IDI1MCAyODIgMjUwIEwgMTQ3MiAyNTAgUSAxNDgwIDI1MCAxNDgwIDI1OCBMIDE0ODAgMzQwIiBmaWxsPSJub25lIiBzdHJva2U9IiM5NGEzYjgiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBtYXJrZXItZW5kPSJ1cmwoI21hcmtlci1hcnJvdy1jMCkiIC8+CiAgICAgIDxyZWN0IHg9IjgxNC42IiB5PSIyMzkiIHdpZHRoPSIxMjQuOCIgaGVpZ2h0PSIyMiIgcng9IjExIiByeT0iMTEiIGZpbGw9IiMwZjE3MmEiIHN0cm9rZT0iIzMzNDE1NSIgc3Ryb2tlLXdpZHRoPSIxIiAvPgogICAgICA8dGV4dCB4PSI4NzciIHk9IjI1MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZvbnQtZmFtaWx5PSItYXBwbGUtc3lzdGVtLCBCbGlua01hY1N5c3RlbUZvbnQsICdTZWdvZSBVSScsIEludGVyLCBSb2JvdG8sIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTEiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9IiNlMmU4ZjAiPnJlbmRlciBNRCByZXBvcnQ8L3RleHQ+CiAgICA8L2c+CiAgICA8ZyBkYXRhLWVkZ2UtaWQ9ImVfNiI+CiAgICAgIDxwYXRoIGQ9Ik0gMTc0IDE2MCBMIDE3NCAzMDAgUSAxNzQgMzA4IDE2NiAzMDggTCAxMzYgMzA4IFEgMTI4IDMwOCAxMjggMzE2IEwgMTI4IDU3MCBRIDEyOCA1NzggMTM2IDU3OCBMIDI0MiA1NzggUSAyNTAgNTc4IDI1MCA1ODYgTCAyNTAgNjAwIiBmaWxsPSJub25lIiBzdHJva2U9IiM5NGEzYjgiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBtYXJrZXItZW5kPSJ1cmwoI21hcmtlci1hcnJvdy1jMCkiIC8+CiAgICAgIDxyZWN0IHg9IjEwMyIgeT0iNDA3IiB3aWR0aD0iNTAiIGhlaWdodD0iMjIiIHJ4PSIxMSIgcnk9IjExIiBmaWxsPSIjMGYxNzJhIiBzdHJva2U9IiMzMzQxNTUiIHN0cm9rZS13aWR0aD0iMSIgLz4KICAgICAgPHRleHQgeD0iMTI4IiB5PSI0MTgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJjZW50cmFsIiBmb250LWZhbWlseT0iLWFwcGxlLXN5c3RlbSwgQmxpbmtNYWNTeXN0ZW1Gb250LCAnU2Vnb2UgVUknLCBJbnRlciwgUm9ib3RvLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjExIiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjZTJlOGYwIj5zZXJ2ZTwvdGV4dD4KICAgIDwvZz4KICAgIDxnIGRhdGEtZWRnZS1pZD0iZV83Ij4KICAgICAgPHBhdGggZD0iTSAyMDYwIDM2Ni40IEwgMjE2My44OCAzNjYuNCBRIDIxNzAgMzY2LjQgMjE3MCAzNzIuNTIgTCAyMTcwIDM3My44OCBRIDIxNzAgMzgwIDIxNzYuMTIgMzgwIEwgMjI4MCAzODAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzk0YTNiOCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG1hcmtlci1lbmQ9InVybCgjbWFya2VyLWFycm93LWMwKSIgLz4KICAgICAgPHJlY3QgeD0iMjA5Ny40IiB5PSIzNjIuMiIgd2lkdGg9IjE0NS4yIiBoZWlnaHQ9IjIyIiByeD0iMTEiIHJ5PSIxMSIgZmlsbD0iIzBmMTcyYSIgc3Ryb2tlPSIjMzM0MTU1IiBzdHJva2Utd2lkdGg9IjEiIC8+CiAgICAgIDx0ZXh0IHg9IjIxNzAiIHk9IjM3My4yIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9Ii1hcHBsZS1zeXN0ZW0sIEJsaW5rTWFjU3lzdGVtRm9udCwgJ1NlZ29lIFVJJywgSW50ZXIsIFJvYm90bywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMSIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0iI2UyZThmMCI+cGFyc2UgY2hhbmdlZCBKU09OTDwvdGV4dD4KICAgIDwvZz4KICAgIDxnIGRhdGEtZWRnZS1pZD0iZV84Ij4KICAgICAgPHBhdGggZD0iTSAyMDYwIDM5My42IEwgMjI2MCAzOTMuNiBRIDIyNjggMzkzLjYgMjI2OCAzODUuNiBMIDIyNjggMzM2IFEgMjI2OCAzMjggMjI3NiAzMjggTCAyNjMwIDMyOCBRIDI2MzggMzI4IDI2MzggMzM2IEwgMjYzOCAzNTguNCBRIDI2MzggMzY2LjQgMjY0NiAzNjYuNCBMIDI2NjAgMzY2LjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzk0YTNiOCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG1hcmtlci1lbmQ9InVybCgjbWFya2VyLWFycm93LWMwKSIgLz4KICAgICAgPHJlY3QgeD0iMjI5NC4yIiB5PSIzMTciIHdpZHRoPSIxMDQuNCIgaGVpZ2h0PSIyMiIgcng9IjExIiByeT0iMTEiIGZpbGw9IiMwZjE3MmEiIHN0cm9rZT0iIzMzNDE1NSIgc3Ryb2tlLXdpZHRoPSIxIiAvPgogICAgICA8dGV4dCB4PSIyMzQ2LjQiIHk9IjMyOCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZvbnQtZmFtaWx5PSItYXBwbGUtc3lzdGVtLCBCbGlua01hY1N5c3RlbUZvbnQsICdTZWdvZSBVSScsIEludGVyLCBSb2JvdG8sIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTEiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9IiNlMmU4ZjAiPmNvc3QgcGVyIHN0ZXA8L3RleHQ+CiAgICA8L2c+CiAgICA8ZyBkYXRhLWVkZ2UtaWQ9ImVfOSI+CiAgICAgIDxwYXRoIGQ9Ik0gODYwIDM4MCBMIDk4MCAzODAgUSA5ODggMzgwIDk4OCAzNzIgTCA5ODggMzM2IFEgOTg4IDMyOCA5OTYgMzI4IEwgMTc5MCAzMjggUSAxNzk4IDMyOCAxNzk4IDMzNiBMIDE3OTggMzUyIFEgMTc5OCAzNjAgMTgwNiAzNjAgTCAxODIwIDM2MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOTRhM2I4IiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgbWFya2VyLWVuZD0idXJsKCNtYXJrZXItYXJyb3ctYzApIiAvPgogICAgICA8cmVjdCB4PSIxMjc3LjgiIHk9IjMxNyIgd2lkdGg9IjEwNC40IiBoZWlnaHQ9IjIyIiByeD0iMTEiIHJ5PSIxMSIgZmlsbD0iIzBmMTcyYSIgc3Ryb2tlPSIjMzM0MTU1IiBzdHJva2Utd2lkdGg9IjEiIC8+CiAgICAgIDx0ZXh0IHg9IjEzMzAiIHk9IjMyOCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZvbnQtZmFtaWx5PSItYXBwbGUtc3lzdGVtLCBCbGlua01hY1N5c3RlbUZvbnQsICdTZWdvZSBVSScsIEludGVyLCBSb2JvdG8sIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTEiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9IiNlMmU4ZjAiPnJlYWQgc2Vzc2lvbnM8L3RleHQ+CiAgICA8L2c+CiAgICA8ZyBkYXRhLWVkZ2UtaWQ9ImVfMTAiPgogICAgICA8cGF0aCBkPSJNIDQwMCAzODAgTCA2MDAgMzgwIiBmaWxsPSJub25lIiBzdHJva2U9IiM5NGEzYjgiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBtYXJrZXItZW5kPSJ1cmwoI21hcmtlci1hcnJvdy1jMCkiIC8+CiAgICAgIDxyZWN0IHg9IjQzNy42IiB5PSIzNjkiIHdpZHRoPSIxMjQuOCIgaGVpZ2h0PSIyMiIgcng9IjExIiByeT0iMTEiIGZpbGw9IiMwZjE3MmEiIHN0cm9rZT0iIzMzNDE1NSIgc3Ryb2tlLXdpZHRoPSIxIiAvPgogICAgICA8dGV4dCB4PSI1MDAiIHk9IjM4MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZvbnQtZmFtaWx5PSItYXBwbGUtc3lzdGVtLCBCbGlua01hY1N5c3RlbUZvbnQsICdTZWdvZSBVSScsIEludGVyLCBSb2JvdG8sIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTEiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9IiNlMmU4ZjAiPmV2YWx1YXRlIHJvbGx1cHM8L3RleHQ+CiAgICA8L2c+CiAgICA8ZyBkYXRhLWVkZ2UtaWQ9ImVfMTEiPgogICAgICA8cGF0aCBkPSJNIDEyMjAgMzY2LjQgTCAxMzQwIDM2Ni40IFEgMTM0OCAzNjYuNCAxMzQ4IDM1OC40IEwgMTM0OCAzMzYgUSAxMzQ4IDMyOCAxMzU2IDMyOCBMIDE3OTAgMzI4IFEgMTc5OCAzMjggMTc5OCAzMzYgTCAxNzk4IDM3MiBRIDE3OTggMzgwIDE4MDYgMzgwIEwgMTgyMCAzODAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzk0YTNiOCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG1hcmtlci1lbmQ9InVybCgjbWFya2VyLWFycm93LWMwKSIgLz4KICAgICAgPHJlY3QgeD0iMTQ3NC42IiB5PSIzMTciIHdpZHRoPSIxMDQuNCIgaGVpZ2h0PSIyMiIgcng9IjExIiByeT0iMTEiIGZpbGw9IiMwZjE3MmEiIHN0cm9rZT0iIzMzNDE1NSIgc3Ryb2tlLXdpZHRoPSIxIiAvPgogICAgICA8dGV4dCB4PSIxNTI2LjgiIHk9IjMyOCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZvbnQtZmFtaWx5PSItYXBwbGUtc3lzdGVtLCBCbGlua01hY1N5c3RlbUZvbnQsICdTZWdvZSBVSScsIEludGVyLCBSb2JvdG8sIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTEiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9IiNlMmU4ZjAiPnJlYWQgc2Vzc2lvbnM8L3RleHQ+CiAgICA8L2c+CiAgICA8ZyBkYXRhLWVkZ2UtaWQ9ImVfMTIiPgogICAgICA8cGF0aCBkPSJNIDEyMjAgMzkzLjYgTCAxMzQwIDM5My42IFEgMTM0OCAzOTMuNiAxMzQ4IDQwMS42IEwgMTM0OCA0MjQgUSAxMzQ4IDQzMiAxMzU2IDQzMiBMIDI2MzAgNDMyIFEgMjYzOCA0MzIgMjYzOCA0MjQgTCAyNjM4IDQwMS42IFEgMjYzOCAzOTMuNiAyNjQ2IDM5My42IEwgMjY2MCAzOTMuNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOTRhM2I4IiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgbWFya2VyLWVuZD0idXJsKCNtYXJrZXItYXJyb3ctYzApIiAvPgogICAgICA8cmVjdCB4PSIxOTAxLjQiIHk9IjQyMSIgd2lkdGg9Ijc3LjIiIGhlaWdodD0iMjIiIHJ4PSIxMSIgcnk9IjExIiBmaWxsPSIjMGYxNzJhIiBzdHJva2U9IiMzMzQxNTUiIHN0cm9rZS13aWR0aD0iMSIgLz4KICAgICAgPHRleHQgeD0iMTk0MCIgeT0iNDMyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9Ii1hcHBsZS1zeXN0ZW0sIEJsaW5rTWFjU3lzdGVtRm9udCwgJ1NlZ29lIFVJJywgSW50ZXIsIFJvYm90bywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMSIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0iI2UyZThmMCI+cm91bmQgVVNEPC90ZXh0PgogICAgPC9nPgogICAgPGcgZGF0YS1lZGdlLWlkPSJlXzEzIj4KICAgICAgPHBhdGggZD0iTSAxNjAwIDM4MCBMIDE3MDIgMzgwIFEgMTcxMCAzODAgMTcxMCAzODggTCAxNzEwIDM5MiBRIDE3MTAgNDAwIDE3MTggNDAwIEwgMTgyMCA0MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzk0YTNiOCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG1hcmtlci1lbmQ9InVybCgjbWFya2VyLWFycm93LWMwKSIgLz4KICAgICAgPHJlY3QgeD0iMTY0MC44IiB5PSIzNzkiIHdpZHRoPSIxMzguNCIgaGVpZ2h0PSIyMiIgcng9IjExIiByeT0iMTEiIGZpbGw9IiMwZjE3MmEiIHN0cm9rZT0iIzMzNDE1NSIgc3Ryb2tlLXdpZHRoPSIxIiAvPgogICAgICA8dGV4dCB4PSIxNzEwIiB5PSIzOTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJjZW50cmFsIiBmb250LWZhbWlseT0iLWFwcGxlLXN5c3RlbSwgQmxpbmtNYWNTeXN0ZW1Gb250LCAnU2Vnb2UgVUknLCBJbnRlciwgUm9ib3RvLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjExIiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjZTJlOGYwIj5leHBvcnQgQ1NWL0pTT04vTUQ8L3RleHQ+CiAgICA8L2c+CiAgICA8ZyBkYXRhLWVkZ2UtaWQ9ImVfMTQiPgogICAgICA8cGF0aCBkPSJNIDM2MCA2MjYuNCBMIDQ1My44OCA2MjYuNCBRIDQ2MCA2MjYuNCA0NjAgNjMyLjUyIEwgNDYwIDYzMy44OCBRIDQ2MCA2NDAgNDY2LjEyIDY0MCBMIDU2MCA2NDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzk0YTNiOCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG1hcmtlci1lbmQ9InVybCgjbWFya2VyLWFycm93LWMwKSIgLz4KICAgICAgPHJlY3QgeD0iMzk0LjIiIHk9IjYyMi4yIiB3aWR0aD0iMTMxLjYiIGhlaWdodD0iMjIiIHJ4PSIxMSIgcnk9IjExIiBmaWxsPSIjMGYxNzJhIiBzdHJva2U9IiMzMzQxNTUiIHN0cm9rZS13aWR0aD0iMSIgLz4KICAgICAgPHRleHQgeD0iNDYwIiB5PSI2MzMuMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZvbnQtZmFtaWx5PSItYXBwbGUtc3lzdGVtLCBCbGlua01hY1N5c3RlbUZvbnQsICdTZWdvZSBVSScsIEludGVyLCBSb2JvdG8sIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTEiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9IiNlMmU4ZjAiPmRpc3BhdGNoIHJlcXVlc3RzPC90ZXh0PgogICAgPC9nPgogICAgPGcgZGF0YS1lZGdlLWlkPSJlXzE1Ij4KICAgICAgPHBhdGggZD0iTSAzNjAgNjUzLjYgTCA1NDAgNjUzLjYgUSA1NDggNjUzLjYgNTQ4IDY0NS42IEwgNTQ4IDU5NiBRIDU0OCA1ODggNTU2IDU4OCBMIDk1MCA1ODggUSA5NTggNTg4IDk1OCA1OTYgTCA5NTggNjE4LjQgUSA5NTggNjI2LjQgOTY2IDYyNi40IEwgOTgwIDYyNi40IiBmaWxsPSJub25lIiBzdHJva2U9IiM5NGEzYjgiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBtYXJrZXItZW5kPSJ1cmwoI21hcmtlci1hcnJvdy1jMCkiIC8+CiAgICAgIDxyZWN0IHg9IjYwMC44IiB5PSI1NzciIHdpZHRoPSIxMTEuMiIgaGVpZ2h0PSIyMiIgcng9IjExIiByeT0iMTEiIGZpbGw9IiMwZjE3MmEiIHN0cm9rZT0iIzMzNDE1NSIgc3Ryb2tlLXdpZHRoPSIxIiAvPgogICAgICA8dGV4dCB4PSI2NTYuNCIgeT0iNTg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9Ii1hcHBsZS1zeXN0ZW0sIEJsaW5rTWFjU3lzdGVtRm9udCwgJ1NlZ29lIFVJJywgSW50ZXIsIFJvYm90bywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMSIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0iI2UyZThmMCI+bWFuYWdlIHN0cmVhbXM8L3RleHQ+CiAgICA8L2c+CiAgICA8ZyBkYXRhLWVkZ2UtaWQ9ImVfMTYiPgogICAgICA8cGF0aCBkPSJNIDc0Mi42IDYwMCBMIDc0Mi42IDUxOCBRIDc0Mi42IDUxMCA3NTAuNiA1MTAgTCAxOTMyIDUxMCBRIDE5NDAgNTEwIDE5NDAgNTAyIEwgMTk0MCA0MjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzk0YTNiOCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1kYXNoYXJyYXk9IjcgNSIgbWFya2VyLWVuZD0idXJsKCNtYXJrZXItYXJyb3ctYzApIiAvPgogICAgICA8cmVjdCB4PSIxMjcyLjEiIHk9IjQ5OSIgd2lkdGg9IjEzOC40IiBoZWlnaHQ9IjIyIiByeD0iMTEiIHJ5PSIxMSIgZmlsbD0iIzBmMTcyYSIgc3Ryb2tlPSIjMzM0MTU1IiBzdHJva2Utd2lkdGg9IjEiIC8+CiAgICAgIDx0ZXh0IHg9IjEzNDEuMyIgeT0iNTEwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9Ii1hcHBsZS1zeXN0ZW0sIEJsaW5rTWFjU3lzdGVtRm9udCwgJ1NlZ29lIFVJJywgSW50ZXIsIFJvYm90bywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMSIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0iI2UyZThmMCI+c2Vzc2lvbnMgJmFtcDsgcmVpbmRleDwvdGV4dD4KICAgIDwvZz4KICAgIDxnIGRhdGEtZWRnZS1pZD0iZV8xNyI+CiAgICAgIDxwYXRoIGQ9Ik0gNjMyLjYgNjAwIEwgNjMyLjYgNTE4IFEgNjMyLjYgNTEwIDY0MC42IDUxMCBMIDcyMiA1MTAgUSA3MzAgNTEwIDczMCA1MDIgTCA3MzAgNDIwIiBmaWxsPSJub25lIiBzdHJva2U9IiM5NGEzYjgiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtZGFzaGFycmF5PSI3IDUiIG1hcmtlci1lbmQ9InVybCgjbWFya2VyLWFycm93LWMwKSIgLz4KICAgICAgPHJlY3QgeD0iNjE4LjkiIHk9IjQ5OSIgd2lkdGg9IjEyNC44IiBoZWlnaHQ9IjIyIiByeD0iMTEiIHJ5PSIxMSIgZmlsbD0iIzBmMTcyYSIgc3Ryb2tlPSIjMzM0MTU1IiBzdHJva2Utd2lkdGg9IjEiIC8+CiAgICAgIDx0ZXh0IHg9IjY4MS4zIiB5PSI1MTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJjZW50cmFsIiBmb250LWZhbWlseT0iLWFwcGxlLXN5c3RlbSwgQmxpbmtNYWNTeXN0ZW1Gb250LCAnU2Vnb2UgVUknLCBJbnRlciwgUm9ib3RvLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjExIiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjZTJlOGYwIj5yb2xsdXBzICZhbXA7IGZpbHRlcjwvdGV4dD4KICAgIDwvZz4KICAgIDxnIGRhdGEtZWRnZS1pZD0iZV8xOCI+CiAgICAgIDxwYXRoIGQ9Ik0gNTk3LjQgNjAwIEwgNTk3LjQgNTI4IFEgNTk3LjQgNTIwIDU4OS40IDUyMCBMIDI3OCA1MjAgUSAyNzAgNTIwIDI3MCA1MTIgTCAyNzAgNDQwIiBmaWxsPSJub25lIiBzdHJva2U9IiM5NGEzYjgiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtZGFzaGFycmF5PSI3IDUiIG1hcmtlci1lbmQ9InVybCgjbWFya2VyLWFycm93LWMwKSIgLz4KICAgICAgPHJlY3QgeD0iMzcxLjMiIHk9IjUwOSIgd2lkdGg9IjEyNC44IiBoZWlnaHQ9IjIyIiByeD0iMTEiIHJ5PSIxMSIgZmlsbD0iIzBmMTcyYSIgc3Ryb2tlPSIjMzM0MTU1IiBzdHJva2Utd2lkdGg9IjEiIC8+CiAgICAgIDx0ZXh0IHg9IjQzMy43IiB5PSI1MjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJjZW50cmFsIiBmb250LWZhbWlseT0iLWFwcGxlLXN5c3RlbSwgQmxpbmtNYWNTeXN0ZW1Gb250LCAnU2Vnb2UgVUknLCBJbnRlciwgUm9ib3RvLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjExIiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjZTJlOGYwIj5idWRnZXRzICZhbXA7IGFsZXJ0czwvdGV4dD4KICAgIDwvZz4KICAgIDxnIGRhdGEtZWRnZS1pZD0iZV8xOSI+CiAgICAgIDxwYXRoIGQ9Ik0gNjcwIDYwMCBMIDY3MCA1MTggUSA2NzAgNTEwIDY3OCA1MTAgTCAxMTAyIDUxMCBRIDExMTAgNTEwIDExMTAgNTAyIEwgMTExMCA0MjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzk0YTNiOCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1kYXNoYXJyYXk9IjcgNSIgbWFya2VyLWVuZD0idXJsKCNtYXJrZXItYXJyb3ctYzApIiAvPgogICAgICA8cmVjdCB4PSI4MTcuNCIgeT0iNDk5IiB3aWR0aD0iMTQ1LjIiIGhlaWdodD0iMjIiIHJ4PSIxMSIgcnk9IjExIiBmaWxsPSIjMGYxNzJhIiBzdHJva2U9IiMzMzQxNTUiIHN0cm9rZS13aWR0aD0iMSIgLz4KICAgICAgPHRleHQgeD0iODkwIiB5PSI1MTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJjZW50cmFsIiBmb250LWZhbWlseT0iLWFwcGxlLXN5c3RlbSwgQmxpbmtNYWNTeXN0ZW1Gb250LCAnU2Vnb2UgVUknLCBJbnRlciwgUm9ib3RvLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjExIiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjZTJlOGYwIj5QT1NUIGNvbXBhcmUvZ3JvdXBzPC90ZXh0PgogICAgPC9nPgogICAgPGcgZGF0YS1lZGdlLWlkPSJlXzIwIj4KICAgICAgPHBhdGggZD0iTSA3MDcuNCA2MDAgTCA3MDcuNCA1MTggUSA3MDcuNCA1MTAgNzE1LjQgNTEwIEwgMTQ3MiA1MTAgUSAxNDgwIDUxMCAxNDgwIDUwMiBMIDE0ODAgNDIwIiBmaWxsPSJub25lIiBzdHJva2U9IiM5NGEzYjgiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtZGFzaGFycmF5PSI3IDUiIG1hcmtlci1lbmQ9InVybCgjbWFya2VyLWFycm93LWMwKSIgLz4KICAgICAgPHJlY3QgeD0iMTAzNC43IiB5PSI0OTkiIHdpZHRoPSIxMTgiIGhlaWdodD0iMjIiIHJ4PSIxMSIgcnk9IjExIiBmaWxsPSIjMGYxNzJhIiBzdHJva2U9IiMzMzQxNTUiIHN0cm9rZS13aWR0aD0iMSIgLz4KICAgICAgPHRleHQgeD0iMTA5My43IiB5PSI1MTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJjZW50cmFsIiBmb250LWZhbWlseT0iLWFwcGxlLXN5c3RlbSwgQmxpbmtNYWNTeXN0ZW1Gb250LCAnU2Vnb2UgVUknLCBJbnRlciwgUm9ib3RvLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjExIiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjZTJlOGYwIj5jc3YgLyBqc29uIC8gbWQ8L3RleHQ+CiAgICA8L2c+CiAgICA8ZyBkYXRhLWVkZ2UtaWQ9ImVfMjEiPgogICAgICA8cGF0aCBkPSJNIDc4MCA2NDAgTCA4NzMuODggNjQwIFEgODgwIDY0MCA4ODAgNjQ2LjEyIEwgODgwIDY0Ny40OCBRIDg4MCA2NTMuNiA4ODYuMTIgNjUzLjYgTCA5ODAgNjUzLjYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzk0YTNiOCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG1hcmtlci1lbmQ9InVybCgjbWFya2VyLWFycm93LWMwKSIgLz4KICAgICAgPHJlY3QgeD0iODE0LjIiIHk9IjYzNS44IiB3aWR0aD0iMTMxLjYiIGhlaWdodD0iMjIiIHJ4PSIxMSIgcnk9IjExIiBmaWxsPSIjMGYxNzJhIiBzdHJva2U9IiMzMzQxNTUiIHN0cm9rZS13aWR0aD0iMSIgLz4KICAgICAgPHRleHQgeD0iODgwIiB5PSI2NDYuOCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZvbnQtZmFtaWx5PSItYXBwbGUtc3lzdGVtLCBCbGlua01hY1N5c3RlbUZvbnQsICdTZWdvZSBVSScsIEludGVyLCBSb2JvdG8sIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTEiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9IiNlMmU4ZjAiPmJyb2FkY2FzdCByZWluZGV4PC90ZXh0PgogICAgPC9nPgogICAgPGcgZGF0YS1lZGdlLWlkPSJlXzIyIj4KICAgICAgPHBhdGggZD0iTSA2MzIuNiA2ODAgTCA2MzIuNiA3NTIgUSA2MzIuNiA3NjAgNjI0LjYgNzYwIEwgMjk4IDc2MCBRIDI5MCA3NjAgMjkwIDc2OCBMIDI5MCA4NDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzk0YTNiOCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG1hcmtlci1lbmQ9InVybCgjbWFya2VyLWFycm93LWMwKSIgLz4KICAgICAgPHJlY3QgeD0iNDEyLjUiIHk9Ijc0OSIgd2lkdGg9Ijk3LjYiIGhlaWdodD0iMjIiIHJ4PSIxMSIgcnk9IjExIiBmaWxsPSIjMGYxNzJhIiBzdHJva2U9IiMzMzQxNTUiIHN0cm9rZS13aWR0aD0iMSIgLz4KICAgICAgPHRleHQgeD0iNDYxLjMiIHk9Ijc2MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZvbnQtZmFtaWx5PSItYXBwbGUtc3lzdGVtLCBCbGlua01hY1N5c3RlbUZvbnQsICdTZWdvZSBVSScsIEludGVyLCBSb2JvdG8sIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTEiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9IiNlMmU4ZjAiPnNlcnZlIGFzc2V0czwvdGV4dD4KICAgIDwvZz4KICAgIDxnIGRhdGEtZWRnZS1pZD0iZV8yMyI+CiAgICAgIDxwYXRoIGQ9Ik0gNDQwIDg4MCBMIDU4MCA4ODAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzk0YTNiOCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG1hcmtlci1lbmQ9InVybCgjbWFya2VyLWFycm93LWMwKSIgLz4KICAgICAgPHJlY3QgeD0iNDc0LjgiIHk9Ijg2OSIgd2lkdGg9IjcwLjQiIGhlaWdodD0iMjIiIHJ4PSIxMSIgcnk9IjExIiBmaWxsPSIjMGYxNzJhIiBzdHJva2U9IiMzMzQxNTUiIHN0cm9rZS13aWR0aD0iMSIgLz4KICAgICAgPHRleHQgeD0iNTEwIiB5PSI4ODAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJjZW50cmFsIiBmb250LWZhbWlseT0iLWFwcGxlLXN5c3RlbSwgQmxpbmtNYWNTeXN0ZW1Gb250LCAnU2Vnb2UgVUknLCBJbnRlciwgUm9ib3RvLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjExIiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjZTJlOGYwIj5sb2FkIEVTTTwvdGV4dD4KICAgIDwvZz4KICAgIDxnIGRhdGEtZWRnZS1pZD0iZV8yNCI+CiAgICAgIDxwYXRoIGQ9Ik0gODAwIDg4MCBMIDEwNjAgODgwIiBmaWxsPSJub25lIiBzdHJva2U9IiM5NGEzYjgiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBtYXJrZXItZW5kPSJ1cmwoI21hcmtlci1hcnJvdy1jMCkiIC8+CiAgICAgIDxyZWN0IHg9IjgzNyIgeT0iODY5IiB3aWR0aD0iMTg2IiBoZWlnaHQ9IjIyIiByeD0iMTEiIHJ5PSIxMSIgZmlsbD0iIzBmMTcyYSIgc3Ryb2tlPSIjMzM0MTU1IiBzdHJva2Utd2lkdGg9IjEiIC8+CiAgICAgIDx0ZXh0IHg9IjkzMCIgeT0iODgwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9Ii1hcHBsZS1zeXN0ZW0sIEJsaW5rTWFjU3lzdGVtRm9udCwgJ1NlZ29lIFVJJywgSW50ZXIsIFJvYm90bywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMSIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0iI2UyZThmMCI+cmVuZGVyIFNWRyArIGNvbXBhcmUgYmFyczwvdGV4dD4KICAgIDwvZz4KICAgIDxnIGRhdGEtZWRnZS1pZD0iZV8yNSI+CiAgICAgIDxwYXRoIGQ9Ik0gNjkwIDg0MCBMIDY5MCA3NjcuODMgUSA2OTAgNzYwIDY5Ny44MyA3NjAgTCA2OTkuNTcgNzYwIFEgNzA3LjQgNzYwIDcwNy40IDc1Mi4xNyBMIDcwNy40IDY4MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOTRhM2I4IiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWRhc2hhcnJheT0iNyA1IiBtYXJrZXItZW5kPSJ1cmwoI21hcmtlci1hcnJvdy1jMCkiIC8+CiAgICAgIDxyZWN0IHg9IjYyMi43IiB5PSI3NDkiIHdpZHRoPSIxNTIiIGhlaWdodD0iMjIiIHJ4PSIxMSIgcnk9IjExIiBmaWxsPSIjMGYxNzJhIiBzdHJva2U9IiMzMzQxNTUiIHN0cm9rZS13aWR0aD0iMSIgLz4KICAgICAgPHRleHQgeD0iNjk4LjciIHk9Ijc2MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZvbnQtZmFtaWx5PSItYXBwbGUtc3lzdGVtLCBCbGlua01hY1N5c3RlbUZvbnQsICdTZWdvZSBVSScsIEludGVyLCBSb2JvdG8sIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTEiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9IiNlMmU4ZjAiPlJFU1QgKyBTU0UgKyBjb21wYXJlPC90ZXh0PgogICAgPC9nPgogIDwvZz4KPC9zdmc+" alt="Large Tier Architecture"/>
+    <div class="diag-cap">Large Tier (bench-large · Port 8093) — 15 nodes, 4 groups, 25 edges · summary = ~599 tokens</div>
+  </div>
+
+  <h3>3 Engineering Recommendations to Unlock Full ROI</h3>
+  <ul>
+    <li><strong>Use File-Only Mode for Headless Agent Runs:</strong> Call <code>schemata_ctl.mjs apply --doc &lt;path&gt;</code> and <code>summary --doc &lt;path&gt;</code> directly on disk when no human browser window is open. Reserve <code>start</code> for live human review sessions.</li>
+    <li><strong>Fix Windows Daemon Lifecycle:</strong> Add a <code>--foreground</code> flag to <code>schemata_ctl.mjs start</code> and instruct Windows agents in <code>SKILL.md</code> to start live servers with <code>IsDaemon: true</code>, eliminating 3–9 recovery turns in Phase 1.</li>
+    <li><strong>Keep Rule 1 Strict:</strong> Skip diagrams on tiny 1–6 file tasks; enable Schemata on Medium and Large multi-module repos expecting 2+ fresh-agent handoffs or live architectural alignment.</li>
+  </ul>
+
+  <div class="footer">
+    <span>Schemata Align Benchmark · Page 6 of 7</span>
+    <span>Exported Vector Architecture Diagrams</span>
+  </div>
+</div>
+
+<!-- ==================== PAGE 7: APPENDIX — LOCKED REGISTRY ==================== -->
+<div class="page">
+  <h2><span class="sec-num">7.</span> Appendix: Locked 12-Run Telemetry Registry</h2>
+  <p>Every conversation ID below was written to <code>results/run_manifest.json</code> immediately after <code>invoke_subagent</code> returned. All metrics in this report were parsed directly from each run's ground-truth Antigravity <code>transcript.jsonl</code> log.</p>
+
+  <table class="compact">
+    <thead>
+      <tr>
+        <th>Run Key</th>
+        <th>Arm &amp; Phase</th>
+        <th>Conversation ID</th>
+        <th class="num">Turns</th>
+        <th class="num">Tools</th>
+        <th class="num">Input</th>
+        <th class="num">Cache Read</th>
+        <th class="num">Output</th>
+        <th class="num">Cost-Equiv</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+              <td><code>small-control-p1</code></td>
+              <td>Control · P1</td>
+              <td><code>7cad29f8-8ba6-4c86-89c9-53fe2f9cd4cf</code></td>
+              <td class="num">21</td>
+              <td class="num">24</td>
+              <td class="num">71,449</td>
+              <td class="num">457,214</td>
+              <td class="num">21,779</td>
+              <td class="num">204,286</td>
+            </tr><tr>
+              <td><code>small-control-p2</code></td>
+              <td>Control · P2</td>
+              <td><code>d1b8d130-14ae-465e-a68d-cc51c147df08</code></td>
+              <td class="num">18</td>
+              <td class="num">32</td>
+              <td class="num">68,281</td>
+              <td class="num">626,437</td>
+              <td class="num">28,749</td>
+              <td class="num">245,921</td>
+            </tr><tr>
+              <td><code>small-schemata-p1</code></td>
+              <td>Schemata · P1</td>
+              <td><code>ea3af602-ee2c-4d06-9aea-61c63b9c4817</code></td>
+              <td class="num">21</td>
+              <td class="num">29</td>
+              <td class="num">71,369</td>
+              <td class="num">540,220</td>
+              <td class="num">21,980</td>
+              <td class="num">213,311</td>
+            </tr><tr>
+              <td><code>small-schemata-p2</code></td>
+              <td>Schemata · P2</td>
+              <td><code>c20f0e89-3fc8-42df-ad30-ad5f0d3b7ec4</code></td>
+              <td class="num">17</td>
+              <td class="num">28</td>
+              <td class="num">75,657</td>
+              <td class="num">525,618</td>
+              <td class="num">27,130</td>
+              <td class="num">236,739</td>
+            </tr><tr>
+              <td><code>medium-control-p1</code></td>
+              <td>Control · P1</td>
+              <td><code>7282910f-1dc1-4754-bfe7-2953aafdc7e9</code></td>
+              <td class="num">14</td>
+              <td class="num">29</td>
+              <td class="num">67,538</td>
+              <td class="num">420,882</td>
+              <td class="num">34,854</td>
+              <td class="num">249,042</td>
+            </tr><tr>
+              <td><code>medium-control-p2</code></td>
+              <td>Control · P2</td>
+              <td><code>e7a69541-957a-405d-b3c0-390695b92a46</code></td>
+              <td class="num">20</td>
+              <td class="num">30</td>
+              <td class="num">86,131</td>
+              <td class="num">926,568</td>
+              <td class="num">36,026</td>
+              <td class="num">322,892</td>
+            </tr><tr>
+              <td><code>medium-schemata-p1</code></td>
+              <td>Schemata · P1</td>
+              <td><code>6ec01bc2-e7d7-4a11-ba84-29120eb64b9f</code></td>
+              <td class="num">23</td>
+              <td class="num">41</td>
+              <td class="num">87,438</td>
+              <td class="num">916,288</td>
+              <td class="num">31,880</td>
+              <td class="num">306,587</td>
+            </tr><tr>
+              <td><code>medium-schemata-p2</code></td>
+              <td>Schemata · P2</td>
+              <td><code>3dc3d9c9-da96-4c8b-add4-b39580fafca7</code></td>
+              <td class="num">17</td>
+              <td class="num">29</td>
+              <td class="num">80,831</td>
+              <td class="num">686,558</td>
+              <td class="num">30,121</td>
+              <td class="num">269,971</td>
+            </tr><tr>
+              <td><code>large-control-p1</code></td>
+              <td>Control · P1</td>
+              <td><code>c6dd8663-9d66-4908-8923-8e801ac3a1f3</code></td>
+              <td class="num">13</td>
+              <td class="num">37</td>
+              <td class="num">85,236</td>
+              <td class="num">539,310</td>
+              <td class="num">59,459</td>
+              <td class="num">377,003</td>
+            </tr><tr>
+              <td><code>large-control-p2</code></td>
+              <td>Control · P2</td>
+              <td><code>156504ab-c655-4067-83fc-6e546c0e4a43</code></td>
+              <td class="num">21</td>
+              <td class="num">36</td>
+              <td class="num">108,760</td>
+              <td class="num">1,264,590</td>
+              <td class="num">38,781</td>
+              <td class="num">390,343</td>
+            </tr><tr>
+              <td><code>large-schemata-p1</code></td>
+              <td>Schemata · P1</td>
+              <td><code>a44fb048-4238-4b57-b2f4-8cc0e5de6f24</code></td>
+              <td class="num">23</td>
+              <td class="num">45</td>
+              <td class="num">102,430</td>
+              <td class="num">793,669</td>
+              <td class="num">53,517</td>
+              <td class="num">395,865</td>
+            </tr><tr>
+              <td><code>large-schemata-p2</code></td>
+              <td>Schemata · P2</td>
+              <td><code>b1693eb0-67ec-42a9-9d6c-be07fc57152e</code></td>
+              <td class="num">21</td>
+              <td class="num">34</td>
+              <td class="num">110,205</td>
+              <td class="num">1,271,017</td>
+              <td class="num">35,546</td>
+              <td class="num">379,491</td>
+            </tr>
+    </tbody>
+  </table>
+
+  <h3>Total Benchmark Resource Footprint &amp; Reproducibility</h3>
+  <div class="grid-2">
+    <div class="card">
+      <h4>Aggregate Benchmark Spend (All 12 Subagents)</h4>
+      <p>• Fresh Input Tokens: <strong>1,015,325</strong><br/>
+      • KV Cache Read Tokens: <strong>8,968,371</strong> (89.8% hit rate)<br/>
+      • Generated Output Tokens: <strong>419,822</strong><br/>
+      • Total Raw Tokens: <strong>10,403,518</strong><br/>
+      • Sample API-Equiv Value: <strong>$13.18</strong> at Neon rates (covered by Google AI Pro plan)</p>
+    </div>
+    <div class="card">
+      <h4>Reproducible Artifacts &amp; Promoted Studio App</h4>
+      <p>• Harness &amp; Graders: <code>F:\schemata-align-benchmark\benchmark\harness\</code><br/>
+      • Raw Results: <code>results/run_manifest.json</code>, <code>metrics.json</code>, <code>grades.json</code><br/>
+      • PDF Generator: <code>harness/generate_pdf_report.mjs</code><br/>
+      • Promoted Studio: <code>F:\schemata-align-benchmark\ag-telemetry-studio</code><br/>
+      • Launch Dashboard: <code>node bin/cli.mjs serve --port 3840</code></p>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>Schemata Align Benchmark · Page 7 of 7</span>
+    <span>Promoted Studio App: F:\schemata-align-benchmark\ag-telemetry-studio</span>
+  </div>
+</div>
+
+</body>
+</html>

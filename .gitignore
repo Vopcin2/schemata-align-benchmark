@@ -1,0 +1,9 @@
+node_modules/
+*.log
+.DS_Store
+Thumbs.db
+*telemetry-index*.json
+*telemetry-budgets*.json
+.telemetry-store.json
+.budgets.json
+data/

@@ -1,0 +1,988 @@
+{
+  "schemaVersion": 1,
+  "id": "antigravity_token_session_telemetry_studio",
+  "name": "Antigravity Token & Session Telemetry Studio",
+  "updatedAt": 1797193293630,
+  "settings": {
+    "gridSize": 20,
+    "snapToGrid": true,
+    "smartGuides": true,
+    "gridStyle": "dots",
+    "defaultRouting": "orthogonal",
+    "showCrossingHalos": true,
+    "soundEffects": false,
+    "theme": "dark"
+  },
+  "blocks": [
+    {
+      "id": "cli_cfg",
+      "kind": "group",
+      "x": 120,
+      "y": 40,
+      "width": 620,
+      "height": 140,
+      "label": "CLI & Configuration",
+      "accentColor": "#64748B",
+      "borderStyle": "dashed",
+      "ports": [],
+      "zIndex": 1
+    },
+    {
+      "id": "core",
+      "kind": "group",
+      "x": 120,
+      "y": 280,
+      "width": 2800,
+      "height": 180,
+      "label": "Core Telemetry Engine",
+      "accentColor": "#64748B",
+      "borderStyle": "dashed",
+      "ports": [],
+      "zIndex": 2
+    },
+    {
+      "id": "http_layer",
+      "kind": "group",
+      "x": 120,
+      "y": 560,
+      "width": 1080,
+      "height": 140,
+      "label": "HTTP & SSE Server",
+      "accentColor": "#64748B",
+      "borderStyle": "dashed",
+      "ports": [],
+      "zIndex": 3
+    },
+    {
+      "id": "ui",
+      "kind": "group",
+      "x": 120,
+      "y": 800,
+      "width": 1300,
+      "height": 140,
+      "label": "Telemetry Studio UI",
+      "accentColor": "#64748B",
+      "borderStyle": "dashed",
+      "ports": [],
+      "zIndex": 4
+    },
+    {
+      "id": "cli",
+      "kind": "terminal",
+      "x": 140,
+      "y": 80,
+      "width": 200,
+      "height": 80,
+      "label": "CLI Entrypoint",
+      "subtitle": "[DONE] bin/cli.mjs",
+      "accentColor": "#059669",
+      "borderStyle": "solid",
+      "ports": [
+        {
+          "id": "cli_r1",
+          "side": "right",
+          "offset": 0.5,
+          "kind": "out"
+        },
+        {
+          "id": "cli_b5",
+          "side": "bottom",
+          "offset": 0.17,
+          "kind": "out"
+        },
+        {
+          "id": "cli_b2",
+          "side": "bottom",
+          "offset": 0.33,
+          "kind": "out"
+        },
+        {
+          "id": "cli_b3",
+          "side": "bottom",
+          "offset": 0.5,
+          "kind": "out"
+        },
+        {
+          "id": "cli_b4",
+          "side": "bottom",
+          "offset": 0.67,
+          "kind": "out"
+        },
+        {
+          "id": "cli_b1",
+          "side": "bottom",
+          "offset": 0.83,
+          "kind": "out"
+        },
+        {
+          "id": "cli_l_def",
+          "side": "left",
+          "offset": 0.5,
+          "kind": "in"
+        }
+      ],
+      "zIndex": 10
+    },
+    {
+      "id": "defaults",
+      "kind": "io",
+      "x": 520,
+      "y": 80,
+      "width": 200,
+      "height": 80,
+      "label": "Config Defaults",
+      "subtitle": "[DONE] src/config/defaults.mjs",
+      "accentColor": "#059669",
+      "borderStyle": "solid",
+      "ports": [
+        {
+          "id": "defaults_l1",
+          "side": "left",
+          "offset": 0.5,
+          "kind": "in"
+        },
+        {
+          "id": "defaults_r_def",
+          "side": "right",
+          "offset": 0.5,
+          "kind": "out"
+        }
+      ],
+      "zIndex": 11
+    },
+    {
+      "id": "budgets",
+      "kind": "decision",
+      "x": 140,
+      "y": 320,
+      "width": 260,
+      "height": 120,
+      "label": "Budgets & Alert Evaluator",
+      "subtitle": "[DONE] src/core/budgets.mjs",
+      "accentColor": "#059669",
+      "borderStyle": "solid",
+      "ports": [
+        {
+          "id": "budgets_t1",
+          "side": "top",
+          "offset": 0.5,
+          "kind": "in"
+        },
+        {
+          "id": "budgets_r1",
+          "side": "right",
+          "offset": 0.5,
+          "kind": "out"
+        },
+        {
+          "id": "budgets_b1",
+          "side": "bottom",
+          "offset": 0.5,
+          "kind": "in"
+        },
+        {
+          "id": "budgets_l_def",
+          "side": "left",
+          "offset": 0.5,
+          "kind": "in"
+        }
+      ],
+      "zIndex": 12
+    },
+    {
+      "id": "analytics",
+      "kind": "process",
+      "x": 600,
+      "y": 340,
+      "width": 260,
+      "height": 80,
+      "label": "Analytics & Query Engine",
+      "subtitle": "[DONE] src/core/analytics.mjs",
+      "accentColor": "#059669",
+      "borderStyle": "solid",
+      "ports": [
+        {
+          "id": "analytics_r1",
+          "side": "right",
+          "offset": 0.5,
+          "kind": "out"
+        },
+        {
+          "id": "analytics_l1",
+          "side": "left",
+          "offset": 0.5,
+          "kind": "in"
+        },
+        {
+          "id": "analytics_b1",
+          "side": "bottom",
+          "offset": 0.5,
+          "kind": "in"
+        }
+      ],
+      "zIndex": 13
+    },
+    {
+      "id": "compare",
+      "kind": "process",
+      "x": 1000,
+      "y": 340,
+      "width": 220,
+      "height": 80,
+      "label": "A/B Group Comparator",
+      "subtitle": "[DONE] src/core/compare.mjs",
+      "accentColor": "#059669",
+      "borderStyle": "solid",
+      "ports": [
+        {
+          "id": "compare_t1",
+          "side": "top",
+          "offset": 0.5,
+          "kind": "in"
+        },
+        {
+          "id": "compare_r1",
+          "side": "right",
+          "offset": 0.33,
+          "kind": "out"
+        },
+        {
+          "id": "compare_r2",
+          "side": "right",
+          "offset": 0.67,
+          "kind": "out"
+        },
+        {
+          "id": "compare_b1",
+          "side": "bottom",
+          "offset": 0.5,
+          "kind": "in"
+        },
+        {
+          "id": "compare_l_def",
+          "side": "left",
+          "offset": 0.5,
+          "kind": "in"
+        }
+      ],
+      "zIndex": 14
+    },
+    {
+      "id": "exporter",
+      "kind": "io",
+      "x": 1360,
+      "y": 340,
+      "width": 240,
+      "height": 80,
+      "label": "CSV, JSON & MD Exporter",
+      "subtitle": "[DONE] src/core/exporter.mjs",
+      "accentColor": "#059669",
+      "borderStyle": "solid",
+      "ports": [
+        {
+          "id": "exporter_t1",
+          "side": "top",
+          "offset": 0.5,
+          "kind": "in"
+        },
+        {
+          "id": "exporter_r1",
+          "side": "right",
+          "offset": 0.5,
+          "kind": "out"
+        },
+        {
+          "id": "exporter_b1",
+          "side": "bottom",
+          "offset": 0.5,
+          "kind": "in"
+        },
+        {
+          "id": "exporter_l_def",
+          "side": "left",
+          "offset": 0.5,
+          "kind": "in"
+        }
+      ],
+      "zIndex": 15
+    },
+    {
+      "id": "store",
+      "kind": "database",
+      "x": 1820,
+      "y": 340,
+      "width": 240,
+      "height": 80,
+      "label": "Incremental mtime Index",
+      "subtitle": "[DONE] src/core/store.mjs",
+      "accentColor": "#059669",
+      "borderStyle": "solid",
+      "ports": [
+        {
+          "id": "store_t1",
+          "side": "top",
+          "offset": 0.5,
+          "kind": "in"
+        },
+        {
+          "id": "store_r1",
+          "side": "right",
+          "offset": 0.33,
+          "kind": "out"
+        },
+        {
+          "id": "store_r2",
+          "side": "right",
+          "offset": 0.67,
+          "kind": "out"
+        },
+        {
+          "id": "store_l1",
+          "side": "left",
+          "offset": 0.25,
+          "kind": "in"
+        },
+        {
+          "id": "store_l2",
+          "side": "left",
+          "offset": 0.5,
+          "kind": "in"
+        },
+        {
+          "id": "store_l3",
+          "side": "left",
+          "offset": 0.75,
+          "kind": "in"
+        },
+        {
+          "id": "store_b1",
+          "side": "bottom",
+          "offset": 0.5,
+          "kind": "in"
+        }
+      ],
+      "zIndex": 16
+    },
+    {
+      "id": "parser",
+      "kind": "process",
+      "x": 2280,
+      "y": 340,
+      "width": 240,
+      "height": 80,
+      "label": "JSONL Transcript Parser",
+      "subtitle": "[DONE] src/core/parser.mjs",
+      "accentColor": "#059669",
+      "borderStyle": "solid",
+      "ports": [
+        {
+          "id": "parser_l1",
+          "side": "left",
+          "offset": 0.5,
+          "kind": "in"
+        },
+        {
+          "id": "parser_r_def",
+          "side": "right",
+          "offset": 0.5,
+          "kind": "out"
+        }
+      ],
+      "zIndex": 17
+    },
+    {
+      "id": "pricing",
+      "kind": "process",
+      "x": 2660,
+      "y": 340,
+      "width": 240,
+      "height": 80,
+      "label": "Model Pricing Estimator",
+      "subtitle": "[DONE] src/core/pricing.mjs",
+      "accentColor": "#059669",
+      "borderStyle": "solid",
+      "ports": [
+        {
+          "id": "pricing_l1",
+          "side": "left",
+          "offset": 0.33,
+          "kind": "in"
+        },
+        {
+          "id": "pricing_l2",
+          "side": "left",
+          "offset": 0.67,
+          "kind": "in"
+        },
+        {
+          "id": "pricing_r_def",
+          "side": "right",
+          "offset": 0.5,
+          "kind": "out"
+        }
+      ],
+      "zIndex": 18
+    },
+    {
+      "id": "http_server",
+      "kind": "service",
+      "x": 140,
+      "y": 600,
+      "width": 220,
+      "height": 80,
+      "label": "HTTP Server Factory",
+      "subtitle": "[DONE] src/server/httpServer.mjs",
+      "accentColor": "#059669",
+      "borderStyle": "solid",
+      "ports": [
+        {
+          "id": "http_server_t1",
+          "side": "top",
+          "offset": 0.5,
+          "kind": "in"
+        },
+        {
+          "id": "http_server_r1",
+          "side": "right",
+          "offset": 0.33,
+          "kind": "out"
+        },
+        {
+          "id": "http_server_r2",
+          "side": "right",
+          "offset": 0.67,
+          "kind": "out"
+        },
+        {
+          "id": "http_server_l_def",
+          "side": "left",
+          "offset": 0.5,
+          "kind": "in"
+        }
+      ],
+      "zIndex": 19
+    },
+    {
+      "id": "router",
+      "kind": "service",
+      "x": 560,
+      "y": 600,
+      "width": 220,
+      "height": 80,
+      "label": "API & Static Router",
+      "subtitle": "[DONE] src/server/router.mjs",
+      "accentColor": "#059669",
+      "borderStyle": "solid",
+      "ports": [
+        {
+          "id": "router_l1",
+          "side": "left",
+          "offset": 0.5,
+          "kind": "in"
+        },
+        {
+          "id": "router_t3",
+          "side": "top",
+          "offset": 0.17,
+          "kind": "out"
+        },
+        {
+          "id": "router_t2",
+          "side": "top",
+          "offset": 0.33,
+          "kind": "out"
+        },
+        {
+          "id": "router_t4",
+          "side": "top",
+          "offset": 0.5,
+          "kind": "out"
+        },
+        {
+          "id": "router_t5",
+          "side": "top",
+          "offset": 0.67,
+          "kind": "out"
+        },
+        {
+          "id": "router_t1",
+          "side": "top",
+          "offset": 0.83,
+          "kind": "out"
+        },
+        {
+          "id": "router_r1",
+          "side": "right",
+          "offset": 0.5,
+          "kind": "out"
+        },
+        {
+          "id": "router_b1",
+          "side": "bottom",
+          "offset": 0.33,
+          "kind": "out"
+        },
+        {
+          "id": "router_b2",
+          "side": "bottom",
+          "offset": 0.67,
+          "kind": "in"
+        }
+      ],
+      "zIndex": 20
+    },
+    {
+      "id": "sse",
+      "kind": "service",
+      "x": 980,
+      "y": 600,
+      "width": 200,
+      "height": 80,
+      "label": "SSE Broadcast Hub",
+      "subtitle": "[DONE] src/server/sse.mjs",
+      "accentColor": "#059669",
+      "borderStyle": "solid",
+      "ports": [
+        {
+          "id": "sse_l1",
+          "side": "left",
+          "offset": 0.33,
+          "kind": "in"
+        },
+        {
+          "id": "sse_l2",
+          "side": "left",
+          "offset": 0.67,
+          "kind": "in"
+        },
+        {
+          "id": "sse_r_def",
+          "side": "right",
+          "offset": 0.5,
+          "kind": "out"
+        }
+      ],
+      "zIndex": 21
+    },
+    {
+      "id": "ui_shell",
+      "kind": "io",
+      "x": 140,
+      "y": 840,
+      "width": 300,
+      "height": 80,
+      "label": "Studio HTML & CSS",
+      "subtitle": "[DONE] public/index.html + public/styles.css",
+      "accentColor": "#059669",
+      "borderStyle": "solid",
+      "ports": [
+        {
+          "id": "ui_shell_t1",
+          "side": "top",
+          "offset": 0.5,
+          "kind": "in"
+        },
+        {
+          "id": "ui_shell_r1",
+          "side": "right",
+          "offset": 0.5,
+          "kind": "out"
+        },
+        {
+          "id": "ui_shell_l_def",
+          "side": "left",
+          "offset": 0.5,
+          "kind": "in"
+        }
+      ],
+      "zIndex": 22
+    },
+    {
+      "id": "ui_app",
+      "kind": "process",
+      "x": 580,
+      "y": 840,
+      "width": 220,
+      "height": 80,
+      "label": "Studio App Controller",
+      "subtitle": "[DONE] public/js/app.mjs",
+      "accentColor": "#059669",
+      "borderStyle": "solid",
+      "ports": [
+        {
+          "id": "ui_app_l1",
+          "side": "left",
+          "offset": 0.5,
+          "kind": "in"
+        },
+        {
+          "id": "ui_app_r1",
+          "side": "right",
+          "offset": 0.5,
+          "kind": "out"
+        },
+        {
+          "id": "ui_app_t1",
+          "side": "top",
+          "offset": 0.5,
+          "kind": "out"
+        }
+      ],
+      "zIndex": 23
+    },
+    {
+      "id": "ui_charts",
+      "kind": "process",
+      "x": 1060,
+      "y": 840,
+      "width": 340,
+      "height": 80,
+      "label": "SVG Charts & Formatters",
+      "subtitle": "[DONE] public/js/charts.mjs + public/js/formatters.mjs",
+      "accentColor": "#059669",
+      "borderStyle": "solid",
+      "ports": [
+        {
+          "id": "ui_charts_l1",
+          "side": "left",
+          "offset": 0.5,
+          "kind": "in"
+        },
+        {
+          "id": "ui_charts_r_def",
+          "side": "right",
+          "offset": 0.5,
+          "kind": "out"
+        }
+      ],
+      "zIndex": 24
+    }
+  ],
+  "edges": [
+    {
+      "id": "e_1",
+      "sourceBlockId": "cli",
+      "sourcePortId": "cli_r1",
+      "targetBlockId": "defaults",
+      "targetPortId": "defaults_l1",
+      "label": "resolve paths",
+      "routing": "orthogonal",
+      "lineStyle": "solid",
+      "strokeWidth": 2,
+      "startMarker": "none",
+      "endMarker": "arrow"
+    },
+    {
+      "id": "e_2",
+      "sourceBlockId": "cli",
+      "sourcePortId": "cli_b1",
+      "targetBlockId": "store",
+      "targetPortId": "store_t1",
+      "label": "scan / summary",
+      "routing": "orthogonal",
+      "lineStyle": "solid",
+      "strokeWidth": 2,
+      "startMarker": "none",
+      "endMarker": "arrow"
+    },
+    {
+      "id": "e_3",
+      "sourceBlockId": "cli",
+      "sourcePortId": "cli_b2",
+      "targetBlockId": "budgets",
+      "targetPortId": "budgets_t1",
+      "label": "alerts",
+      "routing": "orthogonal",
+      "lineStyle": "solid",
+      "strokeWidth": 2,
+      "startMarker": "none",
+      "endMarker": "arrow"
+    },
+    {
+      "id": "e_4",
+      "sourceBlockId": "cli",
+      "sourcePortId": "cli_b3",
+      "targetBlockId": "compare",
+      "targetPortId": "compare_t1",
+      "label": "compare-groups",
+      "routing": "orthogonal",
+      "lineStyle": "solid",
+      "strokeWidth": 2,
+      "startMarker": "none",
+      "endMarker": "arrow"
+    },
+    {
+      "id": "e_5",
+      "sourceBlockId": "cli",
+      "sourcePortId": "cli_b4",
+      "targetBlockId": "exporter",
+      "targetPortId": "exporter_t1",
+      "label": "render MD report",
+      "routing": "orthogonal",
+      "lineStyle": "solid",
+      "strokeWidth": 2,
+      "startMarker": "none",
+      "endMarker": "arrow"
+    },
+    {
+      "id": "e_6",
+      "sourceBlockId": "cli",
+      "sourcePortId": "cli_b5",
+      "targetBlockId": "http_server",
+      "targetPortId": "http_server_t1",
+      "label": "serve",
+      "routing": "orthogonal",
+      "lineStyle": "solid",
+      "strokeWidth": 2,
+      "startMarker": "none",
+      "endMarker": "arrow"
+    },
+    {
+      "id": "e_7",
+      "sourceBlockId": "store",
+      "sourcePortId": "store_r1",
+      "targetBlockId": "parser",
+      "targetPortId": "parser_l1",
+      "label": "parse changed JSONL",
+      "routing": "orthogonal",
+      "lineStyle": "solid",
+      "strokeWidth": 2,
+      "startMarker": "none",
+      "endMarker": "arrow"
+    },
+    {
+      "id": "e_8",
+      "sourceBlockId": "store",
+      "sourcePortId": "store_r2",
+      "targetBlockId": "pricing",
+      "targetPortId": "pricing_l1",
+      "label": "cost per step",
+      "routing": "orthogonal",
+      "lineStyle": "solid",
+      "strokeWidth": 2,
+      "startMarker": "none",
+      "endMarker": "arrow"
+    },
+    {
+      "id": "e_9",
+      "sourceBlockId": "analytics",
+      "sourcePortId": "analytics_r1",
+      "targetBlockId": "store",
+      "targetPortId": "store_l1",
+      "label": "read sessions",
+      "routing": "orthogonal",
+      "lineStyle": "solid",
+      "strokeWidth": 2,
+      "startMarker": "none",
+      "endMarker": "arrow"
+    },
+    {
+      "id": "e_10",
+      "sourceBlockId": "budgets",
+      "sourcePortId": "budgets_r1",
+      "targetBlockId": "analytics",
+      "targetPortId": "analytics_l1",
+      "label": "evaluate rollups",
+      "routing": "orthogonal",
+      "lineStyle": "solid",
+      "strokeWidth": 2,
+      "startMarker": "none",
+      "endMarker": "arrow"
+    },
+    {
+      "id": "e_11",
+      "sourceBlockId": "compare",
+      "sourcePortId": "compare_r1",
+      "targetBlockId": "store",
+      "targetPortId": "store_l2",
+      "label": "read sessions",
+      "routing": "orthogonal",
+      "lineStyle": "solid",
+      "strokeWidth": 2,
+      "startMarker": "none",
+      "endMarker": "arrow"
+    },
+    {
+      "id": "e_12",
+      "sourceBlockId": "compare",
+      "sourcePortId": "compare_r2",
+      "targetBlockId": "pricing",
+      "targetPortId": "pricing_l2",
+      "label": "round USD",
+      "routing": "orthogonal",
+      "lineStyle": "solid",
+      "strokeWidth": 2,
+      "startMarker": "none",
+      "endMarker": "arrow"
+    },
+    {
+      "id": "e_13",
+      "sourceBlockId": "exporter",
+      "sourcePortId": "exporter_r1",
+      "targetBlockId": "store",
+      "targetPortId": "store_l3",
+      "label": "export CSV/JSON/MD",
+      "routing": "orthogonal",
+      "lineStyle": "solid",
+      "strokeWidth": 2,
+      "startMarker": "none",
+      "endMarker": "arrow"
+    },
+    {
+      "id": "e_14",
+      "sourceBlockId": "http_server",
+      "sourcePortId": "http_server_r1",
+      "targetBlockId": "router",
+      "targetPortId": "router_l1",
+      "label": "dispatch requests",
+      "routing": "orthogonal",
+      "lineStyle": "solid",
+      "strokeWidth": 2,
+      "startMarker": "none",
+      "endMarker": "arrow"
+    },
+    {
+      "id": "e_15",
+      "sourceBlockId": "http_server",
+      "sourcePortId": "http_server_r2",
+      "targetBlockId": "sse",
+      "targetPortId": "sse_l1",
+      "label": "manage streams",
+      "routing": "orthogonal",
+      "lineStyle": "solid",
+      "strokeWidth": 2,
+      "startMarker": "none",
+      "endMarker": "arrow"
+    },
+    {
+      "id": "e_16",
+      "sourceBlockId": "router",
+      "sourcePortId": "router_t1",
+      "targetBlockId": "store",
+      "targetPortId": "store_b1",
+      "label": "sessions & reindex",
+      "routing": "orthogonal",
+      "lineStyle": "dashed",
+      "strokeWidth": 2,
+      "startMarker": "none",
+      "endMarker": "arrow"
+    },
+    {
+      "id": "e_17",
+      "sourceBlockId": "router",
+      "sourcePortId": "router_t2",
+      "targetBlockId": "analytics",
+      "targetPortId": "analytics_b1",
+      "label": "rollups & filter",
+      "routing": "orthogonal",
+      "lineStyle": "dashed",
+      "strokeWidth": 2,
+      "startMarker": "none",
+      "endMarker": "arrow"
+    },
+    {
+      "id": "e_18",
+      "sourceBlockId": "router",
+      "sourcePortId": "router_t3",
+      "targetBlockId": "budgets",
+      "targetPortId": "budgets_b1",
+      "label": "budgets & alerts",
+      "routing": "orthogonal",
+      "lineStyle": "dashed",
+      "strokeWidth": 2,
+      "startMarker": "none",
+      "endMarker": "arrow"
+    },
+    {
+      "id": "e_19",
+      "sourceBlockId": "router",
+      "sourcePortId": "router_t4",
+      "targetBlockId": "compare",
+      "targetPortId": "compare_b1",
+      "label": "POST compare/groups",
+      "routing": "orthogonal",
+      "lineStyle": "dashed",
+      "strokeWidth": 2,
+      "startMarker": "none",
+      "endMarker": "arrow"
+    },
+    {
+      "id": "e_20",
+      "sourceBlockId": "router",
+      "sourcePortId": "router_t5",
+      "targetBlockId": "exporter",
+      "targetPortId": "exporter_b1",
+      "label": "csv / json / md",
+      "routing": "orthogonal",
+      "lineStyle": "dashed",
+      "strokeWidth": 2,
+      "startMarker": "none",
+      "endMarker": "arrow"
+    },
+    {
+      "id": "e_21",
+      "sourceBlockId": "router",
+      "sourcePortId": "router_r1",
+      "targetBlockId": "sse",
+      "targetPortId": "sse_l2",
+      "label": "broadcast reindex",
+      "routing": "orthogonal",
+      "lineStyle": "solid",
+      "strokeWidth": 2,
+      "startMarker": "none",
+      "endMarker": "arrow"
+    },
+    {
+      "id": "e_22",
+      "sourceBlockId": "router",
+      "sourcePortId": "router_b1",
+      "targetBlockId": "ui_shell",
+      "targetPortId": "ui_shell_t1",
+      "label": "serve assets",
+      "routing": "orthogonal",
+      "lineStyle": "solid",
+      "strokeWidth": 2,
+      "startMarker": "none",
+      "endMarker": "arrow"
+    },
+    {
+      "id": "e_23",
+      "sourceBlockId": "ui_shell",
+      "sourcePortId": "ui_shell_r1",
+      "targetBlockId": "ui_app",
+      "targetPortId": "ui_app_l1",
+      "label": "load ESM",
+      "routing": "orthogonal",
+      "lineStyle": "solid",
+      "strokeWidth": 2,
+      "startMarker": "none",
+      "endMarker": "arrow"
+    },
+    {
+      "id": "e_24",
+      "sourceBlockId": "ui_app",
+      "sourcePortId": "ui_app_r1",
+      "targetBlockId": "ui_charts",
+      "targetPortId": "ui_charts_l1",
+      "label": "render SVG + compare bars",
+      "routing": "orthogonal",
+      "lineStyle": "solid",
+      "strokeWidth": 2,
+      "startMarker": "none",
+      "endMarker": "arrow"
+    },
+    {
+      "id": "e_25",
+      "sourceBlockId": "ui_app",
+      "sourcePortId": "ui_app_t1",
+      "targetBlockId": "router",
+      "targetPortId": "router_b2",
+      "label": "REST + SSE + compare",
+      "routing": "orthogonal",
+      "lineStyle": "dashed",
+      "strokeWidth": 2,
+      "startMarker": "none",
+      "endMarker": "arrow"
+    }
+  ]
+}

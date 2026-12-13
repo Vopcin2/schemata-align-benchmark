@@ -1,0 +1,30 @@
+flowchart LR
+  subgraph cli["CLI Entrypoint"]
+    cli(["CLI Runner — [DONE] bin/cli.mjs"])
+  end
+  subgraph core["Ingestion & Persistence"]
+    brain_fs["Brain Transcripts — [DONE] <brainRoot>/<id>/.system_generated/logs/transcript.jsonl"]
+    store[("Incremental JSON Store — [DONE] src/store.mjs")]
+    parser["Transcript Parser — [DONE] src/parser.mjs"]
+    budgets[("Budget Store & Cost Estimator — [DONE] src/budgets.mjs")]
+  end
+  subgraph domain["Analytics, Alerts & Export"]
+    analytics["Summary, Alerts, Compare & Export — [DONE] src/analytics.mjs"]
+  end
+  subgraph http["HTTP REST Server"]
+    server["HTTP Server — [DONE] src/server.mjs"]
+    routes["REST API Router — [DONE] src/routes.mjs"]
+  end
+  brain_fs -->|"stat mtimeMs"| store
+  store -->|"changed JSONL"| parser
+  parser -.->|"session + steps"| store
+  store -->|"indexed sessions"| analytics
+  budgets -->|"persisted budgets & costs"| analytics
+  cli -->|"scan / lookup"| store
+  cli -->|"load budgets"| budgets
+  cli -->|"summary / alerts / compare"| analytics
+  cli -->|"serve"| server
+  server -->|"HTTP req/res"| routes
+  routes -.->|"get / reindex"| store
+  routes -.->|"GET / POST budgets"| budgets
+  routes -.->|"summary / alerts / compare / export"| analytics

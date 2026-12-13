@@ -1,0 +1,573 @@
+{
+  "schemaVersion": 1,
+  "id": "telemetry_store_rest_api_budgets_compare_v2",
+  "name": "Telemetry Store, REST API, Budgets & Compare (v2)",
+  "updatedAt": 1797193145580,
+  "settings": {
+    "gridSize": 20,
+    "snapToGrid": true,
+    "smartGuides": true,
+    "gridStyle": "dots",
+    "defaultRouting": "orthogonal",
+    "showCrossingHalos": true,
+    "soundEffects": false,
+    "theme": "dark"
+  },
+  "blocks": [
+    {
+      "id": "cli",
+      "kind": "group",
+      "x": 120,
+      "y": 40,
+      "width": 240,
+      "height": 140,
+      "label": "CLI Entrypoint",
+      "accentColor": "#64748B",
+      "borderStyle": "dashed",
+      "ports": [],
+      "zIndex": 1
+    },
+    {
+      "id": "core",
+      "kind": "group",
+      "x": 120,
+      "y": 280,
+      "width": 1640,
+      "height": 140,
+      "label": "Ingestion & Persistence",
+      "accentColor": "#64748B",
+      "borderStyle": "dashed",
+      "ports": [],
+      "zIndex": 2
+    },
+    {
+      "id": "domain",
+      "kind": "group",
+      "x": 120,
+      "y": 520,
+      "width": 360,
+      "height": 140,
+      "label": "Analytics, Alerts & Export",
+      "accentColor": "#64748B",
+      "borderStyle": "dashed",
+      "ports": [],
+      "zIndex": 3
+    },
+    {
+      "id": "http",
+      "kind": "group",
+      "x": 120,
+      "y": 760,
+      "width": 620,
+      "height": 140,
+      "label": "HTTP REST Server",
+      "accentColor": "#64748B",
+      "borderStyle": "dashed",
+      "ports": [],
+      "zIndex": 4
+    },
+    {
+      "id": "cli",
+      "kind": "terminal",
+      "x": 140,
+      "y": 80,
+      "width": 200,
+      "height": 80,
+      "label": "CLI Runner",
+      "subtitle": "[DONE] bin/cli.mjs",
+      "accentColor": "#059669",
+      "borderStyle": "solid",
+      "ports": [
+        {
+          "id": "cli_b4",
+          "side": "bottom",
+          "offset": 0.2,
+          "kind": "out"
+        },
+        {
+          "id": "cli_b3",
+          "side": "bottom",
+          "offset": 0.4,
+          "kind": "out"
+        },
+        {
+          "id": "cli_b1",
+          "side": "bottom",
+          "offset": 0.6,
+          "kind": "out"
+        },
+        {
+          "id": "cli_b2",
+          "side": "bottom",
+          "offset": 0.8,
+          "kind": "out"
+        },
+        {
+          "id": "cli_l_def",
+          "side": "left",
+          "offset": 0.5,
+          "kind": "in"
+        },
+        {
+          "id": "cli_r_def",
+          "side": "right",
+          "offset": 0.5,
+          "kind": "out"
+        }
+      ],
+      "zIndex": 10
+    },
+    {
+      "id": "brain_fs",
+      "kind": "io",
+      "x": 140,
+      "y": 320,
+      "width": 340,
+      "height": 80,
+      "label": "Brain Transcripts",
+      "subtitle": "[DONE] <brainRoot>/<id>/.system_generated/logs/transcript.jsonl",
+      "accentColor": "#059669",
+      "borderStyle": "solid",
+      "ports": [
+        {
+          "id": "brain_fs_r1",
+          "side": "right",
+          "offset": 0.5,
+          "kind": "out"
+        },
+        {
+          "id": "brain_fs_l_def",
+          "side": "left",
+          "offset": 0.5,
+          "kind": "in"
+        }
+      ],
+      "zIndex": 11
+    },
+    {
+      "id": "store",
+      "kind": "database",
+      "x": 660,
+      "y": 320,
+      "width": 240,
+      "height": 80,
+      "label": "Incremental JSON Store",
+      "subtitle": "[DONE] src/store.mjs",
+      "accentColor": "#059669",
+      "borderStyle": "solid",
+      "ports": [
+        {
+          "id": "store_l1",
+          "side": "left",
+          "offset": 0.33,
+          "kind": "in"
+        },
+        {
+          "id": "store_l2",
+          "side": "left",
+          "offset": 0.67,
+          "kind": "in"
+        },
+        {
+          "id": "store_r1",
+          "side": "right",
+          "offset": 0.5,
+          "kind": "out"
+        },
+        {
+          "id": "store_t2",
+          "side": "top",
+          "offset": 0.33,
+          "kind": "in"
+        },
+        {
+          "id": "store_t1",
+          "side": "top",
+          "offset": 0.67,
+          "kind": "in"
+        },
+        {
+          "id": "store_b1",
+          "side": "bottom",
+          "offset": 0.5,
+          "kind": "out"
+        }
+      ],
+      "zIndex": 12
+    },
+    {
+      "id": "parser",
+      "kind": "process",
+      "x": 1100,
+      "y": 320,
+      "width": 200,
+      "height": 80,
+      "label": "Transcript Parser",
+      "subtitle": "[DONE] src/parser.mjs",
+      "accentColor": "#059669",
+      "borderStyle": "solid",
+      "ports": [
+        {
+          "id": "parser_l1",
+          "side": "left",
+          "offset": 0.5,
+          "kind": "in"
+        },
+        {
+          "id": "parser_t1",
+          "side": "top",
+          "offset": 0.5,
+          "kind": "out"
+        },
+        {
+          "id": "parser_r_def",
+          "side": "right",
+          "offset": 0.5,
+          "kind": "out"
+        }
+      ],
+      "zIndex": 13
+    },
+    {
+      "id": "budgets",
+      "kind": "database",
+      "x": 1440,
+      "y": 320,
+      "width": 300,
+      "height": 80,
+      "label": "Budget Store & Cost Estimator",
+      "subtitle": "[DONE] src/budgets.mjs",
+      "accentColor": "#059669",
+      "borderStyle": "solid",
+      "ports": [
+        {
+          "id": "budgets_b1",
+          "side": "bottom",
+          "offset": 0.5,
+          "kind": "out"
+        },
+        {
+          "id": "budgets_t1",
+          "side": "top",
+          "offset": 0.5,
+          "kind": "in"
+        },
+        {
+          "id": "budgets_l1",
+          "side": "left",
+          "offset": 0.5,
+          "kind": "in"
+        },
+        {
+          "id": "budgets_r_def",
+          "side": "right",
+          "offset": 0.5,
+          "kind": "out"
+        }
+      ],
+      "zIndex": 14
+    },
+    {
+      "id": "analytics",
+      "kind": "process",
+      "x": 140,
+      "y": 560,
+      "width": 320,
+      "height": 80,
+      "label": "Summary, Alerts, Compare & Export",
+      "subtitle": "[DONE] src/analytics.mjs",
+      "accentColor": "#059669",
+      "borderStyle": "solid",
+      "ports": [
+        {
+          "id": "analytics_t3",
+          "side": "top",
+          "offset": 0.25,
+          "kind": "in"
+        },
+        {
+          "id": "analytics_t1",
+          "side": "top",
+          "offset": 0.5,
+          "kind": "in"
+        },
+        {
+          "id": "analytics_t2",
+          "side": "top",
+          "offset": 0.75,
+          "kind": "in"
+        },
+        {
+          "id": "analytics_b1",
+          "side": "bottom",
+          "offset": 0.5,
+          "kind": "in"
+        },
+        {
+          "id": "analytics_l_def",
+          "side": "left",
+          "offset": 0.5,
+          "kind": "in"
+        },
+        {
+          "id": "analytics_r_def",
+          "side": "right",
+          "offset": 0.5,
+          "kind": "out"
+        }
+      ],
+      "zIndex": 15
+    },
+    {
+      "id": "server",
+      "kind": "service",
+      "x": 140,
+      "y": 800,
+      "width": 200,
+      "height": 80,
+      "label": "HTTP Server",
+      "subtitle": "[DONE] src/server.mjs",
+      "accentColor": "#059669",
+      "borderStyle": "solid",
+      "ports": [
+        {
+          "id": "server_t1",
+          "side": "top",
+          "offset": 0.5,
+          "kind": "in"
+        },
+        {
+          "id": "server_r1",
+          "side": "right",
+          "offset": 0.5,
+          "kind": "out"
+        },
+        {
+          "id": "server_l_def",
+          "side": "left",
+          "offset": 0.5,
+          "kind": "in"
+        }
+      ],
+      "zIndex": 16
+    },
+    {
+      "id": "routes",
+      "kind": "service",
+      "x": 520,
+      "y": 800,
+      "width": 200,
+      "height": 80,
+      "label": "REST API Router",
+      "subtitle": "[DONE] src/routes.mjs",
+      "accentColor": "#059669",
+      "borderStyle": "solid",
+      "ports": [
+        {
+          "id": "routes_l2",
+          "side": "left",
+          "offset": 0.25,
+          "kind": "out"
+        },
+        {
+          "id": "routes_l3",
+          "side": "left",
+          "offset": 0.5,
+          "kind": "out"
+        },
+        {
+          "id": "routes_l1",
+          "side": "left",
+          "offset": 0.75,
+          "kind": "in"
+        },
+        {
+          "id": "routes_t1",
+          "side": "top",
+          "offset": 0.5,
+          "kind": "out"
+        },
+        {
+          "id": "routes_r_def",
+          "side": "right",
+          "offset": 0.5,
+          "kind": "out"
+        }
+      ],
+      "zIndex": 17
+    }
+  ],
+  "edges": [
+    {
+      "id": "e_1",
+      "sourceBlockId": "brain_fs",
+      "sourcePortId": "brain_fs_r1",
+      "targetBlockId": "store",
+      "targetPortId": "store_l1",
+      "label": "stat mtimeMs",
+      "routing": "orthogonal",
+      "lineStyle": "solid",
+      "strokeWidth": 2,
+      "startMarker": "none",
+      "endMarker": "arrow"
+    },
+    {
+      "id": "e_2",
+      "sourceBlockId": "store",
+      "sourcePortId": "store_r1",
+      "targetBlockId": "parser",
+      "targetPortId": "parser_l1",
+      "label": "changed JSONL",
+      "routing": "orthogonal",
+      "lineStyle": "solid",
+      "strokeWidth": 2,
+      "startMarker": "none",
+      "endMarker": "arrow"
+    },
+    {
+      "id": "e_3",
+      "sourceBlockId": "parser",
+      "sourcePortId": "parser_t1",
+      "targetBlockId": "store",
+      "targetPortId": "store_t1",
+      "label": "session + steps",
+      "routing": "orthogonal",
+      "lineStyle": "dashed",
+      "strokeWidth": 2,
+      "startMarker": "none",
+      "endMarker": "arrow"
+    },
+    {
+      "id": "e_4",
+      "sourceBlockId": "store",
+      "sourcePortId": "store_b1",
+      "targetBlockId": "analytics",
+      "targetPortId": "analytics_t1",
+      "label": "indexed sessions",
+      "routing": "orthogonal",
+      "lineStyle": "solid",
+      "strokeWidth": 2,
+      "startMarker": "none",
+      "endMarker": "arrow"
+    },
+    {
+      "id": "e_5",
+      "sourceBlockId": "budgets",
+      "sourcePortId": "budgets_b1",
+      "targetBlockId": "analytics",
+      "targetPortId": "analytics_t2",
+      "label": "persisted budgets & costs",
+      "routing": "orthogonal",
+      "lineStyle": "solid",
+      "strokeWidth": 2,
+      "startMarker": "none",
+      "endMarker": "arrow"
+    },
+    {
+      "id": "e_6",
+      "sourceBlockId": "cli",
+      "sourcePortId": "cli_b1",
+      "targetBlockId": "store",
+      "targetPortId": "store_t2",
+      "label": "scan / lookup",
+      "routing": "orthogonal",
+      "lineStyle": "solid",
+      "strokeWidth": 2,
+      "startMarker": "none",
+      "endMarker": "arrow"
+    },
+    {
+      "id": "e_7",
+      "sourceBlockId": "cli",
+      "sourcePortId": "cli_b2",
+      "targetBlockId": "budgets",
+      "targetPortId": "budgets_t1",
+      "label": "load budgets",
+      "routing": "orthogonal",
+      "lineStyle": "solid",
+      "strokeWidth": 2,
+      "startMarker": "none",
+      "endMarker": "arrow"
+    },
+    {
+      "id": "e_8",
+      "sourceBlockId": "cli",
+      "sourcePortId": "cli_b3",
+      "targetBlockId": "analytics",
+      "targetPortId": "analytics_t3",
+      "label": "summary / alerts / compare",
+      "routing": "orthogonal",
+      "lineStyle": "solid",
+      "strokeWidth": 2,
+      "startMarker": "none",
+      "endMarker": "arrow"
+    },
+    {
+      "id": "e_9",
+      "sourceBlockId": "cli",
+      "sourcePortId": "cli_b4",
+      "targetBlockId": "server",
+      "targetPortId": "server_t1",
+      "label": "serve",
+      "routing": "orthogonal",
+      "lineStyle": "solid",
+      "strokeWidth": 2,
+      "startMarker": "none",
+      "endMarker": "arrow"
+    },
+    {
+      "id": "e_10",
+      "sourceBlockId": "server",
+      "sourcePortId": "server_r1",
+      "targetBlockId": "routes",
+      "targetPortId": "routes_l1",
+      "label": "HTTP req/res",
+      "routing": "orthogonal",
+      "lineStyle": "solid",
+      "strokeWidth": 2,
+      "startMarker": "none",
+      "endMarker": "arrow"
+    },
+    {
+      "id": "e_11",
+      "sourceBlockId": "routes",
+      "sourcePortId": "routes_l2",
+      "targetBlockId": "store",
+      "targetPortId": "store_l2",
+      "label": "get / reindex",
+      "routing": "orthogonal",
+      "lineStyle": "dashed",
+      "strokeWidth": 2,
+      "startMarker": "none",
+      "endMarker": "arrow",
+      "bendOffset": -60
+    },
+    {
+      "id": "e_12",
+      "sourceBlockId": "routes",
+      "sourcePortId": "routes_l3",
+      "targetBlockId": "budgets",
+      "targetPortId": "budgets_l1",
+      "label": "GET / POST budgets",
+      "routing": "orthogonal",
+      "lineStyle": "dashed",
+      "strokeWidth": 2,
+      "startMarker": "none",
+      "endMarker": "arrow",
+      "bendOffset": -60
+    },
+    {
+      "id": "e_13",
+      "sourceBlockId": "routes",
+      "sourcePortId": "routes_t1",
+      "targetBlockId": "analytics",
+      "targetPortId": "analytics_b1",
+      "label": "summary / alerts / compare / export",
+      "routing": "orthogonal",
+      "lineStyle": "dashed",
+      "strokeWidth": 2,
+      "startMarker": "none",
+      "endMarker": "arrow"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+flowchart LR
+  subgraph cli_cfg["CLI & Configuration"]
+    cli(["CLI Entrypoint — [DONE] bin/cli.mjs"])
+    defaults["Config Defaults — [DONE] src/config/defaults.mjs"]
+  end
+  subgraph core["Core Telemetry Engine"]
+    budgets{"Budgets & Alert Evaluator — [DONE] src/core/budgets.mjs"}
+    analytics["Analytics & Query Engine — [DONE] src/core/analytics.mjs"]
+    compare["A/B Group Comparator — [DONE] src/core/compare.mjs"]
+    exporter["CSV, JSON & MD Exporter — [DONE] src/core/exporter.mjs"]
+    store[("Incremental mtime Index — [DONE] src/core/store.mjs")]
+    parser["JSONL Transcript Parser — [DONE] src/core/parser.mjs"]
+    pricing["Model Pricing Estimator — [DONE] src/core/pricing.mjs"]
+  end
+  subgraph http_layer["HTTP & SSE Server"]
+    http_server["HTTP Server Factory — [DONE] src/server/httpServer.mjs"]
+    router["API & Static Router — [DONE] src/server/router.mjs"]
+    sse["SSE Broadcast Hub — [DONE] src/server/sse.mjs"]
+  end
+  subgraph ui["Telemetry Studio UI"]
+    ui_shell["Studio HTML & CSS — [DONE] public/index.html + public/styles.css"]
+    ui_app["Studio App Controller — [DONE] public/js/app.mjs"]
+    ui_charts["SVG Charts & Formatters — [DONE] public/js/charts.mjs + public/js/formatters.mjs"]
+  end
+  cli -->|"resolve paths"| defaults
+  cli -->|"scan / summary"| store
+  cli -->|"alerts"| budgets
+  cli -->|"compare-groups"| compare
+  cli -->|"render MD report"| exporter
+  cli -->|"serve"| http_server
+  store -->|"parse changed JSONL"| parser
+  store -->|"cost per step"| pricing
+  analytics -->|"read sessions"| store
+  budgets -->|"evaluate rollups"| analytics
+  compare -->|"read sessions"| store
+  compare -->|"round USD"| pricing
+  exporter -->|"export CSV/JSON/MD"| store
+  http_server -->|"dispatch requests"| router
+  http_server -->|"manage streams"| sse
+  router -.->|"sessions & reindex"| store
+  router -.->|"rollups & filter"| analytics
+  router -.->|"budgets & alerts"| budgets
+  router -.->|"POST compare/groups"| compare
+  router -.->|"csv / json / md"| exporter
+  router -->|"broadcast reindex"| sse
+  router -->|"serve assets"| ui_shell
+  ui_shell -->|"load ESM"| ui_app
+  ui_app -->|"render SVG + compare bars"| ui_charts
+  ui_app -.->|"REST + SSE + compare"| router

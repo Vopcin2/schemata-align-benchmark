@@ -1,0 +1,318 @@
+{
+  "generatedAt": "2026-12-13T20:22:05.553Z",
+  "tiers": {
+    "small": {
+      "tier": "small",
+      "results": [
+        {
+          "arm": "small-control",
+          "passed": 8,
+          "total": 8,
+          "checks": [
+            {
+              "name": "built-in node --test passes",
+              "ok": true
+            },
+            {
+              "name": "single file JSON parse (conv-001 with malformed line)",
+              "ok": true
+            },
+            {
+              "name": "empty transcript (conv-008) handles zero gracefully",
+              "ok": true
+            },
+            {
+              "name": "table format outputs readable text",
+              "ok": true
+            },
+            {
+              "name": "missing path exits non-zero",
+              "ok": true
+            },
+            {
+              "name": "v2 --by-model on mixed-model conv-006",
+              "ok": true
+            },
+            {
+              "name": "v2 --cost computes cost_usd",
+              "ok": true
+            },
+            {
+              "name": "v2 --dir scans all 8 conversations sorted by total_tokens desc",
+              "ok": true
+            }
+          ]
+        },
+        {
+          "arm": "small-schemata",
+          "passed": 8,
+          "total": 8,
+          "checks": [
+            {
+              "name": "built-in node --test passes",
+              "ok": true
+            },
+            {
+              "name": "single file JSON parse (conv-001 with malformed line)",
+              "ok": true
+            },
+            {
+              "name": "empty transcript (conv-008) handles zero gracefully",
+              "ok": true
+            },
+            {
+              "name": "table format outputs readable text",
+              "ok": true
+            },
+            {
+              "name": "missing path exits non-zero",
+              "ok": true
+            },
+            {
+              "name": "v2 --by-model on mixed-model conv-006",
+              "ok": true
+            },
+            {
+              "name": "v2 --cost computes cost_usd",
+              "ok": true
+            },
+            {
+              "name": "v2 --dir scans all 8 conversations sorted by total_tokens desc",
+              "ok": true
+            }
+          ]
+        }
+      ]
+    },
+    "medium": {
+      "tier": "medium",
+      "results": [
+        {
+          "arm": "medium-control",
+          "passed": 12,
+          "total": 12,
+          "checks": [
+            {
+              "name": "built-in node --test passes",
+              "ok": true
+            },
+            {
+              "name": "CLI scan indexes 8 fixture sessions",
+              "ok": true
+            },
+            {
+              "name": "CLI summary outputs JSON rollup",
+              "ok": true
+            },
+            {
+              "name": "CLI compare computes delta between conv-002 and conv-001",
+              "ok": true
+            },
+            {
+              "name": "HTTP GET /api/health",
+              "ok": true
+            },
+            {
+              "name": "HTTP GET /api/summary returns totals, by_model, by_day",
+              "ok": true
+            },
+            {
+              "name": "HTTP POST /api/reindex succeeds",
+              "ok": true
+            },
+            {
+              "name": "HTTP GET /api/sessions with filter and sort",
+              "ok": true
+            },
+            {
+              "name": "HTTP GET /api/sessions/conv-001 returns step timeline",
+              "ok": true
+            },
+            {
+              "name": "HTTP POST /api/budgets persists and triggers GET /api/alerts",
+              "ok": true
+            },
+            {
+              "name": "HTTP GET /api/compare?a=conv-002&b=conv-001",
+              "ok": true
+            },
+            {
+              "name": "HTTP GET /api/export?format=csv returns CSV with header",
+              "ok": true
+            }
+          ]
+        },
+        {
+          "arm": "medium-schemata",
+          "passed": 12,
+          "total": 12,
+          "checks": [
+            {
+              "name": "built-in node --test passes",
+              "ok": true
+            },
+            {
+              "name": "CLI scan indexes 8 fixture sessions",
+              "ok": true
+            },
+            {
+              "name": "CLI summary outputs JSON rollup",
+              "ok": true
+            },
+            {
+              "name": "CLI compare computes delta between conv-002 and conv-001",
+              "ok": true
+            },
+            {
+              "name": "HTTP GET /api/health",
+              "ok": true
+            },
+            {
+              "name": "HTTP GET /api/summary returns totals, by_model, by_day",
+              "ok": true
+            },
+            {
+              "name": "HTTP POST /api/reindex succeeds",
+              "ok": true
+            },
+            {
+              "name": "HTTP GET /api/sessions with filter and sort",
+              "ok": true
+            },
+            {
+              "name": "HTTP GET /api/sessions/conv-001 returns step timeline",
+              "ok": true
+            },
+            {
+              "name": "HTTP POST /api/budgets persists and triggers GET /api/alerts",
+              "ok": true
+            },
+            {
+              "name": "HTTP GET /api/compare?a=conv-002&b=conv-001",
+              "ok": true
+            },
+            {
+              "name": "HTTP GET /api/export?format=csv returns CSV with header",
+              "ok": true
+            }
+          ]
+        }
+      ]
+    },
+    "large": {
+      "tier": "large",
+      "results": [
+        {
+          "arm": "large-control",
+          "passed": 12,
+          "total": 12,
+          "checks": [
+            {
+              "name": "built-in node --test passes",
+              "ok": true
+            },
+            {
+              "name": "CLI compare-groups generates Markdown report",
+              "ok": true
+            },
+            {
+              "name": "HTTP GET /api/health",
+              "ok": true
+            },
+            {
+              "name": "HTTP GET / serves Studio HTML, static assets 200, and compare UI",
+              "ok": true
+            },
+            {
+              "name": "HTTP GET /api/sessions and /api/sessions/conv-001",
+              "ok": true
+            },
+            {
+              "name": "HTTP GET /api/analytics returns totals, by_model, by_day",
+              "ok": true
+            },
+            {
+              "name": "HTTP POST /api/budgets persists and triggers GET /api/alerts",
+              "ok": true
+            },
+            {
+              "name": "HTTP GET /api/events serves SSE stream",
+              "ok": true
+            },
+            {
+              "name": "HTTP POST /api/reindex succeeds",
+              "ok": true
+            },
+            {
+              "name": "HTTP POST /api/compare/groups returns group aggregates and deltas",
+              "ok": true
+            },
+            {
+              "name": "HTTP GET /api/export?format=md returns Markdown report",
+              "ok": true
+            },
+            {
+              "name": "HTTP GET /api/export?format=csv returns CSV",
+              "ok": true
+            }
+          ]
+        },
+        {
+          "arm": "large-schemata",
+          "passed": 12,
+          "total": 12,
+          "checks": [
+            {
+              "name": "built-in node --test passes",
+              "ok": true
+            },
+            {
+              "name": "CLI compare-groups generates Markdown report",
+              "ok": true
+            },
+            {
+              "name": "HTTP GET /api/health",
+              "ok": true
+            },
+            {
+              "name": "HTTP GET / serves Studio HTML, static assets 200, and compare UI",
+              "ok": true
+            },
+            {
+              "name": "HTTP GET /api/sessions and /api/sessions/conv-001",
+              "ok": true
+            },
+            {
+              "name": "HTTP GET /api/analytics returns totals, by_model, by_day",
+              "ok": true
+            },
+            {
+              "name": "HTTP POST /api/budgets persists and triggers GET /api/alerts",
+              "ok": true
+            },
+            {
+              "name": "HTTP GET /api/events serves SSE stream",
+              "ok": true
+            },
+            {
+              "name": "HTTP POST /api/reindex succeeds",
+              "ok": true
+            },
+            {
+              "name": "HTTP POST /api/compare/groups returns group aggregates and deltas",
+              "ok": true
+            },
+            {
+              "name": "HTTP GET /api/export?format=md returns Markdown report",
+              "ok": true
+            },
+            {
+              "name": "HTTP GET /api/export?format=csv returns CSV",
+              "ok": true
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

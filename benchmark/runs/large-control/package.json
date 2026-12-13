@@ -1,0 +1,16 @@
+{
+  "name": "antigravity-telemetry-studio",
+  "version": "1.0.0",
+  "description": "Local web workbench for Antigravity token and session telemetry.",
+  "type": "module",
+  "bin": {
+    "telemetry-studio": "./bin/cli.mjs"
+  },
+  "scripts": {
+    "start": "node ./bin/cli.mjs serve",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

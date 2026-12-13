@@ -1,0 +1,25 @@
+flowchart LR
+  subgraph cli["CLI Layer"]
+    output_fmt["Output Formatter — [DONE] src/formatter.mjs"]
+    cli_entry(["CLI Entrypoint — [DONE] bin/cli.mjs"])
+    arg_parser["CLI Arg Parser — [DONE] src/args.mjs"]
+  end
+  subgraph core["Core Pipeline"]
+    path_resolver["Path & Dir Scanner — [DONE] src/resolve.mjs"]
+    jsonl_parser["JSONL Transcript Parser — [DONE] src/parser.mjs"]
+    metrics_agg["Metrics & Batch Aggregator — [DONE] src/metrics.mjs"]
+    cost_calc["Cost Calculator — [DONE] src/cost.mjs"]
+  end
+  subgraph verify["Verification"]
+    test_suite["Unit & CLI Tests — [DONE] test/transcript.test.mjs"]
+  end
+  cli_entry -->|"argv + v2 flags"| arg_parser
+  arg_parser -->|"default rates"| cost_calc
+  cli_entry -->|"path | --dir brainRoot"| path_resolver
+  path_resolver -->|"transcript.jsonl + id(s)"| jsonl_parser
+  jsonl_parser -->|"turns + skipped_lines"| metrics_agg
+  metrics_agg -->|"tokens + rates -> cost_usd"| cost_calc
+  metrics_agg -.->|"summary | sessions + totals"| output_fmt
+  output_fmt -->|"json | table"| cli_entry
+  test_suite -.->|"v1 + v2 black-box tests"| cli_entry
+  test_suite -.->|"unit tests"| jsonl_parser

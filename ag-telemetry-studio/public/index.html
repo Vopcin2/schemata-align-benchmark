@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Antigravity Token &amp; Session Telemetry Studio</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="studio-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">AG</div>
+        <div>
+          <h1>Antigravity Telemetry Studio</h1>
+          <p class="subtitle">Token Usage, Cache Efficiency, Cost Analytics &amp; Budget Guardrails</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div id="sseStatus" class="sse-pill sse-connecting" title="Live Server-Sent Events stream">
+          <span class="dot"></span>
+          <span id="sseStatusText">Connecting SSE...</span>
+        </div>
+        <button id="btnReindex" class="btn btn-primary" type="button">Reindex</button>
+        <a id="btnExportCsv" class="btn btn-ghost" href="/api/export?format=csv" download="telemetry-sessions.csv">Export CSV</a>
+        <a id="btnExportJson" class="btn btn-ghost" href="/api/export?format=json" download="telemetry-export.json">Export JSON</a>
+        <a id="btnExportMd" class="btn btn-ghost" href="/api/export?format=md" download="telemetry-report.md">Export MD</a>
+      </div>
+    </header>
+
+    <nav class="view-tabs" role="tablist" aria-label="Dashboard Views">
+      <button id="tabOverview" class="tab-btn active" type="button" role="tab" aria-selected="true" data-tab="overview">Overview</button>
+      <button id="tabCompare" class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="compare">A/B Comparison</button>
+    </nav>
+
+    <main id="overviewView" class="main-grid">
+      <!-- KPI Summary Cards -->
+      <section class="kpi-grid" aria-label="Key Performance Indicators">
+        <article class="kpi-card">
+          <div class="kpi-label">Total Tokens</div>
+          <div id="kpiTotalTokens" class="kpi-value">--</div>
+          <div id="kpiTokenSplit" class="kpi-meta">In -- · Cache -- · Out --</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">Estimated Cost (USD)</div>
+          <div id="kpiTotalCost" class="kpi-value">--</div>
+          <div id="kpiCacheSavings" class="kpi-meta">Cache savings --</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">Cache Hit Rate</div>
+          <div id="kpiCacheRate" class="kpi-value">--</div>
+          <div id="kpiCacheDetail" class="kpi-meta">Prompt tokens cached</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">Sessions &amp; Activity</div>
+          <div id="kpiSessions" class="kpi-value">--</div>
+          <div id="kpiActivityDetail" class="kpi-meta">-- turns · -- tool calls</div>
+        </article>
+      </section>
+
+      <!-- Charts Row -->
+      <section class="charts-grid" aria-label="Telemetry Charts">
+        <article class="panel">
+          <div class="panel-header">
+            <h2>Daily Token Breakdown</h2>
+            <span class="legend">
+              <span class="swatch swatch-input"></span>Input
+              <span class="swatch swatch-cache"></span>Cache Read
+              <span class="swatch swatch-output"></span>Output
+            </span>
+          </div>
+          <div id="dailyChartContainer" class="chart-host"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-header">
+            <h2>Usage &amp; Cost by Model</h2>
+            <span class="panel-hint">Step-attributed tokens</span>
+          </div>
+          <div id="modelChartContainer" class="chart-host"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-header">
+            <h2>Cache-Rate Breakdown</h2>
+            <span class="panel-hint">Session distribution</span>
+          </div>
+          <div id="cacheChartContainer" class="chart-host"></div>
+        </article>
+      </section>
+
+      <!-- Budget Alerts & Configuration Panel -->
+      <section class="panel budget-panel" aria-label="Budget Alerts and Configuration">
+        <div class="panel-header">
+          <h2>Budget Alerts &amp; Configuration</h2>
+          <span id="alertCountBadge" class="badge badge-ok">0 Alerts</span>
+        </div>
+
+        <div class="budget-layout">
+          <div class="alerts-column">
+            <h3 class="subheading">Active Alerts</h3>
+            <div id="alertsList" class="alerts-list">
+              <div class="empty-state">Evaluating budget policies...</div>
+            </div>
+          </div>
+
+          <form id="budgetForm" class="budget-form">
+            <h3 class="subheading">Thresholds</h3>
+            <div class="form-row">
+              <label for="inputGlobalTokens">Global Max Tokens</label>
+              <input id="inputGlobalTokens" type="number" min="0" step="1000" placeholder="e.g. 500000" />
+            </div>
+            <div class="form-row">
+              <label for="inputGlobalCost">Global Max Cost (USD)</label>
+              <input id="inputGlobalCost" type="number" min="0" step="0.01" placeholder="e.g. 2.00" />
+            </div>
+            <div class="form-row">
+              <label for="inputPerModelJson">Per-Model Limits (JSON)</label>
+              <textarea id="inputPerModelJson" rows="3" spellcheck="false" placeholder='{"gemini-4-neon-high":{"maxTokens":250000,"maxCostUsd":1.0}}'></textarea>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Save Budgets</button>
+              <span id="budgetSaveMsg" class="status-note"></span>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Sortable / Filterable Session Table -->
+      <section class="panel table-panel" aria-label="Session Explorer">
+        <div class="panel-header">
+          <h2>Sessions</h2>
+          <div class="filter-bar">
+            <input id="filterSearch" type="search" placeholder="Search id, prompt, model..." aria-label="Search sessions" />
+            <select id="filterModel" aria-label="Filter by model">
+              <option value="">All models</option>
+            </select>
+            <input id="filterMinTokens" type="number" min="0" step="1000" placeholder="Min tokens" aria-label="Minimum tokens" />
+            <button id="btnClearFilters" type="button" class="btn btn-ghost btn-sm">Clear</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="sessions-table">
+            <thead>
+              <tr>
+                <th data-sort="id">Session</th>
+                <th data-sort="startedAt">Started</th>
+                <th data-sort="model">Model</th>
+                <th data-sort="turnCount" class="num">Turns</th>
+                <th data-sort="inputTokens" class="num">Input</th>
+                <th data-sort="cacheReadTokens" class="num">Cache</th>
+                <th data-sort="outputTokens" class="num">Output</th>
+                <th data-sort="totalTokens" class="num">Total Tokens</th>
+                <th data-sort="cacheHitRate" class="num">Cache %</th>
+                <th data-sort="totalCostUsd" class="num">Cost</th>
+              </tr>
+            </thead>
+            <tbody id="sessionsBody">
+              <tr>
+                <td colspan="10" class="empty-state">Loading telemetry sessions...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <!-- A/B Group Comparison View -->
+    <section id="compareView" class="main-grid hidden" aria-label="A/B Group Comparison">
+      <article class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>A/B Session Group Comparison</h2>
+            <p class="subtitle">Select two groups of sessions to compare token usage, cache efficiency, turns, and cost via POST /api/compare/groups.</p>
+          </div>
+          <div class="compare-actions">
+            <button id="btnRunCompare" class="btn btn-primary" type="button">Compare Groups</button>
+            <button id="btnDownloadCompareMd" class="btn btn-ghost" type="button" disabled>Download Comparison MD</button>
+            <a class="btn btn-ghost" href="/api/export?format=md" download="telemetry-report.md">Download Full Report MD</a>
+          </div>
+        </div>
+
+        <div class="compare-builder-grid">
+          <div class="group-builder-card">
+            <div class="group-builder-head">
+              <span class="swatch swatch-input"></span>
+              <input id="groupAName" type="text" value="Group A (Baseline)" aria-label="Group A name" />
+              <button id="btnGroupAClear" type="button" class="btn btn-ghost btn-sm">Clear</button>
+            </div>
+            <div id="groupASessions" class="session-checklist">
+              <div class="empty-state">Loading sessions...</div>
+            </div>
+          </div>
+
+          <div class="group-builder-card">
+            <div class="group-builder-head">
+              <span class="swatch swatch-group-b"></span>
+              <input id="groupBName" type="text" value="Group B (Variant)" aria-label="Group B name" />
+              <button id="btnGroupBClear" type="button" class="btn btn-ghost btn-sm">Clear</button>
+            </div>
+            <div id="groupBSessions" class="session-checklist">
+              <div class="empty-state">Loading sessions...</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="compareStatusMsg" class="status-note"></div>
+      </article>
+
+      <!-- Delta Badges Row -->
+      <section id="compareDeltaBadges" class="kpi-grid" aria-label="A/B Comparison Delta Badges">
+        <article class="kpi-card">
+          <div class="kpi-label">Total Tokens Delta</div>
+          <div id="deltaTokensVal" class="kpi-value">--</div>
+          <div class="kpi-meta"><span id="deltaTokensBadge" class="badge badge-neutral">Run compare</span></div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">Cost (USD) Delta</div>
+          <div id="deltaCostVal" class="kpi-value">--</div>
+          <div class="kpi-meta"><span id="deltaCostBadge" class="badge badge-neutral">Run compare</span></div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">Turns Delta</div>
+          <div id="deltaTurnsVal" class="kpi-value">--</div>
+          <div class="kpi-meta"><span id="deltaTurnsBadge" class="badge badge-neutral">Run compare</span></div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">Cache Hit Ratio Delta</div>
+          <div id="deltaCacheVal" class="kpi-value">--</div>
+          <div class="kpi-meta"><span id="deltaCacheBadge" class="badge badge-neutral">Run compare</span></div>
+        </article>
+      </section>
+
+      <!-- Side-by-Side Token Bar Chart & Delta Breakdown Table -->
+      <section class="compare-results-grid" aria-label="A/B Comparison Visualizations">
+        <article class="panel">
+          <div class="panel-header">
+            <h2>Side-by-Side Token Comparison</h2>
+            <span class="legend">
+              <span class="swatch swatch-input"></span><span id="legendGroupA">Group A</span>
+              <span class="swatch swatch-group-b"></span><span id="legendGroupB">Group B</span>
+            </span>
+          </div>
+          <div id="compareBarChartContainer" class="chart-host">
+            <div class="empty-state">Click Compare Groups to inspect side-by-side token bars.</div>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-header">
+            <h2>Metric Deltas (Group B vs Group A)</h2>
+            <span id="comparePairHint" class="panel-hint">--</span>
+          </div>
+          <div class="table-wrap">
+            <table class="sessions-table compare-table">
+              <thead>
+                <tr>
+                  <th>Metric</th>
+                  <th id="thGroupA" class="num">Group A</th>
+                  <th id="thGroupB" class="num">Group B</th>
+                  <th class="num">Diff</th>
+                  <th class="num">% Change</th>
+                </tr>
+              </thead>
+              <tbody id="compareMetricsBody">
+                <tr>
+                  <td colspan="5" class="empty-state">Run a comparison to inspect metric deltas.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+    </section>
+  </div>
+
+  <!-- Per-Turn Step Drill-Down Drawer -->
+  <div id="drawerBackdrop" class="drawer-backdrop hidden" aria-hidden="true"></div>
+  <aside id="sessionDrawer" class="drawer hidden" aria-label="Session Step Drill-Down">
+    <div class="drawer-header">
+      <div>
+        <h2 id="drawerTitle">Session Details</h2>
+        <p id="drawerSubtitle" class="subtitle"></p>
+      </div>
+      <button id="btnCloseDrawer" type="button" class="btn btn-ghost btn-sm" aria-label="Close drawer">Close</button>
+    </div>
+    <div id="drawerMeta" class="drawer-meta"></div>
+    <div id="drawerSteps" class="drawer-steps"></div>
+  </aside>
+
+  <script type="module" src="/js/app.mjs"></script>
+</body>
+</html>

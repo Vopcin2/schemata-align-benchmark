@@ -1,0 +1,86 @@
+{
+  "name": "Antigravity Transcript Parser CLI",
+  "groups": [
+    { "id": "cli", "label": "CLI Layer" },
+    { "id": "core", "label": "Core Pipeline" },
+    { "id": "verify", "label": "Verification" }
+  ],
+  "nodes": [
+    {
+      "id": "cli-entry",
+      "kind": "terminal",
+      "label": "CLI Entrypoint",
+      "subtitle": "bin/cli.mjs",
+      "group": "cli",
+      "status": "done"
+    },
+    {
+      "id": "arg-parser",
+      "kind": "process",
+      "label": "CLI Arg Parser",
+      "subtitle": "src/args.mjs",
+      "group": "cli",
+      "status": "done"
+    },
+    {
+      "id": "path-resolver",
+      "kind": "io",
+      "label": "Path & Dir Scanner",
+      "subtitle": "src/resolve.mjs",
+      "group": "core",
+      "status": "done"
+    },
+    {
+      "id": "jsonl-parser",
+      "kind": "process",
+      "label": "JSONL Transcript Parser",
+      "subtitle": "src/parser.mjs",
+      "group": "core",
+      "status": "done"
+    },
+    {
+      "id": "cost-calc",
+      "kind": "service",
+      "label": "Cost Calculator",
+      "subtitle": "src/cost.mjs",
+      "group": "core",
+      "status": "done"
+    },
+    {
+      "id": "metrics-agg",
+      "kind": "service",
+      "label": "Metrics & Batch Aggregator",
+      "subtitle": "src/metrics.mjs",
+      "group": "core",
+      "status": "done"
+    },
+    {
+      "id": "output-fmt",
+      "kind": "io",
+      "label": "Output Formatter",
+      "subtitle": "src/formatter.mjs",
+      "group": "cli",
+      "status": "done"
+    },
+    {
+      "id": "test-suite",
+      "kind": "process",
+      "label": "Unit & CLI Tests",
+      "subtitle": "test/transcript.test.mjs",
+      "group": "verify",
+      "status": "done"
+    }
+  ],
+  "edges": [
+    { "from": "cli-entry", "to": "arg-parser", "label": "argv + v2 flags" },
+    { "from": "arg-parser", "to": "cost-calc", "label": "default rates" },
+    { "from": "cli-entry", "to": "path-resolver", "label": "path | --dir brainRoot" },
+    { "from": "path-resolver", "to": "jsonl-parser", "label": "transcript.jsonl + id(s)" },
+    { "from": "jsonl-parser", "to": "metrics-agg", "label": "turns + skipped_lines" },
+    { "from": "metrics-agg", "to": "cost-calc", "label": "tokens + rates -> cost_usd" },
+    { "from": "metrics-agg", "to": "output-fmt", "label": "summary | sessions + totals" },
+    { "from": "output-fmt", "to": "cli-entry", "label": "json | table" },
+    { "from": "test-suite", "to": "cli-entry", "label": "v1 + v2 black-box tests" },
+    { "from": "test-suite", "to": "jsonl-parser", "label": "unit tests" }
+  ]
+}

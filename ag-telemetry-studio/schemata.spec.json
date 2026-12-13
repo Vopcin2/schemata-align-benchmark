@@ -1,0 +1,158 @@
+{
+  "name": "Antigravity Token & Session Telemetry Studio",
+  "groups": [
+    { "id": "cli_cfg", "label": "CLI & Configuration" },
+    { "id": "core", "label": "Core Telemetry Engine" },
+    { "id": "http_layer", "label": "HTTP & SSE Server" },
+    { "id": "ui", "label": "Telemetry Studio UI" }
+  ],
+  "nodes": [
+    {
+      "id": "cli",
+      "kind": "terminal",
+      "label": "CLI Entrypoint",
+      "subtitle": "bin/cli.mjs",
+      "group": "cli_cfg",
+      "status": "done"
+    },
+    {
+      "id": "defaults",
+      "kind": "io",
+      "label": "Config Defaults",
+      "subtitle": "src/config/defaults.mjs",
+      "group": "cli_cfg",
+      "status": "done"
+    },
+    {
+      "id": "parser",
+      "kind": "process",
+      "label": "JSONL Transcript Parser",
+      "subtitle": "src/core/parser.mjs",
+      "group": "core",
+      "status": "done"
+    },
+    {
+      "id": "pricing",
+      "kind": "process",
+      "label": "Model Pricing Estimator",
+      "subtitle": "src/core/pricing.mjs",
+      "group": "core",
+      "status": "done"
+    },
+    {
+      "id": "store",
+      "kind": "database",
+      "label": "Incremental mtime Index",
+      "subtitle": "src/core/store.mjs",
+      "group": "core",
+      "status": "done"
+    },
+    {
+      "id": "analytics",
+      "kind": "process",
+      "label": "Analytics & Query Engine",
+      "subtitle": "src/core/analytics.mjs",
+      "group": "core",
+      "status": "done"
+    },
+    {
+      "id": "budgets",
+      "kind": "decision",
+      "label": "Budgets & Alert Evaluator",
+      "subtitle": "src/core/budgets.mjs",
+      "group": "core",
+      "status": "done"
+    },
+    {
+      "id": "compare",
+      "kind": "process",
+      "label": "A/B Group Comparator",
+      "subtitle": "src/core/compare.mjs",
+      "group": "core",
+      "status": "done"
+    },
+    {
+      "id": "exporter",
+      "kind": "io",
+      "label": "CSV, JSON & MD Exporter",
+      "subtitle": "src/core/exporter.mjs",
+      "group": "core",
+      "status": "done"
+    },
+    {
+      "id": "http_server",
+      "kind": "service",
+      "label": "HTTP Server Factory",
+      "subtitle": "src/server/httpServer.mjs",
+      "group": "http_layer",
+      "status": "done"
+    },
+    {
+      "id": "router",
+      "kind": "service",
+      "label": "API & Static Router",
+      "subtitle": "src/server/router.mjs",
+      "group": "http_layer",
+      "status": "done"
+    },
+    {
+      "id": "sse",
+      "kind": "service",
+      "label": "SSE Broadcast Hub",
+      "subtitle": "src/server/sse.mjs",
+      "group": "http_layer",
+      "status": "done"
+    },
+    {
+      "id": "ui_shell",
+      "kind": "io",
+      "label": "Studio HTML & CSS",
+      "subtitle": "public/index.html + public/styles.css",
+      "group": "ui",
+      "status": "done"
+    },
+    {
+      "id": "ui_app",
+      "kind": "process",
+      "label": "Studio App Controller",
+      "subtitle": "public/js/app.mjs",
+      "group": "ui",
+      "status": "done"
+    },
+    {
+      "id": "ui_charts",
+      "kind": "process",
+      "label": "SVG Charts & Formatters",
+      "subtitle": "public/js/charts.mjs + public/js/formatters.mjs",
+      "group": "ui",
+      "status": "done"
+    }
+  ],
+  "edges": [
+    { "from": "cli", "to": "defaults", "label": "resolve paths" },
+    { "from": "cli", "to": "store", "label": "scan / summary" },
+    { "from": "cli", "to": "budgets", "label": "alerts" },
+    { "from": "cli", "to": "compare", "label": "compare-groups" },
+    { "from": "cli", "to": "exporter", "label": "render MD report" },
+    { "from": "cli", "to": "http_server", "label": "serve" },
+    { "from": "store", "to": "parser", "label": "parse changed JSONL" },
+    { "from": "store", "to": "pricing", "label": "cost per step" },
+    { "from": "analytics", "to": "store", "label": "read sessions" },
+    { "from": "budgets", "to": "analytics", "label": "evaluate rollups" },
+    { "from": "compare", "to": "store", "label": "read sessions" },
+    { "from": "compare", "to": "pricing", "label": "round USD" },
+    { "from": "exporter", "to": "store", "label": "export CSV/JSON/MD" },
+    { "from": "http_server", "to": "router", "label": "dispatch requests" },
+    { "from": "http_server", "to": "sse", "label": "manage streams" },
+    { "from": "router", "to": "store", "label": "sessions & reindex" },
+    { "from": "router", "to": "analytics", "label": "rollups & filter" },
+    { "from": "router", "to": "budgets", "label": "budgets & alerts" },
+    { "from": "router", "to": "compare", "label": "POST compare/groups" },
+    { "from": "router", "to": "exporter", "label": "csv / json / md" },
+    { "from": "router", "to": "sse", "label": "broadcast reindex" },
+    { "from": "router", "to": "ui_shell", "label": "serve assets" },
+    { "from": "ui_shell", "to": "ui_app", "label": "load ESM" },
+    { "from": "ui_app", "to": "ui_charts", "label": "render SVG + compare bars" },
+    { "from": "ui_app", "to": "router", "label": "REST + SSE + compare" }
+  ]
+}

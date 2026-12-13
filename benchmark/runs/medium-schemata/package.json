@@ -1,0 +1,15 @@
+{
+  "name": "telemetry-store-api",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Incremental telemetry index store, CLI, REST API, and alerts engine",
+  "bin": {
+    "telemetry": "./bin/cli.mjs"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

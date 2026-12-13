@@ -1,0 +1,653 @@
+{
+  "generatedAt": "2026-12-13T20:22:15.657Z",
+  "tiers": {
+    "small": {
+      "control": {
+        "dir": "F:/schemata-align-benchmark/benchmark/runs/small-control",
+        "workspace": {
+          "files": 10,
+          "loc": 2022
+        },
+        "phase1": {
+          "conversationId": "7cad29f8-8ba6-4c86-89c9-53fe2f9cd4cf",
+          "turns": 21,
+          "tool_calls": 24,
+          "failed_commands": 0,
+          "error_steps": 0,
+          "input_tokens": 71449,
+          "cache_read_tokens": 457214,
+          "output_tokens": 21779,
+          "total_tokens": 550442,
+          "cache_hit_ratio": 0.8648,
+          "billed_equiv_tokens": 204286.4,
+          "pre_edit_tokens": {
+            "turns": 5,
+            "input_tokens": 20536,
+            "cache_read_tokens": 37455,
+            "output_tokens": 881,
+            "total_tokens": 58872,
+            "billed_equiv_tokens": 27805.5
+          },
+          "pre_code_edit_tokens": {
+            "total_tokens": 58872,
+            "billed_equiv_tokens": 27805.5
+          },
+          "files_read_count": {
+            "pre_edit": 7,
+            "total": 7
+          },
+          "duration_sec": 169,
+          "models": [
+            "gemini-4-neon-high"
+          ]
+        },
+        "phase2": {
+          "conversationId": "d1b8d130-14ae-465e-a68d-cc51c147df08",
+          "turns": 18,
+          "tool_calls": 32,
+          "failed_commands": 0,
+          "error_steps": 0,
+          "input_tokens": 68281,
+          "cache_read_tokens": 626437,
+          "output_tokens": 28749,
+          "total_tokens": 723467,
+          "cache_hit_ratio": 0.9017,
+          "billed_equiv_tokens": 245920.7,
+          "pre_edit_tokens": {
+            "turns": 5,
+            "input_tokens": 27081,
+            "cache_read_tokens": 58737,
+            "output_tokens": 5020,
+            "total_tokens": 90838,
+            "billed_equiv_tokens": 53034.7
+          },
+          "pre_code_edit_tokens": {
+            "total_tokens": 90838,
+            "billed_equiv_tokens": 53034.7
+          },
+          "files_read_count": {
+            "pre_edit": 11,
+            "total": 11
+          },
+          "duration_sec": 198,
+          "models": [
+            "gemini-4-neon-high"
+          ]
+        },
+        "combined": {
+          "turns": 39,
+          "tool_calls": 56,
+          "failed_commands": 0,
+          "error_steps": 0,
+          "input_tokens": 139730,
+          "cache_read_tokens": 1083651,
+          "output_tokens": 50528,
+          "total_tokens": 1273909,
+          "cache_hit_ratio": 0.8858,
+          "billed_equiv_tokens": 450207.1,
+          "duration_sec": 367
+        }
+      },
+      "schemata": {
+        "dir": "F:/schemata-align-benchmark/benchmark/runs/small-schemata",
+        "workspace": {
+          "files": 13,
+          "loc": 2052
+        },
+        "phase1": {
+          "conversationId": "ea3af602-ee2c-4d06-9aea-61c63b9c4817",
+          "turns": 21,
+          "tool_calls": 29,
+          "failed_commands": 1,
+          "error_steps": 0,
+          "input_tokens": 71369,
+          "cache_read_tokens": 540220,
+          "output_tokens": 21980,
+          "total_tokens": 633569,
+          "cache_hit_ratio": 0.8833,
+          "billed_equiv_tokens": 213311,
+          "pre_edit_tokens": {
+            "turns": 5,
+            "input_tokens": 21846,
+            "cache_read_tokens": 47427,
+            "output_tokens": 3766,
+            "total_tokens": 73039,
+            "billed_equiv_tokens": 41652.7
+          },
+          "pre_code_edit_tokens": {
+            "total_tokens": 73039,
+            "billed_equiv_tokens": 41652.7
+          },
+          "files_read_count": {
+            "pre_edit": 6,
+            "total": 9
+          },
+          "duration_sec": 179,
+          "models": [
+            "gemini-4-neon-high"
+          ]
+        },
+        "phase2": {
+          "conversationId": "c20f0e89-3fc8-42df-ad30-ad5f0d3b7ec4",
+          "turns": 17,
+          "tool_calls": 28,
+          "failed_commands": 0,
+          "error_steps": 0,
+          "input_tokens": 75657,
+          "cache_read_tokens": 525618,
+          "output_tokens": 27130,
+          "total_tokens": 628405,
+          "cache_hit_ratio": 0.8742,
+          "billed_equiv_tokens": 236738.8,
+          "pre_edit_tokens": {
+            "turns": 5,
+            "input_tokens": 27621,
+            "cache_read_tokens": 55499,
+            "output_tokens": 6460,
+            "total_tokens": 89580,
+            "billed_equiv_tokens": 59010.9
+          },
+          "pre_code_edit_tokens": {
+            "total_tokens": 89580,
+            "billed_equiv_tokens": 59010.9
+          },
+          "files_read_count": {
+            "pre_edit": 10,
+            "total": 10
+          },
+          "duration_sec": 185,
+          "models": [
+            "gemini-4-neon-high"
+          ]
+        },
+        "combined": {
+          "turns": 38,
+          "tool_calls": 57,
+          "failed_commands": 1,
+          "error_steps": 0,
+          "input_tokens": 147026,
+          "cache_read_tokens": 1065838,
+          "output_tokens": 49110,
+          "total_tokens": 1261974,
+          "cache_hit_ratio": 0.8788,
+          "billed_equiv_tokens": 450049.8,
+          "duration_sec": 364
+        }
+      },
+      "deltas": {
+        "phase1": {
+          "total_tokens_diff": 83127,
+          "total_tokens_pct": 15.1,
+          "billed_equiv_diff": 9024.6,
+          "billed_equiv_pct": 4.42,
+          "output_tokens_pct": 0.92,
+          "input_tokens_pct": -0.11
+        },
+        "phase2": {
+          "total_tokens_diff": -95062,
+          "total_tokens_pct": -13.14,
+          "billed_equiv_diff": -9181.9,
+          "billed_equiv_pct": -3.73,
+          "pre_edit_total_diff": -1258,
+          "pre_edit_total_pct": -1.38,
+          "pre_edit_billed_diff": 5976.2,
+          "pre_edit_billed_pct": 11.27,
+          "files_read_pre_edit_diff": -1,
+          "files_read_total_diff": -1
+        },
+        "combined": {
+          "total_tokens_diff": -11935,
+          "total_tokens_pct": -0.94,
+          "billed_equiv_diff": -157.3,
+          "billed_equiv_pct": -0.03,
+          "output_tokens_pct": -2.81,
+          "input_tokens_pct": 5.22,
+          "turns_diff": -1,
+          "tool_calls_diff": 1
+        },
+        "amortization": {
+          "raw_tokens": {
+            "status": "amortizes",
+            "handoffs_to_breakeven": 0.87
+          },
+          "billed_equiv": {
+            "status": "amortizes",
+            "handoffs_to_breakeven": 0.98
+          }
+        }
+      }
+    },
+    "medium": {
+      "control": {
+        "dir": "F:/schemata-align-benchmark/benchmark/runs/medium-control",
+        "workspace": {
+          "files": 14,
+          "loc": 2720
+        },
+        "phase1": {
+          "conversationId": "7282910f-1dc1-4754-bfe7-2953aafdc7e9",
+          "turns": 14,
+          "tool_calls": 29,
+          "failed_commands": 1,
+          "error_steps": 0,
+          "input_tokens": 67538,
+          "cache_read_tokens": 420882,
+          "output_tokens": 34854,
+          "total_tokens": 523274,
+          "cache_hit_ratio": 0.8617,
+          "billed_equiv_tokens": 249042.2,
+          "pre_edit_tokens": {
+            "turns": 3,
+            "input_tokens": 17502,
+            "cache_read_tokens": 17228,
+            "output_tokens": 1465,
+            "total_tokens": 36195,
+            "billed_equiv_tokens": 25084.8
+          },
+          "pre_code_edit_tokens": {
+            "total_tokens": 36195,
+            "billed_equiv_tokens": 25084.8
+          },
+          "files_read_count": {
+            "pre_edit": 8,
+            "total": 8
+          },
+          "duration_sec": 215,
+          "models": [
+            "gemini-4-neon-high"
+          ]
+        },
+        "phase2": {
+          "conversationId": "e7a69541-957a-405d-b3c0-390695b92a46",
+          "turns": 20,
+          "tool_calls": 30,
+          "failed_commands": 0,
+          "error_steps": 0,
+          "input_tokens": 86131,
+          "cache_read_tokens": 926568,
+          "output_tokens": 36026,
+          "total_tokens": 1048725,
+          "cache_hit_ratio": 0.9149,
+          "billed_equiv_tokens": 322891.8,
+          "pre_edit_tokens": {
+            "turns": 7,
+            "input_tokens": 44284,
+            "cache_read_tokens": 149375,
+            "output_tokens": 9532,
+            "total_tokens": 203191,
+            "billed_equiv_tokens": 97349.5
+          },
+          "pre_code_edit_tokens": {
+            "total_tokens": 203191,
+            "billed_equiv_tokens": 97349.5
+          },
+          "files_read_count": {
+            "pre_edit": 14,
+            "total": 14
+          },
+          "duration_sec": 272,
+          "models": [
+            "gemini-4-neon-high"
+          ]
+        },
+        "combined": {
+          "turns": 34,
+          "tool_calls": 59,
+          "failed_commands": 1,
+          "error_steps": 0,
+          "input_tokens": 153669,
+          "cache_read_tokens": 1347450,
+          "output_tokens": 70880,
+          "total_tokens": 1571999,
+          "cache_hit_ratio": 0.8976,
+          "billed_equiv_tokens": 571934,
+          "duration_sec": 487
+        }
+      },
+      "schemata": {
+        "dir": "F:/schemata-align-benchmark/benchmark/runs/medium-schemata",
+        "workspace": {
+          "files": 17,
+          "loc": 3254
+        },
+        "phase1": {
+          "conversationId": "6ec01bc2-e7d7-4a11-ba84-29120eb64b9f",
+          "turns": 23,
+          "tool_calls": 41,
+          "failed_commands": 3,
+          "error_steps": 0,
+          "input_tokens": 87438,
+          "cache_read_tokens": 916288,
+          "output_tokens": 31880,
+          "total_tokens": 1035606,
+          "cache_hit_ratio": 0.9129,
+          "billed_equiv_tokens": 306586.8,
+          "pre_edit_tokens": {
+            "turns": 2,
+            "input_tokens": 12659,
+            "cache_read_tokens": 9767,
+            "output_tokens": 908,
+            "total_tokens": 23334,
+            "billed_equiv_tokens": 17267.7
+          },
+          "pre_code_edit_tokens": {
+            "total_tokens": 23334,
+            "billed_equiv_tokens": 17267.7
+          },
+          "files_read_count": {
+            "pre_edit": 8,
+            "total": 11
+          },
+          "duration_sec": 243,
+          "models": [
+            "gemini-4-neon-high"
+          ]
+        },
+        "phase2": {
+          "conversationId": "3dc3d9c9-da96-4c8b-add4-b39580fafca7",
+          "turns": 17,
+          "tool_calls": 29,
+          "failed_commands": 1,
+          "error_steps": 0,
+          "input_tokens": 80831,
+          "cache_read_tokens": 686558,
+          "output_tokens": 30121,
+          "total_tokens": 797510,
+          "cache_hit_ratio": 0.8947,
+          "billed_equiv_tokens": 269970.8,
+          "pre_edit_tokens": {
+            "turns": 5,
+            "input_tokens": 33832,
+            "cache_read_tokens": 59633,
+            "output_tokens": 3114,
+            "total_tokens": 96579,
+            "billed_equiv_tokens": 52251.3
+          },
+          "pre_code_edit_tokens": {
+            "total_tokens": 96579,
+            "billed_equiv_tokens": 52251.3
+          },
+          "files_read_count": {
+            "pre_edit": 12,
+            "total": 12
+          },
+          "duration_sec": 207,
+          "models": [
+            "gemini-4-neon-high"
+          ]
+        },
+        "combined": {
+          "turns": 40,
+          "tool_calls": 70,
+          "failed_commands": 4,
+          "error_steps": 0,
+          "input_tokens": 168269,
+          "cache_read_tokens": 1602846,
+          "output_tokens": 62001,
+          "total_tokens": 1833116,
+          "cache_hit_ratio": 0.905,
+          "billed_equiv_tokens": 576557.6,
+          "duration_sec": 450
+        }
+      },
+      "deltas": {
+        "phase1": {
+          "total_tokens_diff": 512332,
+          "total_tokens_pct": 97.91,
+          "billed_equiv_diff": 57544.6,
+          "billed_equiv_pct": 23.11,
+          "output_tokens_pct": -8.53,
+          "input_tokens_pct": 29.46
+        },
+        "phase2": {
+          "total_tokens_diff": -251215,
+          "total_tokens_pct": -23.95,
+          "billed_equiv_diff": -52921,
+          "billed_equiv_pct": -16.39,
+          "pre_edit_total_diff": -106612,
+          "pre_edit_total_pct": -52.47,
+          "pre_edit_billed_diff": -45098.2,
+          "pre_edit_billed_pct": -46.33,
+          "files_read_pre_edit_diff": -2,
+          "files_read_total_diff": -2
+        },
+        "combined": {
+          "total_tokens_diff": 261117,
+          "total_tokens_pct": 16.61,
+          "billed_equiv_diff": 4623.6,
+          "billed_equiv_pct": 0.81,
+          "output_tokens_pct": -12.53,
+          "input_tokens_pct": 9.5,
+          "turns_diff": 6,
+          "tool_calls_diff": 11
+        },
+        "amortization": {
+          "raw_tokens": {
+            "status": "amortizes",
+            "handoffs_to_breakeven": 2.04
+          },
+          "billed_equiv": {
+            "status": "amortizes",
+            "handoffs_to_breakeven": 1.09
+          }
+        }
+      }
+    },
+    "large": {
+      "control": {
+        "dir": "F:/schemata-align-benchmark/benchmark/runs/large-control",
+        "workspace": {
+          "files": 28,
+          "loc": 7251
+        },
+        "phase1": {
+          "conversationId": "c6dd8663-9d66-4908-8923-8e801ac3a1f3",
+          "turns": 13,
+          "tool_calls": 37,
+          "failed_commands": 0,
+          "error_steps": 0,
+          "input_tokens": 85236,
+          "cache_read_tokens": 539310,
+          "output_tokens": 59459,
+          "total_tokens": 684005,
+          "cache_hit_ratio": 0.8635,
+          "billed_equiv_tokens": 377003,
+          "pre_edit_tokens": {
+            "turns": 2,
+            "input_tokens": 11664,
+            "cache_read_tokens": 8444,
+            "output_tokens": 743,
+            "total_tokens": 20851,
+            "billed_equiv_tokens": 15480.4
+          },
+          "pre_code_edit_tokens": {
+            "total_tokens": 20851,
+            "billed_equiv_tokens": 15480.4
+          },
+          "files_read_count": {
+            "pre_edit": 7,
+            "total": 7
+          },
+          "duration_sec": 339,
+          "models": [
+            "gemini-4-neon-high"
+          ]
+        },
+        "phase2": {
+          "conversationId": "156504ab-c655-4067-83fc-6e546c0e4a43",
+          "turns": 21,
+          "tool_calls": 36,
+          "failed_commands": 0,
+          "error_steps": 0,
+          "input_tokens": 108760,
+          "cache_read_tokens": 1264590,
+          "output_tokens": 38781,
+          "total_tokens": 1412131,
+          "cache_hit_ratio": 0.9208,
+          "billed_equiv_tokens": 390343,
+          "pre_edit_tokens": {
+            "turns": 6,
+            "input_tokens": 58818,
+            "cache_read_tokens": 137064,
+            "output_tokens": 6751,
+            "total_tokens": 202633,
+            "billed_equiv_tokens": 99528.4
+          },
+          "pre_code_edit_tokens": {
+            "total_tokens": 202633,
+            "billed_equiv_tokens": 99528.4
+          },
+          "files_read_count": {
+            "pre_edit": 17,
+            "total": 17
+          },
+          "duration_sec": 261,
+          "models": [
+            "gemini-4-neon-high"
+          ]
+        },
+        "combined": {
+          "turns": 34,
+          "tool_calls": 73,
+          "failed_commands": 0,
+          "error_steps": 0,
+          "input_tokens": 193996,
+          "cache_read_tokens": 1803900,
+          "output_tokens": 98240,
+          "total_tokens": 2096136,
+          "cache_hit_ratio": 0.9029,
+          "billed_equiv_tokens": 767346,
+          "duration_sec": 600
+        }
+      },
+      "schemata": {
+        "dir": "F:/schemata-align-benchmark/benchmark/runs/large-schemata",
+        "workspace": {
+          "files": 27,
+          "loc": 6443
+        },
+        "phase1": {
+          "conversationId": "a44fb048-4238-4b57-b2f4-8cc0e5de6f24",
+          "turns": 23,
+          "tool_calls": 45,
+          "failed_commands": 1,
+          "error_steps": 0,
+          "input_tokens": 102430,
+          "cache_read_tokens": 793669,
+          "output_tokens": 53517,
+          "total_tokens": 949616,
+          "cache_hit_ratio": 0.8857,
+          "billed_equiv_tokens": 395864.9,
+          "pre_edit_tokens": {
+            "turns": 3,
+            "input_tokens": 18240,
+            "cache_read_tokens": 22662,
+            "output_tokens": 4300,
+            "total_tokens": 45202,
+            "billed_equiv_tokens": 37706.2
+          },
+          "pre_code_edit_tokens": {
+            "total_tokens": 45202,
+            "billed_equiv_tokens": 37706.2
+          },
+          "files_read_count": {
+            "pre_edit": 8,
+            "total": 10
+          },
+          "duration_sec": 349,
+          "models": [
+            "gemini-4-neon-high"
+          ]
+        },
+        "phase2": {
+          "conversationId": "b1693eb0-67ec-42a9-9d6c-be07fc57152e",
+          "turns": 21,
+          "tool_calls": 34,
+          "failed_commands": 0,
+          "error_steps": 0,
+          "input_tokens": 110205,
+          "cache_read_tokens": 1271017,
+          "output_tokens": 35546,
+          "total_tokens": 1416768,
+          "cache_hit_ratio": 0.9202,
+          "billed_equiv_tokens": 379490.7,
+          "pre_edit_tokens": {
+            "turns": 5,
+            "input_tokens": 54473,
+            "cache_read_tokens": 90664,
+            "output_tokens": 3209,
+            "total_tokens": 148346,
+            "billed_equiv_tokens": 76375.4
+          },
+          "pre_code_edit_tokens": {
+            "total_tokens": 148346,
+            "billed_equiv_tokens": 76375.4
+          },
+          "files_read_count": {
+            "pre_edit": 15,
+            "total": 15
+          },
+          "duration_sec": 239,
+          "models": [
+            "gemini-4-neon-high"
+          ]
+        },
+        "combined": {
+          "turns": 44,
+          "tool_calls": 79,
+          "failed_commands": 1,
+          "error_steps": 0,
+          "input_tokens": 212635,
+          "cache_read_tokens": 2064686,
+          "output_tokens": 89063,
+          "total_tokens": 2366384,
+          "cache_hit_ratio": 0.9066,
+          "billed_equiv_tokens": 775355.6,
+          "duration_sec": 588
+        }
+      },
+      "deltas": {
+        "phase1": {
+          "total_tokens_diff": 265611,
+          "total_tokens_pct": 38.83,
+          "billed_equiv_diff": 18861.9,
+          "billed_equiv_pct": 5,
+          "output_tokens_pct": -9.99,
+          "input_tokens_pct": 20.17
+        },
+        "phase2": {
+          "total_tokens_diff": 4637,
+          "total_tokens_pct": 0.33,
+          "billed_equiv_diff": -10852.3,
+          "billed_equiv_pct": -2.78,
+          "pre_edit_total_diff": -54287,
+          "pre_edit_total_pct": -26.79,
+          "pre_edit_billed_diff": -23153,
+          "pre_edit_billed_pct": -23.26,
+          "files_read_pre_edit_diff": -2,
+          "files_read_total_diff": -2
+        },
+        "combined": {
+          "total_tokens_diff": 270248,
+          "total_tokens_pct": 12.89,
+          "billed_equiv_diff": 8009.6,
+          "billed_equiv_pct": 1.04,
+          "output_tokens_pct": -9.34,
+          "input_tokens_pct": 9.61,
+          "turns_diff": 10,
+          "tool_calls_diff": 6
+        },
+        "amortization": {
+          "raw_tokens": {
+            "status": "never_breaks_even",
+            "handoffs_to_breakeven": null
+          },
+          "billed_equiv": {
+            "status": "amortizes",
+            "handoffs_to_breakeven": 1.74
+          }
+        }
+      }
+    }
+  }
+}

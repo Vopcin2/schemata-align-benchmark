@@ -1,0 +1,15 @@
+{
+  "name": "telemetry-store-api",
+  "version": "1.0.0",
+  "description": "Incremental JSON telemetry index, analytics CLI, and REST API for agent transcripts",
+  "type": "module",
+  "bin": {
+    "telemetry": "./bin/cli.mjs"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}
