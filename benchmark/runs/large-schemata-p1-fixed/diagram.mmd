@@ -1,0 +1,37 @@
+flowchart LR
+  subgraph entry["Entry & Config"]
+    cli(["CLI Entrypoint — [DONE] bin/cli.mjs"])
+    config["Runtime Config — [DONE] src/config.mjs"]
+  end
+  subgraph core["Telemetry Core"]
+    store[("Incremental Index Store — [DONE] src/store.mjs")]
+    parser["Transcript Parser — [DONE] src/parser.mjs"]
+    pricing["Model Pricing — [DONE] src/pricing.mjs"]
+    analytics["Analytics & Export — [DONE] src/analytics.mjs"]
+    alerts{"Budgets & Alerts — [DONE] src/alerts.mjs"}
+  end
+  subgraph http["HTTP & Live Stream"]
+    server["HTTP API & Static Server — [DONE] src/server.mjs"]
+    sse["SSE Broadcast Hub — [DONE] src/sse.mjs"]
+  end
+  subgraph ui["Studio Dashboard UI"]
+    ui_html["Dashboard HTML & CSS — [DONE] public/index.html, public/styles.css"]
+    ui_app["Dashboard Controller — [DONE] public/js/app.js"]
+    ui_charts["SVG Charts Module — [DONE] public/js/charts.js"]
+  end
+  cli -->|"Parse args & defaults"| config
+  cli -->|"scan / summary / alerts"| store
+  cli -->|"serve --port"| server
+  store -->|"Parse changed JSONL"| parser
+  parser -->|"Estimate step USD"| pricing
+  store -->|"Indexed sessions"| analytics
+  analytics -->|"Rollups & totals"| alerts
+  store -->|"Persisted budgets"| alerts
+  server -.->|"Reindex & budgets API"| store
+  server -.->|"Sessions, analytics, export"| analytics
+  server -.->|"Evaluate alerts API"| alerts
+  server -->|"Broadcast reindex"| sse
+  server -->|"Serve static UI"| ui_html
+  ui_html -->|"Load ESM app"| ui_app
+  ui_app -->|"Render SVG charts"| ui_charts
+  ui_app -.->|"REST fetch & SSE"| server

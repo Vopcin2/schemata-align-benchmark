@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T20:22:15.657Z",
+  "generatedAt": "2026-12-13T22:39:38.640Z",
   "tiers": {
     "small": {
       "control": {
@@ -523,8 +523,8 @@
       "schemata": {
         "dir": "F:/schemata-align-benchmark/benchmark/runs/large-schemata",
         "workspace": {
-          "files": 27,
-          "loc": 6443
+          "files": 28,
+          "loc": 8155
         },
         "phase1": {
           "conversationId": "a44fb048-4238-4b57-b2f4-8cc0e5de6f24",
@@ -646,6 +646,269 @@
             "status": "amortizes",
             "handoffs_to_breakeven": 1.74
           }
+        }
+      }
+    }
+  },
+  "postFix": {
+    "small": {
+      "dir": "F:/schemata-align-benchmark/benchmark/runs/small-schemata-p1-fixed",
+      "workspace": {
+        "files": 11,
+        "loc": 1158
+      },
+      "phase1": {
+        "conversationId": "1aeb723c-e5f6-4b33-85c5-18df0a61b86d",
+        "turns": 12,
+        "tool_calls": 19,
+        "failed_commands": 0,
+        "error_steps": 0,
+        "input_tokens": 44046,
+        "cache_read_tokens": 209845,
+        "output_tokens": 15414,
+        "total_tokens": 269305,
+        "cache_hit_ratio": 0.8265,
+        "billed_equiv_tokens": 126686.5,
+        "pre_edit_tokens": {
+          "turns": 3,
+          "input_tokens": 15484,
+          "cache_read_tokens": 19447,
+          "output_tokens": 753,
+          "total_tokens": 35684,
+          "billed_equiv_tokens": 20440.7
+        },
+        "pre_code_edit_tokens": {
+          "total_tokens": 35684,
+          "billed_equiv_tokens": 20440.7
+        },
+        "files_read_count": {
+          "pre_edit": 4,
+          "total": 4
+        },
+        "duration_sec": 139,
+        "models": [
+          "gemini-4-neon-high"
+        ]
+      },
+      "combinedWithCleanP2": {
+        "turns": 29,
+        "tool_calls": 47,
+        "failed_commands": 0,
+        "error_steps": 0,
+        "input_tokens": 119703,
+        "cache_read_tokens": 735463,
+        "output_tokens": 42544,
+        "total_tokens": 897710,
+        "cache_hit_ratio": 0.86,
+        "billed_equiv_tokens": 363425.3,
+        "duration_sec": 324
+      },
+      "vsPreFixP1": {
+        "total_tokens_diff": -364264,
+        "total_tokens_pct": -57.49,
+        "billed_equiv_diff": -86624.5,
+        "billed_equiv_pct": -40.61,
+        "turns_diff": -9,
+        "failed_commands_diff": -1
+      },
+      "vsControlP1": {
+        "total_tokens_diff": -281137,
+        "total_tokens_pct": -51.07,
+        "billed_equiv_diff": -77599.9,
+        "billed_equiv_pct": -37.99,
+        "output_tokens_pct": -29.23
+      },
+      "vsControlCombined": {
+        "total_tokens_diff": -376199,
+        "total_tokens_pct": -29.53,
+        "billed_equiv_diff": -86781.8,
+        "billed_equiv_pct": -19.28,
+        "output_tokens_pct": -15.8,
+        "turns_diff": -10,
+        "duration_diff": -43
+      },
+      "amortization": {
+        "raw_tokens": {
+          "status": "immediate_win",
+          "handoffs_to_breakeven": 0
+        },
+        "billed_equiv": {
+          "status": "immediate_win",
+          "handoffs_to_breakeven": 0
+        }
+      }
+    },
+    "medium": {
+      "dir": "F:/schemata-align-benchmark/benchmark/runs/medium-schemata-p1-fixed",
+      "workspace": {
+        "files": 15,
+        "loc": 2248
+      },
+      "phase1": {
+        "conversationId": "e967f30b-41cd-43d8-9de2-7a088f4b2d10",
+        "turns": 14,
+        "tool_calls": 30,
+        "failed_commands": 0,
+        "error_steps": 0,
+        "input_tokens": 64447,
+        "cache_read_tokens": 438369,
+        "output_tokens": 30785,
+        "total_tokens": 533601,
+        "cache_hit_ratio": 0.8718,
+        "billed_equiv_tokens": 231423.9,
+        "pre_edit_tokens": {
+          "turns": 2,
+          "input_tokens": 12511,
+          "cache_read_tokens": 9709,
+          "output_tokens": 963,
+          "total_tokens": 23183,
+          "billed_equiv_tokens": 17333.9
+        },
+        "pre_code_edit_tokens": {
+          "total_tokens": 23183,
+          "billed_equiv_tokens": 17333.9
+        },
+        "files_read_count": {
+          "pre_edit": 8,
+          "total": 8
+        },
+        "duration_sec": 188,
+        "models": [
+          "gemini-4-neon-high"
+        ]
+      },
+      "combinedWithCleanP2": {
+        "turns": 31,
+        "tool_calls": 59,
+        "failed_commands": 1,
+        "error_steps": 0,
+        "input_tokens": 145278,
+        "cache_read_tokens": 1124927,
+        "output_tokens": 60906,
+        "total_tokens": 1331111,
+        "cache_hit_ratio": 0.8856,
+        "billed_equiv_tokens": 501394.7,
+        "duration_sec": 395
+      },
+      "vsPreFixP1": {
+        "total_tokens_diff": -502005,
+        "total_tokens_pct": -48.47,
+        "billed_equiv_diff": -75162.9,
+        "billed_equiv_pct": -24.52,
+        "turns_diff": -9,
+        "failed_commands_diff": -3
+      },
+      "vsControlP1": {
+        "total_tokens_diff": 10327,
+        "total_tokens_pct": 1.97,
+        "billed_equiv_diff": -17618.3,
+        "billed_equiv_pct": -7.07,
+        "output_tokens_pct": -11.67
+      },
+      "vsControlCombined": {
+        "total_tokens_diff": -240888,
+        "total_tokens_pct": -15.32,
+        "billed_equiv_diff": -70539.3,
+        "billed_equiv_pct": -12.33,
+        "output_tokens_pct": -14.07,
+        "turns_diff": -3,
+        "duration_diff": -92
+      },
+      "amortization": {
+        "raw_tokens": {
+          "status": "amortizes",
+          "handoffs_to_breakeven": 0.04
+        },
+        "billed_equiv": {
+          "status": "immediate_win",
+          "handoffs_to_breakeven": 0
+        }
+      }
+    },
+    "large": {
+      "dir": "F:/schemata-align-benchmark/benchmark/runs/large-schemata-p1-fixed",
+      "workspace": {
+        "files": 23,
+        "loc": 4478
+      },
+      "phase1": {
+        "conversationId": "f2f73896-b688-4a6e-88ef-db72d60e165d",
+        "turns": 16,
+        "tool_calls": 34,
+        "failed_commands": 0,
+        "error_steps": 0,
+        "input_tokens": 147810,
+        "cache_read_tokens": 568441,
+        "output_tokens": 52471,
+        "total_tokens": 768722,
+        "cache_hit_ratio": 0.7936,
+        "billed_equiv_tokens": 414538.1,
+        "pre_edit_tokens": {
+          "turns": 3,
+          "input_tokens": 17297,
+          "cache_read_tokens": 22975,
+          "output_tokens": 768,
+          "total_tokens": 41040,
+          "billed_equiv_tokens": 22666.5
+        },
+        "pre_code_edit_tokens": {
+          "total_tokens": 41040,
+          "billed_equiv_tokens": 22666.5
+        },
+        "files_read_count": {
+          "pre_edit": 3,
+          "total": 3
+        },
+        "duration_sec": 330,
+        "models": [
+          "gemini-4-neon-high"
+        ]
+      },
+      "combinedWithCleanP2": {
+        "turns": 37,
+        "tool_calls": 68,
+        "failed_commands": 0,
+        "error_steps": 0,
+        "input_tokens": 258015,
+        "cache_read_tokens": 1839458,
+        "output_tokens": 88017,
+        "total_tokens": 2185490,
+        "cache_hit_ratio": 0.877,
+        "billed_equiv_tokens": 794028.8,
+        "duration_sec": 569
+      },
+      "vsPreFixP1": {
+        "total_tokens_diff": -180894,
+        "total_tokens_pct": -19.05,
+        "billed_equiv_diff": 18673.2,
+        "billed_equiv_pct": 4.72,
+        "turns_diff": -7,
+        "failed_commands_diff": -1
+      },
+      "vsControlP1": {
+        "total_tokens_diff": 84717,
+        "total_tokens_pct": 12.39,
+        "billed_equiv_diff": 37535.1,
+        "billed_equiv_pct": 9.96,
+        "output_tokens_pct": -11.75
+      },
+      "vsControlCombined": {
+        "total_tokens_diff": 89354,
+        "total_tokens_pct": 4.26,
+        "billed_equiv_diff": 26682.8,
+        "billed_equiv_pct": 3.48,
+        "output_tokens_pct": -10.41,
+        "turns_diff": 3,
+        "duration_diff": -31
+      },
+      "amortization": {
+        "raw_tokens": {
+          "status": "never_breaks_even",
+          "handoffs_to_breakeven": null
+        },
+        "billed_equiv": {
+          "status": "amortizes",
+          "handoffs_to_breakeven": 3.46
         }
       }
     }

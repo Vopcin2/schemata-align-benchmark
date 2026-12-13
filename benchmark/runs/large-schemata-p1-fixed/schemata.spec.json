@@ -1,0 +1,125 @@
+{
+  "name": "Antigravity Telemetry Studio v1",
+  "groups": [
+    { "id": "entry", "label": "Entry & Config" },
+    { "id": "core", "label": "Telemetry Core" },
+    { "id": "http", "label": "HTTP & Live Stream" },
+    { "id": "ui", "label": "Studio Dashboard UI" }
+  ],
+  "nodes": [
+    {
+      "id": "cli",
+      "kind": "terminal",
+      "label": "CLI Entrypoint",
+      "subtitle": "bin/cli.mjs",
+      "group": "entry",
+      "status": "done"
+    },
+    {
+      "id": "config",
+      "kind": "io",
+      "label": "Runtime Config",
+      "subtitle": "src/config.mjs",
+      "group": "entry",
+      "status": "done"
+    },
+    {
+      "id": "parser",
+      "kind": "process",
+      "label": "Transcript Parser",
+      "subtitle": "src/parser.mjs",
+      "group": "core",
+      "status": "done"
+    },
+    {
+      "id": "pricing",
+      "kind": "process",
+      "label": "Model Pricing",
+      "subtitle": "src/pricing.mjs",
+      "group": "core",
+      "status": "done"
+    },
+    {
+      "id": "store",
+      "kind": "database",
+      "label": "Incremental Index Store",
+      "subtitle": "src/store.mjs",
+      "group": "core",
+      "status": "done"
+    },
+    {
+      "id": "analytics",
+      "kind": "process",
+      "label": "Analytics & Export",
+      "subtitle": "src/analytics.mjs",
+      "group": "core",
+      "status": "done"
+    },
+    {
+      "id": "alerts",
+      "kind": "decision",
+      "label": "Budgets & Alerts",
+      "subtitle": "src/alerts.mjs",
+      "group": "core",
+      "status": "done"
+    },
+    {
+      "id": "server",
+      "kind": "service",
+      "label": "HTTP API & Static Server",
+      "subtitle": "src/server.mjs",
+      "group": "http",
+      "status": "done"
+    },
+    {
+      "id": "sse",
+      "kind": "service",
+      "label": "SSE Broadcast Hub",
+      "subtitle": "src/sse.mjs",
+      "group": "http",
+      "status": "done"
+    },
+    {
+      "id": "ui_html",
+      "kind": "io",
+      "label": "Dashboard HTML & CSS",
+      "subtitle": "public/index.html, public/styles.css",
+      "group": "ui",
+      "status": "done"
+    },
+    {
+      "id": "ui_app",
+      "kind": "process",
+      "label": "Dashboard Controller",
+      "subtitle": "public/js/app.js",
+      "group": "ui",
+      "status": "done"
+    },
+    {
+      "id": "ui_charts",
+      "kind": "process",
+      "label": "SVG Charts Module",
+      "subtitle": "public/js/charts.js",
+      "group": "ui",
+      "status": "done"
+    }
+  ],
+  "edges": [
+    { "from": "cli", "to": "config", "label": "Parse args & defaults" },
+    { "from": "cli", "to": "store", "label": "scan / summary / alerts" },
+    { "from": "cli", "to": "server", "label": "serve --port" },
+    { "from": "store", "to": "parser", "label": "Parse changed JSONL" },
+    { "from": "parser", "to": "pricing", "label": "Estimate step USD" },
+    { "from": "store", "to": "analytics", "label": "Indexed sessions" },
+    { "from": "analytics", "to": "alerts", "label": "Rollups & totals" },
+    { "from": "store", "to": "alerts", "label": "Persisted budgets" },
+    { "from": "server", "to": "store", "label": "Reindex & budgets API" },
+    { "from": "server", "to": "analytics", "label": "Sessions, analytics, export" },
+    { "from": "server", "to": "alerts", "label": "Evaluate alerts API" },
+    { "from": "server", "to": "sse", "label": "Broadcast reindex" },
+    { "from": "server", "to": "ui_html", "label": "Serve static UI" },
+    { "from": "ui_html", "to": "ui_app", "label": "Load ESM app" },
+    { "from": "ui_app", "to": "ui_charts", "label": "Render SVG charts" },
+    { "from": "ui_app", "to": "server", "label": "REST fetch & SSE" }
+  ]
+}

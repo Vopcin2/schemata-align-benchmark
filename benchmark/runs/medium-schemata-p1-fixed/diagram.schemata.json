@@ -1,0 +1,523 @@
+{
+  "schemaVersion": 1,
+  "id": "telemetry_store_rest_api_v1",
+  "name": "Telemetry Store & REST API (v1)",
+  "updatedAt": 1797201371404,
+  "settings": {
+    "gridSize": 20,
+    "snapToGrid": true,
+    "smartGuides": true,
+    "gridStyle": "dots",
+    "defaultRouting": "orthogonal",
+    "showCrossingHalos": true,
+    "soundEffects": false,
+    "theme": "dark"
+  },
+  "blocks": [
+    {
+      "id": "entry",
+      "kind": "group",
+      "x": 120,
+      "y": 40,
+      "width": 240,
+      "height": 140,
+      "label": "CLI Entry",
+      "accentColor": "#64748B",
+      "borderStyle": "dashed",
+      "ports": [],
+      "zIndex": 1
+    },
+    {
+      "id": "core",
+      "kind": "group",
+      "x": 120,
+      "y": 280,
+      "width": 980,
+      "height": 140,
+      "label": "Core Engine",
+      "accentColor": "#64748B",
+      "borderStyle": "dashed",
+      "ports": [],
+      "zIndex": 2
+    },
+    {
+      "id": "api",
+      "kind": "group",
+      "x": 120,
+      "y": 520,
+      "width": 240,
+      "height": 140,
+      "label": "HTTP Service",
+      "accentColor": "#64748B",
+      "borderStyle": "dashed",
+      "ports": [],
+      "zIndex": 3
+    },
+    {
+      "id": "data",
+      "kind": "group",
+      "x": 120,
+      "y": 760,
+      "width": 580,
+      "height": 140,
+      "label": "Storage",
+      "accentColor": "#64748B",
+      "borderStyle": "dashed",
+      "ports": [],
+      "zIndex": 4
+    },
+    {
+      "id": "tests",
+      "kind": "group",
+      "x": 120,
+      "y": 1000,
+      "width": 280,
+      "height": 180,
+      "label": "Test Suite",
+      "accentColor": "#64748B",
+      "borderStyle": "dashed",
+      "ports": [],
+      "zIndex": 5
+    },
+    {
+      "id": "cli",
+      "kind": "terminal",
+      "x": 140,
+      "y": 80,
+      "width": 200,
+      "height": 80,
+      "label": "CLI Entrypoint",
+      "subtitle": "[DONE] bin/cli.mjs",
+      "accentColor": "#059669",
+      "borderStyle": "solid",
+      "ports": [
+        {
+          "id": "cli_b3",
+          "side": "bottom",
+          "offset": 0.25,
+          "kind": "out"
+        },
+        {
+          "id": "cli_b1",
+          "side": "bottom",
+          "offset": 0.5,
+          "kind": "out"
+        },
+        {
+          "id": "cli_b2",
+          "side": "bottom",
+          "offset": 0.75,
+          "kind": "out"
+        },
+        {
+          "id": "cli_l_def",
+          "side": "left",
+          "offset": 0.5,
+          "kind": "in"
+        },
+        {
+          "id": "cli_r_def",
+          "side": "right",
+          "offset": 0.5,
+          "kind": "out"
+        }
+      ],
+      "zIndex": 10
+    },
+    {
+      "id": "store",
+      "kind": "service",
+      "x": 140,
+      "y": 320,
+      "width": 220,
+      "height": 80,
+      "label": "Incremental Indexer",
+      "subtitle": "[DONE] src/store.mjs",
+      "accentColor": "#059669",
+      "borderStyle": "solid",
+      "ports": [
+        {
+          "id": "store_t1",
+          "side": "top",
+          "offset": 0.5,
+          "kind": "in"
+        },
+        {
+          "id": "store_b1",
+          "side": "bottom",
+          "offset": 0.25,
+          "kind": "out"
+        },
+        {
+          "id": "store_b3",
+          "side": "bottom",
+          "offset": 0.5,
+          "kind": "in"
+        },
+        {
+          "id": "store_b2",
+          "side": "bottom",
+          "offset": 0.75,
+          "kind": "out"
+        },
+        {
+          "id": "store_r1",
+          "side": "right",
+          "offset": 0.5,
+          "kind": "out"
+        },
+        {
+          "id": "store_l1",
+          "side": "left",
+          "offset": 0.5,
+          "kind": "in"
+        }
+      ],
+      "zIndex": 11
+    },
+    {
+      "id": "parser",
+      "kind": "process",
+      "x": 540,
+      "y": 320,
+      "width": 200,
+      "height": 80,
+      "label": "JSONL Parser",
+      "subtitle": "[DONE] src/parser.mjs",
+      "accentColor": "#059669",
+      "borderStyle": "solid",
+      "ports": [
+        {
+          "id": "parser_l1",
+          "side": "left",
+          "offset": 0.5,
+          "kind": "in"
+        },
+        {
+          "id": "parser_r_def",
+          "side": "right",
+          "offset": 0.5,
+          "kind": "out"
+        }
+      ],
+      "zIndex": 12
+    },
+    {
+      "id": "analytics",
+      "kind": "process",
+      "x": 880,
+      "y": 320,
+      "width": 200,
+      "height": 80,
+      "label": "Summary & Alerts",
+      "subtitle": "[DONE] src/analytics.mjs",
+      "accentColor": "#059669",
+      "borderStyle": "solid",
+      "ports": [
+        {
+          "id": "analytics_t1",
+          "side": "top",
+          "offset": 0.5,
+          "kind": "in"
+        },
+        {
+          "id": "analytics_b1",
+          "side": "bottom",
+          "offset": 0.5,
+          "kind": "in"
+        },
+        {
+          "id": "analytics_l_def",
+          "side": "left",
+          "offset": 0.5,
+          "kind": "in"
+        },
+        {
+          "id": "analytics_r_def",
+          "side": "right",
+          "offset": 0.5,
+          "kind": "out"
+        }
+      ],
+      "zIndex": 13
+    },
+    {
+      "id": "server",
+      "kind": "service",
+      "x": 140,
+      "y": 560,
+      "width": 200,
+      "height": 80,
+      "label": "HTTP REST Server",
+      "subtitle": "[DONE] src/server.mjs",
+      "accentColor": "#059669",
+      "borderStyle": "solid",
+      "ports": [
+        {
+          "id": "server_t1",
+          "side": "top",
+          "offset": 0.25,
+          "kind": "in"
+        },
+        {
+          "id": "server_t2",
+          "side": "top",
+          "offset": 0.5,
+          "kind": "out"
+        },
+        {
+          "id": "server_t3",
+          "side": "top",
+          "offset": 0.75,
+          "kind": "out"
+        },
+        {
+          "id": "server_l1",
+          "side": "left",
+          "offset": 0.5,
+          "kind": "in"
+        },
+        {
+          "id": "server_r_def",
+          "side": "right",
+          "offset": 0.5,
+          "kind": "out"
+        }
+      ],
+      "zIndex": 14
+    },
+    {
+      "id": "fixtures",
+      "kind": "io",
+      "x": 140,
+      "y": 800,
+      "width": 200,
+      "height": 80,
+      "label": "Brain Transcripts",
+      "subtitle": "[DONE] transcript.jsonl",
+      "accentColor": "#059669",
+      "borderStyle": "solid",
+      "ports": [
+        {
+          "id": "fixtures_t1",
+          "side": "top",
+          "offset": 0.5,
+          "kind": "in"
+        },
+        {
+          "id": "fixtures_l_def",
+          "side": "left",
+          "offset": 0.5,
+          "kind": "in"
+        },
+        {
+          "id": "fixtures_r_def",
+          "side": "right",
+          "offset": 0.5,
+          "kind": "out"
+        }
+      ],
+      "zIndex": 15
+    },
+    {
+      "id": "index_file",
+      "kind": "database",
+      "x": 480,
+      "y": 800,
+      "width": 200,
+      "height": 80,
+      "label": "JSON Index Store",
+      "subtitle": "[DONE] telemetry-index.json",
+      "accentColor": "#059669",
+      "borderStyle": "solid",
+      "ports": [
+        {
+          "id": "index_file_t1",
+          "side": "top",
+          "offset": 0.5,
+          "kind": "in"
+        },
+        {
+          "id": "index_file_l_def",
+          "side": "left",
+          "offset": 0.5,
+          "kind": "in"
+        },
+        {
+          "id": "index_file_r_def",
+          "side": "right",
+          "offset": 0.5,
+          "kind": "out"
+        }
+      ],
+      "zIndex": 16
+    },
+    {
+      "id": "test_suite",
+      "kind": "decision",
+      "x": 140,
+      "y": 1040,
+      "width": 240,
+      "height": 120,
+      "label": "Unit & HTTP Tests",
+      "subtitle": "[DONE] test/*.test.mjs",
+      "accentColor": "#059669",
+      "borderStyle": "solid",
+      "ports": [
+        {
+          "id": "test_suite_l1",
+          "side": "left",
+          "offset": 0.33,
+          "kind": "out"
+        },
+        {
+          "id": "test_suite_l2",
+          "side": "left",
+          "offset": 0.67,
+          "kind": "out"
+        },
+        {
+          "id": "test_suite_r_def",
+          "side": "right",
+          "offset": 0.5,
+          "kind": "out"
+        }
+      ],
+      "zIndex": 17
+    }
+  ],
+  "edges": [
+    {
+      "id": "e_1",
+      "sourceBlockId": "cli",
+      "sourcePortId": "cli_b1",
+      "targetBlockId": "store",
+      "targetPortId": "store_t1",
+      "label": "scan / load",
+      "routing": "orthogonal",
+      "lineStyle": "solid",
+      "strokeWidth": 2,
+      "startMarker": "none",
+      "endMarker": "arrow"
+    },
+    {
+      "id": "e_2",
+      "sourceBlockId": "cli",
+      "sourcePortId": "cli_b2",
+      "targetBlockId": "analytics",
+      "targetPortId": "analytics_t1",
+      "label": "summary / alerts",
+      "routing": "orthogonal",
+      "lineStyle": "solid",
+      "strokeWidth": 2,
+      "startMarker": "none",
+      "endMarker": "arrow"
+    },
+    {
+      "id": "e_3",
+      "sourceBlockId": "cli",
+      "sourcePortId": "cli_b3",
+      "targetBlockId": "server",
+      "targetPortId": "server_t1",
+      "label": "serve",
+      "routing": "orthogonal",
+      "lineStyle": "solid",
+      "strokeWidth": 2,
+      "startMarker": "none",
+      "endMarker": "arrow"
+    },
+    {
+      "id": "e_4",
+      "sourceBlockId": "store",
+      "sourcePortId": "store_b1",
+      "targetBlockId": "fixtures",
+      "targetPortId": "fixtures_t1",
+      "label": "stat mtimeMs",
+      "routing": "orthogonal",
+      "lineStyle": "solid",
+      "strokeWidth": 2,
+      "startMarker": "none",
+      "endMarker": "arrow"
+    },
+    {
+      "id": "e_5",
+      "sourceBlockId": "store",
+      "sourcePortId": "store_r1",
+      "targetBlockId": "parser",
+      "targetPortId": "parser_l1",
+      "label": "parse changed",
+      "routing": "orthogonal",
+      "lineStyle": "solid",
+      "strokeWidth": 2,
+      "startMarker": "none",
+      "endMarker": "arrow"
+    },
+    {
+      "id": "e_6",
+      "sourceBlockId": "store",
+      "sourcePortId": "store_b2",
+      "targetBlockId": "index_file",
+      "targetPortId": "index_file_t1",
+      "label": "read / write",
+      "routing": "orthogonal",
+      "lineStyle": "solid",
+      "strokeWidth": 2,
+      "startMarker": "none",
+      "endMarker": "arrow"
+    },
+    {
+      "id": "e_7",
+      "sourceBlockId": "server",
+      "sourcePortId": "server_t2",
+      "targetBlockId": "store",
+      "targetPortId": "store_b3",
+      "label": "query / reindex",
+      "routing": "orthogonal",
+      "lineStyle": "dashed",
+      "strokeWidth": 2,
+      "startMarker": "none",
+      "endMarker": "arrow"
+    },
+    {
+      "id": "e_8",
+      "sourceBlockId": "server",
+      "sourcePortId": "server_t3",
+      "targetBlockId": "analytics",
+      "targetPortId": "analytics_b1",
+      "label": "summary / alerts",
+      "routing": "orthogonal",
+      "lineStyle": "dashed",
+      "strokeWidth": 2,
+      "startMarker": "none",
+      "endMarker": "arrow"
+    },
+    {
+      "id": "e_9",
+      "sourceBlockId": "test_suite",
+      "sourcePortId": "test_suite_l1",
+      "targetBlockId": "store",
+      "targetPortId": "store_l1",
+      "label": "verify mtimeMs",
+      "routing": "orthogonal",
+      "lineStyle": "dashed",
+      "strokeWidth": 2,
+      "startMarker": "none",
+      "endMarker": "arrow",
+      "bendOffset": -60
+    },
+    {
+      "id": "e_10",
+      "sourceBlockId": "test_suite",
+      "sourcePortId": "test_suite_l2",
+      "targetBlockId": "server",
+      "targetPortId": "server_l1",
+      "label": "HTTP port 0",
+      "routing": "orthogonal",
+      "lineStyle": "dashed",
+      "strokeWidth": 2,
+      "startMarker": "none",
+      "endMarker": "arrow",
+      "bendOffset": -60
+    }
+  ]
+}

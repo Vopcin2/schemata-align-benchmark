@@ -44,11 +44,12 @@ function billedEquiv(input, cacheRead, output) {
   return Number((input * 1.0 + cacheRead * 0.1 + output * 4.0).toFixed(1));
 }
 
-function parseTranscript(conversationId) {
+function parseTranscript(conversationId, cutoffIso = null) {
   const file = path.join(BRAIN_ROOT, conversationId, '.system_generated', 'logs', 'transcript.jsonl');
   if (!fs.existsSync(file)) {
     throw new Error(`Transcript not found for conversation ${conversationId}: ${file}`);
   }
+  const cutoffMs = cutoffIso ? Date.parse(cutoffIso) : null;
   const lines = fs.readFileSync(file, 'utf8').split(/\r?\n/).filter(Boolean);
 
   let inputTokens = 0;
@@ -84,7 +85,10 @@ function parseTranscript(conversationId) {
     }
     if (obj.created_at) {
       const t = Date.parse(obj.created_at);
-      if (!Number.isNaN(t)) timestamps.push(t);
+      if (!Number.isNaN(t)) {
+        if (cutoffMs !== null && t > cutoffMs) continue;
+        timestamps.push(t);
+      }
     }
     if (obj.status === 'ERROR' || obj.status === 'FAILED') {
       errorSteps += 1;
@@ -254,7 +258,8 @@ function computeAmortization(phase1Tax, phase2Saving) {
 
 const manifest = JSON.parse(fs.readFileSync(MANIFEST_PATH, 'utf8'));
 const runs = manifest.runs || {};
-const report = { generatedAt: new Date().toISOString(), tiers: {} };
+const postFixRuns = manifest.postFixRuns || {};
+const report = { generatedAt: new Date().toISOString(), tiers: {}, postFix: {} };
 
 for (const tierName of ['small', 'medium', 'large']) {
   const c1Key = `${tierName}-control-p1`;
@@ -263,10 +268,10 @@ for (const tierName of ['small', 'medium', 'large']) {
   const s2Key = `${tierName}-schemata-p2`;
   if (!runs[c1Key] || !runs[c2Key] || !runs[s1Key] || !runs[s2Key]) continue;
 
-  const c1 = parseTranscript(runs[c1Key].conversationId);
-  const c2 = parseTranscript(runs[c2Key].conversationId);
-  const s1 = parseTranscript(runs[s1Key].conversationId);
-  const s2 = parseTranscript(runs[s2Key].conversationId);
+  const c1 = parseTranscript(runs[c1Key].conversationId, runs[c1Key].cutoffIso);
+  const c2 = parseTranscript(runs[c2Key].conversationId, runs[c2Key].cutoffIso);
+  const s1 = parseTranscript(runs[s1Key].conversationId, runs[s1Key].cutoffIso);
+  const s2 = parseTranscript(runs[s2Key].conversationId, runs[s2Key].cutoffIso);
   const cTotal = sumPhases(c1, c2);
   const sTotal = sumPhases(s1, s2);
 
@@ -332,6 +337,48 @@ for (const tierName of ['small', 'medium', 'large']) {
       },
     },
   };
+
+  const pfKey = `${tierName}-schemata-p1-fixed`;
+  if (postFixRuns[pfKey]) {
+    const sf1 = parseTranscript(postFixRuns[pfKey].conversationId);
+    const sfCombined = sumPhases(sf1, s2);
+    const pfRawTax = sf1.total_tokens - c1.total_tokens;
+    const pfCostTax = Number((sf1.billed_equiv_tokens - c1.billed_equiv_tokens).toFixed(1));
+    report.postFix[tierName] = {
+      dir: postFixRuns[pfKey].dir,
+      workspace: countWorkspace(postFixRuns[pfKey].dir),
+      phase1: sf1,
+      combinedWithCleanP2: sfCombined,
+      vsPreFixP1: {
+        total_tokens_diff: sf1.total_tokens - s1.total_tokens,
+        total_tokens_pct: pctDelta(sf1.total_tokens, s1.total_tokens),
+        billed_equiv_diff: Number((sf1.billed_equiv_tokens - s1.billed_equiv_tokens).toFixed(1)),
+        billed_equiv_pct: pctDelta(sf1.billed_equiv_tokens, s1.billed_equiv_tokens),
+        turns_diff: sf1.turns - s1.turns,
+        failed_commands_diff: sf1.failed_commands - s1.failed_commands,
+      },
+      vsControlP1: {
+        total_tokens_diff: pfRawTax,
+        total_tokens_pct: pctDelta(sf1.total_tokens, c1.total_tokens),
+        billed_equiv_diff: pfCostTax,
+        billed_equiv_pct: pctDelta(sf1.billed_equiv_tokens, c1.billed_equiv_tokens),
+        output_tokens_pct: pctDelta(sf1.output_tokens, c1.output_tokens),
+      },
+      vsControlCombined: {
+        total_tokens_diff: sfCombined.total_tokens - cTotal.total_tokens,
+        total_tokens_pct: pctDelta(sfCombined.total_tokens, cTotal.total_tokens),
+        billed_equiv_diff: Number((sfCombined.billed_equiv_tokens - cTotal.billed_equiv_tokens).toFixed(1)),
+        billed_equiv_pct: pctDelta(sfCombined.billed_equiv_tokens, cTotal.billed_equiv_tokens),
+        output_tokens_pct: pctDelta(sfCombined.output_tokens, cTotal.output_tokens),
+        turns_diff: sfCombined.turns - cTotal.turns,
+        duration_diff: Number((sfCombined.duration_sec - cTotal.duration_sec).toFixed(1)),
+      },
+      amortization: {
+        raw_tokens: computeAmortization(pfRawTax, p2RawSaving),
+        billed_equiv: computeAmortization(pfCostTax, p2CostSaving),
+      },
+    };
+  }
 }
 
 fs.mkdirSync(path.dirname(OUT_PATH), { recursive: true });

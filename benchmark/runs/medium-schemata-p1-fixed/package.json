@@ -1,0 +1,14 @@
+{
+  "name": "telemetry-store-v1",
+  "version": "1.0.0",
+  "type": "module",
+  "bin": {
+    "telemetry": "./bin/cli.mjs"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

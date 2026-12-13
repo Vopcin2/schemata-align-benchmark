@@ -1,0 +1,19 @@
+{
+  "name": "antigravity-telemetry-studio",
+  "version": "1.0.0",
+  "description": "Local Antigravity Token & Session Telemetry Studio (pure Node.js 22 ESM)",
+  "type": "module",
+  "bin": {
+    "telemetry-studio": "./bin/cli.mjs"
+  },
+  "scripts": {
+    "start": "node bin/cli.mjs serve",
+    "scan": "node bin/cli.mjs scan",
+    "summary": "node bin/cli.mjs summary",
+    "alerts": "node bin/cli.mjs alerts",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

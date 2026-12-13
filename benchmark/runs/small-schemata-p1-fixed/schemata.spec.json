@@ -1,0 +1,66 @@
+{
+  "name": "Antigravity Transcript Parser CLI",
+  "groups": [
+    { "id": "entry", "label": "CLI Entrypoint" },
+    { "id": "core", "label": "Parsing & Metrics Core" },
+    { "id": "output", "label": "Output & Verification" }
+  ],
+  "nodes": [
+    {
+      "id": "cli",
+      "kind": "terminal",
+      "label": "CLI Entrypoint",
+      "subtitle": "bin/cli.mjs",
+      "group": "entry",
+      "status": "done"
+    },
+    {
+      "id": "resolver",
+      "kind": "io",
+      "label": "Path Resolver",
+      "subtitle": "src/path-resolver.mjs",
+      "group": "core",
+      "status": "done"
+    },
+    {
+      "id": "parser",
+      "kind": "process",
+      "label": "JSONL Parser",
+      "subtitle": "src/parser.mjs",
+      "group": "core",
+      "status": "done"
+    },
+    {
+      "id": "aggregator",
+      "kind": "process",
+      "label": "Metrics Aggregator",
+      "subtitle": "src/aggregator.mjs",
+      "group": "core",
+      "status": "done"
+    },
+    {
+      "id": "formatter",
+      "kind": "io",
+      "label": "Output Formatter",
+      "subtitle": "src/formatter.mjs",
+      "group": "output",
+      "status": "done"
+    },
+    {
+      "id": "tests",
+      "kind": "service",
+      "label": "Unit & CLI Tests",
+      "subtitle": "test/cli.test.mjs",
+      "group": "output",
+      "status": "done"
+    }
+  ],
+  "edges": [
+    { "from": "cli", "to": "resolver", "label": "input path" },
+    { "from": "resolver", "to": "parser", "label": "file path & id" },
+    { "from": "parser", "to": "aggregator", "label": "records & skipped" },
+    { "from": "aggregator", "to": "formatter", "label": "metrics summary" },
+    { "from": "formatter", "to": "cli", "label": "json or table" },
+    { "from": "tests", "to": "cli", "label": "verifies contract" }
+  ]
+}

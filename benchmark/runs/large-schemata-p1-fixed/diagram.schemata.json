@@ -1,0 +1,706 @@
+{
+  "schemaVersion": 1,
+  "id": "antigravity_telemetry_studio_v1",
+  "name": "Antigravity Telemetry Studio v1",
+  "updatedAt": 1797201517493,
+  "settings": {
+    "gridSize": 20,
+    "snapToGrid": true,
+    "smartGuides": true,
+    "gridStyle": "dots",
+    "defaultRouting": "orthogonal",
+    "showCrossingHalos": true,
+    "soundEffects": false,
+    "theme": "dark"
+  },
+  "blocks": [
+    {
+      "id": "entry",
+      "kind": "group",
+      "x": 120,
+      "y": 40,
+      "width": 680,
+      "height": 140,
+      "label": "Entry & Config",
+      "accentColor": "#64748B",
+      "borderStyle": "dashed",
+      "ports": [],
+      "zIndex": 1
+    },
+    {
+      "id": "core",
+      "kind": "group",
+      "x": 120,
+      "y": 280,
+      "width": 1880,
+      "height": 180,
+      "label": "Telemetry Core",
+      "accentColor": "#64748B",
+      "borderStyle": "dashed",
+      "ports": [],
+      "zIndex": 2
+    },
+    {
+      "id": "http",
+      "kind": "group",
+      "x": 120,
+      "y": 560,
+      "width": 700,
+      "height": 140,
+      "label": "HTTP & Live Stream",
+      "accentColor": "#64748B",
+      "borderStyle": "dashed",
+      "ports": [],
+      "zIndex": 3
+    },
+    {
+      "id": "ui",
+      "kind": "group",
+      "x": 120,
+      "y": 800,
+      "width": 1120,
+      "height": 140,
+      "label": "Studio Dashboard UI",
+      "accentColor": "#64748B",
+      "borderStyle": "dashed",
+      "ports": [],
+      "zIndex": 4
+    },
+    {
+      "id": "cli",
+      "kind": "terminal",
+      "x": 140,
+      "y": 80,
+      "width": 200,
+      "height": 80,
+      "label": "CLI Entrypoint",
+      "subtitle": "[DONE] bin/cli.mjs",
+      "accentColor": "#059669",
+      "borderStyle": "solid",
+      "ports": [
+        {
+          "id": "cli_r1",
+          "side": "right",
+          "offset": 0.5,
+          "kind": "out"
+        },
+        {
+          "id": "cli_b1",
+          "side": "bottom",
+          "offset": 0.33,
+          "kind": "out"
+        },
+        {
+          "id": "cli_b2",
+          "side": "bottom",
+          "offset": 0.67,
+          "kind": "out"
+        },
+        {
+          "id": "cli_l_def",
+          "side": "left",
+          "offset": 0.5,
+          "kind": "in"
+        }
+      ],
+      "zIndex": 10
+    },
+    {
+      "id": "config",
+      "kind": "io",
+      "x": 580,
+      "y": 80,
+      "width": 200,
+      "height": 80,
+      "label": "Runtime Config",
+      "subtitle": "[DONE] src/config.mjs",
+      "accentColor": "#059669",
+      "borderStyle": "solid",
+      "ports": [
+        {
+          "id": "config_l1",
+          "side": "left",
+          "offset": 0.5,
+          "kind": "in"
+        },
+        {
+          "id": "config_r_def",
+          "side": "right",
+          "offset": 0.5,
+          "kind": "out"
+        }
+      ],
+      "zIndex": 11
+    },
+    {
+      "id": "store",
+      "kind": "database",
+      "x": 140,
+      "y": 340,
+      "width": 240,
+      "height": 80,
+      "label": "Incremental Index Store",
+      "subtitle": "[DONE] src/store.mjs",
+      "accentColor": "#059669",
+      "borderStyle": "solid",
+      "ports": [
+        {
+          "id": "store_t1",
+          "side": "top",
+          "offset": 0.5,
+          "kind": "in"
+        },
+        {
+          "id": "store_r1",
+          "side": "right",
+          "offset": 0.25,
+          "kind": "out"
+        },
+        {
+          "id": "store_r2",
+          "side": "right",
+          "offset": 0.5,
+          "kind": "out"
+        },
+        {
+          "id": "store_r3",
+          "side": "right",
+          "offset": 0.75,
+          "kind": "out"
+        },
+        {
+          "id": "store_b1",
+          "side": "bottom",
+          "offset": 0.5,
+          "kind": "in"
+        },
+        {
+          "id": "store_l_def",
+          "side": "left",
+          "offset": 0.5,
+          "kind": "in"
+        }
+      ],
+      "zIndex": 12
+    },
+    {
+      "id": "parser",
+      "kind": "process",
+      "x": 600,
+      "y": 340,
+      "width": 200,
+      "height": 80,
+      "label": "Transcript Parser",
+      "subtitle": "[DONE] src/parser.mjs",
+      "accentColor": "#059669",
+      "borderStyle": "solid",
+      "ports": [
+        {
+          "id": "parser_l1",
+          "side": "left",
+          "offset": 0.5,
+          "kind": "in"
+        },
+        {
+          "id": "parser_r1",
+          "side": "right",
+          "offset": 0.5,
+          "kind": "out"
+        }
+      ],
+      "zIndex": 13
+    },
+    {
+      "id": "pricing",
+      "kind": "process",
+      "x": 1000,
+      "y": 340,
+      "width": 200,
+      "height": 80,
+      "label": "Model Pricing",
+      "subtitle": "[DONE] src/pricing.mjs",
+      "accentColor": "#059669",
+      "borderStyle": "solid",
+      "ports": [
+        {
+          "id": "pricing_l1",
+          "side": "left",
+          "offset": 0.5,
+          "kind": "in"
+        },
+        {
+          "id": "pricing_r_def",
+          "side": "right",
+          "offset": 0.5,
+          "kind": "out"
+        }
+      ],
+      "zIndex": 14
+    },
+    {
+      "id": "analytics",
+      "kind": "process",
+      "x": 1340,
+      "y": 340,
+      "width": 200,
+      "height": 80,
+      "label": "Analytics & Export",
+      "subtitle": "[DONE] src/analytics.mjs",
+      "accentColor": "#059669",
+      "borderStyle": "solid",
+      "ports": [
+        {
+          "id": "analytics_l1",
+          "side": "left",
+          "offset": 0.5,
+          "kind": "in"
+        },
+        {
+          "id": "analytics_r1",
+          "side": "right",
+          "offset": 0.5,
+          "kind": "out"
+        },
+        {
+          "id": "analytics_b1",
+          "side": "bottom",
+          "offset": 0.5,
+          "kind": "in"
+        }
+      ],
+      "zIndex": 15
+    },
+    {
+      "id": "alerts",
+      "kind": "decision",
+      "x": 1740,
+      "y": 320,
+      "width": 240,
+      "height": 120,
+      "label": "Budgets & Alerts",
+      "subtitle": "[DONE] src/alerts.mjs",
+      "accentColor": "#059669",
+      "borderStyle": "solid",
+      "ports": [
+        {
+          "id": "alerts_l1",
+          "side": "left",
+          "offset": 0.33,
+          "kind": "in"
+        },
+        {
+          "id": "alerts_l2",
+          "side": "left",
+          "offset": 0.67,
+          "kind": "in"
+        },
+        {
+          "id": "alerts_b1",
+          "side": "bottom",
+          "offset": 0.5,
+          "kind": "in"
+        },
+        {
+          "id": "alerts_r_def",
+          "side": "right",
+          "offset": 0.5,
+          "kind": "out"
+        }
+      ],
+      "zIndex": 16
+    },
+    {
+      "id": "server",
+      "kind": "service",
+      "x": 140,
+      "y": 600,
+      "width": 260,
+      "height": 80,
+      "label": "HTTP API & Static Server",
+      "subtitle": "[DONE] src/server.mjs",
+      "accentColor": "#059669",
+      "borderStyle": "solid",
+      "ports": [
+        {
+          "id": "server_t1",
+          "side": "top",
+          "offset": 0.2,
+          "kind": "in"
+        },
+        {
+          "id": "server_t2",
+          "side": "top",
+          "offset": 0.4,
+          "kind": "out"
+        },
+        {
+          "id": "server_t3",
+          "side": "top",
+          "offset": 0.6,
+          "kind": "out"
+        },
+        {
+          "id": "server_t4",
+          "side": "top",
+          "offset": 0.8,
+          "kind": "out"
+        },
+        {
+          "id": "server_r1",
+          "side": "right",
+          "offset": 0.5,
+          "kind": "out"
+        },
+        {
+          "id": "server_b1",
+          "side": "bottom",
+          "offset": 0.33,
+          "kind": "out"
+        },
+        {
+          "id": "server_b2",
+          "side": "bottom",
+          "offset": 0.67,
+          "kind": "in"
+        },
+        {
+          "id": "server_l_def",
+          "side": "left",
+          "offset": 0.5,
+          "kind": "in"
+        }
+      ],
+      "zIndex": 17
+    },
+    {
+      "id": "sse",
+      "kind": "service",
+      "x": 600,
+      "y": 600,
+      "width": 200,
+      "height": 80,
+      "label": "SSE Broadcast Hub",
+      "subtitle": "[DONE] src/sse.mjs",
+      "accentColor": "#059669",
+      "borderStyle": "solid",
+      "ports": [
+        {
+          "id": "sse_l1",
+          "side": "left",
+          "offset": 0.5,
+          "kind": "in"
+        },
+        {
+          "id": "sse_r_def",
+          "side": "right",
+          "offset": 0.5,
+          "kind": "out"
+        }
+      ],
+      "zIndex": 18
+    },
+    {
+      "id": "ui_html",
+      "kind": "io",
+      "x": 140,
+      "y": 840,
+      "width": 280,
+      "height": 80,
+      "label": "Dashboard HTML & CSS",
+      "subtitle": "[DONE] public/index.html, public/styles.css",
+      "accentColor": "#059669",
+      "borderStyle": "solid",
+      "ports": [
+        {
+          "id": "ui_html_t1",
+          "side": "top",
+          "offset": 0.5,
+          "kind": "in"
+        },
+        {
+          "id": "ui_html_r1",
+          "side": "right",
+          "offset": 0.5,
+          "kind": "out"
+        },
+        {
+          "id": "ui_html_l_def",
+          "side": "left",
+          "offset": 0.5,
+          "kind": "in"
+        }
+      ],
+      "zIndex": 19
+    },
+    {
+      "id": "ui_app",
+      "kind": "process",
+      "x": 600,
+      "y": 840,
+      "width": 220,
+      "height": 80,
+      "label": "Dashboard Controller",
+      "subtitle": "[DONE] public/js/app.js",
+      "accentColor": "#059669",
+      "borderStyle": "solid",
+      "ports": [
+        {
+          "id": "ui_app_l1",
+          "side": "left",
+          "offset": 0.5,
+          "kind": "in"
+        },
+        {
+          "id": "ui_app_r1",
+          "side": "right",
+          "offset": 0.5,
+          "kind": "out"
+        },
+        {
+          "id": "ui_app_t1",
+          "side": "top",
+          "offset": 0.5,
+          "kind": "out"
+        }
+      ],
+      "zIndex": 20
+    },
+    {
+      "id": "ui_charts",
+      "kind": "process",
+      "x": 1020,
+      "y": 840,
+      "width": 200,
+      "height": 80,
+      "label": "SVG Charts Module",
+      "subtitle": "[DONE] public/js/charts.js",
+      "accentColor": "#059669",
+      "borderStyle": "solid",
+      "ports": [
+        {
+          "id": "ui_charts_l1",
+          "side": "left",
+          "offset": 0.5,
+          "kind": "in"
+        },
+        {
+          "id": "ui_charts_r_def",
+          "side": "right",
+          "offset": 0.5,
+          "kind": "out"
+        }
+      ],
+      "zIndex": 21
+    }
+  ],
+  "edges": [
+    {
+      "id": "e_1",
+      "sourceBlockId": "cli",
+      "sourcePortId": "cli_r1",
+      "targetBlockId": "config",
+      "targetPortId": "config_l1",
+      "label": "Parse args & defaults",
+      "routing": "orthogonal",
+      "lineStyle": "solid",
+      "strokeWidth": 2,
+      "startMarker": "none",
+      "endMarker": "arrow"
+    },
+    {
+      "id": "e_2",
+      "sourceBlockId": "cli",
+      "sourcePortId": "cli_b1",
+      "targetBlockId": "store",
+      "targetPortId": "store_t1",
+      "label": "scan / summary / alerts",
+      "routing": "orthogonal",
+      "lineStyle": "solid",
+      "strokeWidth": 2,
+      "startMarker": "none",
+      "endMarker": "arrow"
+    },
+    {
+      "id": "e_3",
+      "sourceBlockId": "cli",
+      "sourcePortId": "cli_b2",
+      "targetBlockId": "server",
+      "targetPortId": "server_t1",
+      "label": "serve --port",
+      "routing": "orthogonal",
+      "lineStyle": "solid",
+      "strokeWidth": 2,
+      "startMarker": "none",
+      "endMarker": "arrow"
+    },
+    {
+      "id": "e_4",
+      "sourceBlockId": "store",
+      "sourcePortId": "store_r1",
+      "targetBlockId": "parser",
+      "targetPortId": "parser_l1",
+      "label": "Parse changed JSONL",
+      "routing": "orthogonal",
+      "lineStyle": "solid",
+      "strokeWidth": 2,
+      "startMarker": "none",
+      "endMarker": "arrow"
+    },
+    {
+      "id": "e_5",
+      "sourceBlockId": "parser",
+      "sourcePortId": "parser_r1",
+      "targetBlockId": "pricing",
+      "targetPortId": "pricing_l1",
+      "label": "Estimate step USD",
+      "routing": "orthogonal",
+      "lineStyle": "solid",
+      "strokeWidth": 2,
+      "startMarker": "none",
+      "endMarker": "arrow"
+    },
+    {
+      "id": "e_6",
+      "sourceBlockId": "store",
+      "sourcePortId": "store_r2",
+      "targetBlockId": "analytics",
+      "targetPortId": "analytics_l1",
+      "label": "Indexed sessions",
+      "routing": "orthogonal",
+      "lineStyle": "solid",
+      "strokeWidth": 2,
+      "startMarker": "none",
+      "endMarker": "arrow"
+    },
+    {
+      "id": "e_7",
+      "sourceBlockId": "analytics",
+      "sourcePortId": "analytics_r1",
+      "targetBlockId": "alerts",
+      "targetPortId": "alerts_l1",
+      "label": "Rollups & totals",
+      "routing": "orthogonal",
+      "lineStyle": "solid",
+      "strokeWidth": 2,
+      "startMarker": "none",
+      "endMarker": "arrow"
+    },
+    {
+      "id": "e_8",
+      "sourceBlockId": "store",
+      "sourcePortId": "store_r3",
+      "targetBlockId": "alerts",
+      "targetPortId": "alerts_l2",
+      "label": "Persisted budgets",
+      "routing": "orthogonal",
+      "lineStyle": "solid",
+      "strokeWidth": 2,
+      "startMarker": "none",
+      "endMarker": "arrow"
+    },
+    {
+      "id": "e_9",
+      "sourceBlockId": "server",
+      "sourcePortId": "server_t2",
+      "targetBlockId": "store",
+      "targetPortId": "store_b1",
+      "label": "Reindex & budgets API",
+      "routing": "orthogonal",
+      "lineStyle": "dashed",
+      "strokeWidth": 2,
+      "startMarker": "none",
+      "endMarker": "arrow"
+    },
+    {
+      "id": "e_10",
+      "sourceBlockId": "server",
+      "sourcePortId": "server_t3",
+      "targetBlockId": "analytics",
+      "targetPortId": "analytics_b1",
+      "label": "Sessions, analytics, export",
+      "routing": "orthogonal",
+      "lineStyle": "dashed",
+      "strokeWidth": 2,
+      "startMarker": "none",
+      "endMarker": "arrow"
+    },
+    {
+      "id": "e_11",
+      "sourceBlockId": "server",
+      "sourcePortId": "server_t4",
+      "targetBlockId": "alerts",
+      "targetPortId": "alerts_b1",
+      "label": "Evaluate alerts API",
+      "routing": "orthogonal",
+      "lineStyle": "dashed",
+      "strokeWidth": 2,
+      "startMarker": "none",
+      "endMarker": "arrow"
+    },
+    {
+      "id": "e_12",
+      "sourceBlockId": "server",
+      "sourcePortId": "server_r1",
+      "targetBlockId": "sse",
+      "targetPortId": "sse_l1",
+      "label": "Broadcast reindex",
+      "routing": "orthogonal",
+      "lineStyle": "solid",
+      "strokeWidth": 2,
+      "startMarker": "none",
+      "endMarker": "arrow"
+    },
+    {
+      "id": "e_13",
+      "sourceBlockId": "server",
+      "sourcePortId": "server_b1",
+      "targetBlockId": "ui_html",
+      "targetPortId": "ui_html_t1",
+      "label": "Serve static UI",
+      "routing": "orthogonal",
+      "lineStyle": "solid",
+      "strokeWidth": 2,
+      "startMarker": "none",
+      "endMarker": "arrow"
+    },
+    {
+      "id": "e_14",
+      "sourceBlockId": "ui_html",
+      "sourcePortId": "ui_html_r1",
+      "targetBlockId": "ui_app",
+      "targetPortId": "ui_app_l1",
+      "label": "Load ESM app",
+      "routing": "orthogonal",
+      "lineStyle": "solid",
+      "strokeWidth": 2,
+      "startMarker": "none",
+      "endMarker": "arrow"
+    },
+    {
+      "id": "e_15",
+      "sourceBlockId": "ui_app",
+      "sourcePortId": "ui_app_r1",
+      "targetBlockId": "ui_charts",
+      "targetPortId": "ui_charts_l1",
+      "label": "Render SVG charts",
+      "routing": "orthogonal",
+      "lineStyle": "solid",
+      "strokeWidth": 2,
+      "startMarker": "none",
+      "endMarker": "arrow"
+    },
+    {
+      "id": "e_16",
+      "sourceBlockId": "ui_app",
+      "sourcePortId": "ui_app_t1",
+      "targetBlockId": "server",
+      "targetPortId": "server_b2",
+      "label": "REST fetch & SSE",
+      "routing": "orthogonal",
+      "lineStyle": "dashed",
+      "strokeWidth": 2,
+      "startMarker": "none",
+      "endMarker": "arrow"
+    }
+  ]
+}

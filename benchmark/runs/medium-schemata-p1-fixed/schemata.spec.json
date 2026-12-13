@@ -1,0 +1,88 @@
+{
+  "name": "Telemetry Store & REST API (v1)",
+  "groups": [
+    { "id": "entry", "label": "CLI Entry" },
+    { "id": "core", "label": "Core Engine" },
+    { "id": "api", "label": "HTTP Service" },
+    { "id": "data", "label": "Storage" },
+    { "id": "tests", "label": "Test Suite" }
+  ],
+  "nodes": [
+    {
+      "id": "fixtures",
+      "kind": "io",
+      "label": "Brain Transcripts",
+      "subtitle": "transcript.jsonl",
+      "group": "data",
+      "status": "done"
+    },
+    {
+      "id": "index_file",
+      "kind": "database",
+      "label": "JSON Index Store",
+      "subtitle": "telemetry-index.json",
+      "group": "data",
+      "status": "done"
+    },
+    {
+      "id": "cli",
+      "kind": "terminal",
+      "label": "CLI Entrypoint",
+      "subtitle": "bin/cli.mjs",
+      "group": "entry",
+      "status": "done"
+    },
+    {
+      "id": "parser",
+      "kind": "process",
+      "label": "JSONL Parser",
+      "subtitle": "src/parser.mjs",
+      "group": "core",
+      "status": "done"
+    },
+    {
+      "id": "store",
+      "kind": "service",
+      "label": "Incremental Indexer",
+      "subtitle": "src/store.mjs",
+      "group": "core",
+      "status": "done"
+    },
+    {
+      "id": "analytics",
+      "kind": "process",
+      "label": "Summary & Alerts",
+      "subtitle": "src/analytics.mjs",
+      "group": "core",
+      "status": "done"
+    },
+    {
+      "id": "server",
+      "kind": "service",
+      "label": "HTTP REST Server",
+      "subtitle": "src/server.mjs",
+      "group": "api",
+      "status": "done"
+    },
+    {
+      "id": "test_suite",
+      "kind": "decision",
+      "label": "Unit & HTTP Tests",
+      "subtitle": "test/*.test.mjs",
+      "group": "tests",
+      "status": "done"
+    }
+  ],
+  "edges": [
+    { "from": "cli", "to": "store", "label": "scan / load" },
+    { "from": "cli", "to": "analytics", "label": "summary / alerts" },
+    { "from": "cli", "to": "server", "label": "serve" },
+    { "from": "store", "to": "fixtures", "label": "stat mtimeMs" },
+    { "from": "store", "to": "parser", "label": "parse changed" },
+    { "from": "store", "to": "index_file", "label": "read / write" },
+    { "from": "server", "to": "store", "label": "query / reindex" },
+    { "from": "server", "to": "analytics", "label": "summary / alerts" },
+    { "from": "test_suite", "to": "store", "label": "verify mtimeMs" },
+    { "from": "test_suite", "to": "server", "label": "HTTP port 0" }
+  ]
+}

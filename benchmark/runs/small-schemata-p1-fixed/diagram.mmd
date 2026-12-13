@@ -1,0 +1,19 @@
+flowchart LR
+  subgraph entry["CLI Entrypoint"]
+    cli(["CLI Entrypoint — [DONE] bin/cli.mjs"])
+  end
+  subgraph core["Parsing & Metrics Core"]
+    resolver["Path Resolver — [DONE] src/path-resolver.mjs"]
+    parser["JSONL Parser — [DONE] src/parser.mjs"]
+    aggregator["Metrics Aggregator — [DONE] src/aggregator.mjs"]
+  end
+  subgraph output["Output & Verification"]
+    formatter["Output Formatter — [DONE] src/formatter.mjs"]
+    tests["Unit & CLI Tests — [DONE] test/cli.test.mjs"]
+  end
+  cli -->|"input path"| resolver
+  resolver -->|"file path & id"| parser
+  parser -->|"records & skipped"| aggregator
+  aggregator -->|"metrics summary"| formatter
+  formatter -.->|"json or table"| cli
+  tests -.->|"verifies contract"| cli

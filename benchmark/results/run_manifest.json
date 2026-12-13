@@ -14,7 +14,8 @@
     "small-schemata-p1": {
       "conversationId": "ea3af602-ee2c-4d06-9aea-61c63b9c4817",
       "dir": "F:/schemata-align-benchmark/benchmark/runs/small-schemata",
-      "status": "done"
+      "status": "done",
+      "cutoffIso": "2026-12-13T20:22:20Z"
     },
     "small-schemata-p2": {
       "conversationId": "c20f0e89-3fc8-42df-ad30-ad5f0d3b7ec4",
@@ -34,7 +35,8 @@
     "medium-schemata-p1": {
       "conversationId": "6ec01bc2-e7d7-4a11-ba84-29120eb64b9f",
       "dir": "F:/schemata-align-benchmark/benchmark/runs/medium-schemata",
-      "status": "done"
+      "status": "done",
+      "cutoffIso": "2026-12-13T20:22:20Z"
     },
     "medium-schemata-p2": {
       "conversationId": "3dc3d9c9-da96-4c8b-add4-b39580fafca7",
@@ -54,11 +56,29 @@
     "large-schemata-p1": {
       "conversationId": "a44fb048-4238-4b57-b2f4-8cc0e5de6f24",
       "dir": "F:/schemata-align-benchmark/benchmark/runs/large-schemata",
-      "status": "done"
+      "status": "done",
+      "cutoffIso": "2026-12-13T20:22:20Z"
     },
     "large-schemata-p2": {
       "conversationId": "b1693eb0-67ec-42a9-9d6c-be07fc57152e",
       "dir": "F:/schemata-align-benchmark/benchmark/runs/large-schemata",
+      "status": "done"
+    }
+  },
+  "postFixRuns": {
+    "small-schemata-p1-fixed": {
+      "conversationId": "1aeb723c-e5f6-4b33-85c5-18df0a61b86d",
+      "dir": "F:/schemata-align-benchmark/benchmark/runs/small-schemata-p1-fixed",
+      "status": "done"
+    },
+    "medium-schemata-p1-fixed": {
+      "conversationId": "e967f30b-41cd-43d8-9de2-7a088f4b2d10",
+      "dir": "F:/schemata-align-benchmark/benchmark/runs/medium-schemata-p1-fixed",
+      "status": "done"
+    },
+    "large-schemata-p1-fixed": {
+      "conversationId": "f2f73896-b688-4a6e-88ef-db72d60e165d",
+      "dir": "F:/schemata-align-benchmark/benchmark/runs/large-schemata-p1-fixed",
       "status": "done"
     }
   }

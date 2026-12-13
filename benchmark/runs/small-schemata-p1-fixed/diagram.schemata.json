@@ -1,0 +1,331 @@
+{
+  "schemaVersion": 1,
+  "id": "antigravity_transcript_parser_cli",
+  "name": "Antigravity Transcript Parser CLI",
+  "updatedAt": 1797201327527,
+  "settings": {
+    "gridSize": 20,
+    "snapToGrid": true,
+    "smartGuides": true,
+    "gridStyle": "dots",
+    "defaultRouting": "orthogonal",
+    "showCrossingHalos": true,
+    "soundEffects": false,
+    "theme": "dark"
+  },
+  "blocks": [
+    {
+      "id": "entry",
+      "kind": "group",
+      "x": 120,
+      "y": 40,
+      "width": 240,
+      "height": 140,
+      "label": "CLI Entrypoint",
+      "accentColor": "#64748B",
+      "borderStyle": "dashed",
+      "ports": [],
+      "zIndex": 1
+    },
+    {
+      "id": "core",
+      "kind": "group",
+      "x": 120,
+      "y": 280,
+      "width": 1020,
+      "height": 140,
+      "label": "Parsing & Metrics Core",
+      "accentColor": "#64748B",
+      "borderStyle": "dashed",
+      "ports": [],
+      "zIndex": 2
+    },
+    {
+      "id": "output",
+      "kind": "group",
+      "x": 120,
+      "y": 520,
+      "width": 580,
+      "height": 140,
+      "label": "Output & Verification",
+      "accentColor": "#64748B",
+      "borderStyle": "dashed",
+      "ports": [],
+      "zIndex": 3
+    },
+    {
+      "id": "cli",
+      "kind": "terminal",
+      "x": 140,
+      "y": 80,
+      "width": 200,
+      "height": 80,
+      "label": "CLI Entrypoint",
+      "subtitle": "[DONE] bin/cli.mjs",
+      "accentColor": "#059669",
+      "borderStyle": "solid",
+      "ports": [
+        {
+          "id": "cli_b1",
+          "side": "bottom",
+          "offset": 0.5,
+          "kind": "out"
+        },
+        {
+          "id": "cli_l1",
+          "side": "left",
+          "offset": 0.33,
+          "kind": "in"
+        },
+        {
+          "id": "cli_l2",
+          "side": "left",
+          "offset": 0.67,
+          "kind": "in"
+        },
+        {
+          "id": "cli_r_def",
+          "side": "right",
+          "offset": 0.5,
+          "kind": "out"
+        }
+      ],
+      "zIndex": 10
+    },
+    {
+      "id": "resolver",
+      "kind": "io",
+      "x": 140,
+      "y": 320,
+      "width": 200,
+      "height": 80,
+      "label": "Path Resolver",
+      "subtitle": "[DONE] src/path-resolver.mjs",
+      "accentColor": "#059669",
+      "borderStyle": "solid",
+      "ports": [
+        {
+          "id": "resolver_t1",
+          "side": "top",
+          "offset": 0.5,
+          "kind": "in"
+        },
+        {
+          "id": "resolver_r1",
+          "side": "right",
+          "offset": 0.5,
+          "kind": "out"
+        },
+        {
+          "id": "resolver_l_def",
+          "side": "left",
+          "offset": 0.5,
+          "kind": "in"
+        }
+      ],
+      "zIndex": 11
+    },
+    {
+      "id": "parser",
+      "kind": "process",
+      "x": 520,
+      "y": 320,
+      "width": 200,
+      "height": 80,
+      "label": "JSONL Parser",
+      "subtitle": "[DONE] src/parser.mjs",
+      "accentColor": "#059669",
+      "borderStyle": "solid",
+      "ports": [
+        {
+          "id": "parser_l1",
+          "side": "left",
+          "offset": 0.5,
+          "kind": "in"
+        },
+        {
+          "id": "parser_r1",
+          "side": "right",
+          "offset": 0.5,
+          "kind": "out"
+        }
+      ],
+      "zIndex": 12
+    },
+    {
+      "id": "aggregator",
+      "kind": "process",
+      "x": 920,
+      "y": 320,
+      "width": 200,
+      "height": 80,
+      "label": "Metrics Aggregator",
+      "subtitle": "[DONE] src/aggregator.mjs",
+      "accentColor": "#059669",
+      "borderStyle": "solid",
+      "ports": [
+        {
+          "id": "aggregator_l1",
+          "side": "left",
+          "offset": 0.5,
+          "kind": "in"
+        },
+        {
+          "id": "aggregator_b1",
+          "side": "bottom",
+          "offset": 0.5,
+          "kind": "out"
+        },
+        {
+          "id": "aggregator_r_def",
+          "side": "right",
+          "offset": 0.5,
+          "kind": "out"
+        }
+      ],
+      "zIndex": 13
+    },
+    {
+      "id": "formatter",
+      "kind": "io",
+      "x": 140,
+      "y": 560,
+      "width": 200,
+      "height": 80,
+      "label": "Output Formatter",
+      "subtitle": "[DONE] src/formatter.mjs",
+      "accentColor": "#059669",
+      "borderStyle": "solid",
+      "ports": [
+        {
+          "id": "formatter_t1",
+          "side": "top",
+          "offset": 0.5,
+          "kind": "in"
+        },
+        {
+          "id": "formatter_l1",
+          "side": "left",
+          "offset": 0.5,
+          "kind": "out"
+        },
+        {
+          "id": "formatter_r_def",
+          "side": "right",
+          "offset": 0.5,
+          "kind": "out"
+        }
+      ],
+      "zIndex": 14
+    },
+    {
+      "id": "tests",
+      "kind": "service",
+      "x": 480,
+      "y": 560,
+      "width": 200,
+      "height": 80,
+      "label": "Unit & CLI Tests",
+      "subtitle": "[DONE] test/cli.test.mjs",
+      "accentColor": "#059669",
+      "borderStyle": "solid",
+      "ports": [
+        {
+          "id": "tests_l1",
+          "side": "left",
+          "offset": 0.5,
+          "kind": "out"
+        },
+        {
+          "id": "tests_r_def",
+          "side": "right",
+          "offset": 0.5,
+          "kind": "out"
+        }
+      ],
+      "zIndex": 15
+    }
+  ],
+  "edges": [
+    {
+      "id": "e_1",
+      "sourceBlockId": "cli",
+      "sourcePortId": "cli_b1",
+      "targetBlockId": "resolver",
+      "targetPortId": "resolver_t1",
+      "label": "input path",
+      "routing": "orthogonal",
+      "lineStyle": "solid",
+      "strokeWidth": 2,
+      "startMarker": "none",
+      "endMarker": "arrow"
+    },
+    {
+      "id": "e_2",
+      "sourceBlockId": "resolver",
+      "sourcePortId": "resolver_r1",
+      "targetBlockId": "parser",
+      "targetPortId": "parser_l1",
+      "label": "file path & id",
+      "routing": "orthogonal",
+      "lineStyle": "solid",
+      "strokeWidth": 2,
+      "startMarker": "none",
+      "endMarker": "arrow"
+    },
+    {
+      "id": "e_3",
+      "sourceBlockId": "parser",
+      "sourcePortId": "parser_r1",
+      "targetBlockId": "aggregator",
+      "targetPortId": "aggregator_l1",
+      "label": "records & skipped",
+      "routing": "orthogonal",
+      "lineStyle": "solid",
+      "strokeWidth": 2,
+      "startMarker": "none",
+      "endMarker": "arrow"
+    },
+    {
+      "id": "e_4",
+      "sourceBlockId": "aggregator",
+      "sourcePortId": "aggregator_b1",
+      "targetBlockId": "formatter",
+      "targetPortId": "formatter_t1",
+      "label": "metrics summary",
+      "routing": "orthogonal",
+      "lineStyle": "solid",
+      "strokeWidth": 2,
+      "startMarker": "none",
+      "endMarker": "arrow"
+    },
+    {
+      "id": "e_5",
+      "sourceBlockId": "formatter",
+      "sourcePortId": "formatter_l1",
+      "targetBlockId": "cli",
+      "targetPortId": "cli_l1",
+      "label": "json or table",
+      "routing": "orthogonal",
+      "lineStyle": "dashed",
+      "strokeWidth": 2,
+      "startMarker": "none",
+      "endMarker": "arrow",
+      "bendOffset": -60
+    },
+    {
+      "id": "e_6",
+      "sourceBlockId": "tests",
+      "sourcePortId": "tests_l1",
+      "targetBlockId": "cli",
+      "targetPortId": "cli_l2",
+      "label": "verifies contract",
+      "routing": "orthogonal",
+      "lineStyle": "dashed",
+      "strokeWidth": 2,
+      "startMarker": "none",
+      "endMarker": "arrow",
+      "bendOffset": -60
+    }
+  ]
+}

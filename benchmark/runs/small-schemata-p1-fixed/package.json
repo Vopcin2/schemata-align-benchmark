@@ -1,0 +1,15 @@
+{
+  "name": "antigravity-transcript-parser-cli",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Zero-dependency Node.js 22 CLI for parsing Antigravity JSONL transcripts",
+  "bin": {
+    "transcript-parser": "./bin/cli.mjs"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

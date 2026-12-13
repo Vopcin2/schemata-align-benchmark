@@ -1,0 +1,29 @@
+flowchart LR
+  subgraph entry["CLI Entry"]
+    cli(["CLI Entrypoint — [DONE] bin/cli.mjs"])
+  end
+  subgraph core["Core Engine"]
+    store["Incremental Indexer — [DONE] src/store.mjs"]
+    parser["JSONL Parser — [DONE] src/parser.mjs"]
+    analytics["Summary & Alerts — [DONE] src/analytics.mjs"]
+  end
+  subgraph api["HTTP Service"]
+    server["HTTP REST Server — [DONE] src/server.mjs"]
+  end
+  subgraph data["Storage"]
+    fixtures["Brain Transcripts — [DONE] transcript.jsonl"]
+    index_file[("JSON Index Store — [DONE] telemetry-index.json")]
+  end
+  subgraph tests["Test Suite"]
+    test_suite{"Unit & HTTP Tests — [DONE] test/*.test.mjs"}
+  end
+  cli -->|"scan / load"| store
+  cli -->|"summary / alerts"| analytics
+  cli -->|"serve"| server
+  store -->|"stat mtimeMs"| fixtures
+  store -->|"parse changed"| parser
+  store -->|"read / write"| index_file
+  server -.->|"query / reindex"| store
+  server -.->|"summary / alerts"| analytics
+  test_suite -.->|"verify mtimeMs"| store
+  test_suite -.->|"HTTP port 0"| server

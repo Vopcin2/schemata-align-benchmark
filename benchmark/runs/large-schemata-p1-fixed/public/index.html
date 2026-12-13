@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Antigravity Token &amp; Session Telemetry Studio</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">AG</div>
+      <div>
+        <h1>Antigravity Telemetry Studio</h1>
+        <p class="subtitle">Local Token, Cache &amp; Session Cost Workbench</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <span id="sse-badge" class="status-pill status-connecting">
+        <span class="dot"></span>
+        <span id="sse-label">Connecting SSE…</span>
+      </span>
+      <button id="btn-reindex" class="btn btn-primary" type="button">Reindex</button>
+      <a class="btn btn-secondary" href="/api/export?format=csv" download="telemetry-sessions.csv">Export CSV</a>
+      <a class="btn btn-secondary" href="/api/export?format=json" download="telemetry-export.json">Export JSON</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- KPI Summary Cards -->
+    <section class="kpi-grid" aria-label="Key Performance Indicators">
+      <article class="card kpi-card">
+        <span class="kpi-label">Total Sessions</span>
+        <strong id="kpi-sessions" class="kpi-value">—</strong>
+        <span id="kpi-sessions-sub" class="kpi-sub">Loading…</span>
+      </article>
+      <article class="card kpi-card">
+        <span class="kpi-label">Total Tokens</span>
+        <strong id="kpi-tokens" class="kpi-value">—</strong>
+        <span id="kpi-tokens-sub" class="kpi-sub">Input / Cache / Output</span>
+      </article>
+      <article class="card kpi-card">
+        <span class="kpi-label">Cache Hit Rate</span>
+        <strong id="kpi-cache" class="kpi-value accent-emerald">—</strong>
+        <span id="kpi-cache-sub" class="kpi-sub">Prompt cache reuse</span>
+      </article>
+      <article class="card kpi-card">
+        <span class="kpi-label">Estimated Cost</span>
+        <strong id="kpi-cost" class="kpi-value accent-cyan">—</strong>
+        <span id="kpi-cost-sub" class="kpi-sub">USD across models</span>
+      </article>
+      <article class="card kpi-card">
+        <span class="kpi-label">Active Alerts</span>
+        <strong id="kpi-alerts" class="kpi-value">—</strong>
+        <span id="kpi-alerts-sub" class="kpi-sub">Budget guardrail status</span>
+      </article>
+    </section>
+
+    <!-- SVG Charts Row -->
+    <section class="charts-grid" aria-label="Token and Cache Analytics">
+      <article class="card chart-card">
+        <div class="card-header">
+          <h2>Daily Token Volume</h2>
+          <div class="legend">
+            <span><i class="swatch sw-cache"></i>Cache Read</span>
+            <span><i class="swatch sw-input"></i>Uncached Input</span>
+            <span><i class="swatch sw-output"></i>Output</span>
+          </div>
+        </div>
+        <div id="chart-daily" class="chart-host"></div>
+      </article>
+
+      <article class="card chart-card">
+        <div class="card-header">
+          <h2>Usage by Model</h2>
+          <span class="muted">Tokens &amp; Estimated USD</span>
+        </div>
+        <div id="chart-models" class="chart-host"></div>
+      </article>
+
+      <article class="card chart-card">
+        <div class="card-header">
+          <h2>Cache-Rate Breakdown</h2>
+          <span class="muted">Token Split &amp; Session Buckets</span>
+        </div>
+        <div id="chart-cache" class="chart-host"></div>
+      </article>
+    </section>
+
+    <!-- Budget Alerts & Configuration -->
+    <section class="budget-grid" aria-label="Budgets and Alerts">
+      <article class="card">
+        <div class="card-header">
+          <h2>Budget Alerts</h2>
+          <span id="alerts-count-badge" class="pill">0 active</span>
+        </div>
+        <div id="alerts-list" class="alerts-list">
+          <p class="muted">Evaluating budgets…</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <h2>Budget Configuration</h2>
+          <span id="budget-save-status" class="muted">Persisted in store</span>
+        </div>
+        <form id="budget-form" class="budget-form">
+          <div class="form-row">
+            <label>
+              Global Max Tokens
+              <input id="input-global-tokens" type="number" min="0" step="1000" placeholder="e.g. 1000000" />
+            </label>
+            <label>
+              Global Max Cost (USD)
+              <input id="input-global-cost" type="number" min="0" step="0.01" placeholder="e.g. 5.00" />
+            </label>
+          </div>
+          <label>
+            Per-Model Budgets (JSON: <code>{"model": {"maxTokens": ..., "maxCostUsd": ...}}</code>)
+            <textarea id="input-per-model" rows="3" spellcheck="false">{}</textarea>
+          </label>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Save Budgets</button>
+            <button type="button" id="btn-reset-budgets" class="btn btn-secondary">Reset Defaults</button>
+          </div>
+        </form>
+      </article>
+    </section>
+
+    <!-- Sessions Table -->
+    <section class="card sessions-section" aria-label="Indexed Sessions">
+      <div class="card-header wrap">
+        <div>
+          <h2>Sessions Explorer</h2>
+          <span id="sessions-count-label" class="muted">0 sessions</span>
+        </div>
+        <div class="toolbar">
+          <input id="filter-search" type="search" placeholder="Search id, prompt, model…" aria-label="Search sessions" />
+          <select id="filter-model" aria-label="Filter by model">
+            <option value="">All Models</option>
+          </select>
+          <input id="filter-min-tokens" type="number" min="0" step="1000" placeholder="Min tokens" aria-label="Minimum tokens" />
+          <select id="filter-sort" aria-label="Sort field">
+            <option value="started_at">Sort: Started At</option>
+            <option value="total_tokens">Sort: Total Tokens</option>
+            <option value="estimated_cost_usd">Sort: Est. Cost</option>
+            <option value="cache_hit_rate">Sort: Cache Rate</option>
+            <option value="turn_count">Sort: Turns</option>
+            <option value="id">Sort: Session ID</option>
+          </select>
+          <button id="filter-order" type="button" class="btn btn-secondary" data-order="desc">DESC</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="sessions-table">
+          <thead>
+            <tr>
+              <th data-sort="id">Session ID</th>
+              <th data-sort="model">Primary Model</th>
+              <th data-sort="started_at">Started (UTC)</th>
+              <th class="num" data-sort="turn_count">Turns</th>
+              <th class="num" data-sort="input_tokens">Input</th>
+              <th class="num" data-sort="cache_read_tokens">Cache Read</th>
+              <th class="num" data-sort="output_tokens">Output</th>
+              <th class="num" data-sort="total_tokens">Total Tokens</th>
+              <th class="num" data-sort="cache_hit_rate">Cache %</th>
+              <th class="num" data-sort="estimated_cost_usd">Cost (USD)</th>
+            </tr>
+          </thead>
+          <tbody id="sessions-tbody">
+            <tr><td colspan="10" class="muted center">Loading sessions…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Per-Turn Step Drill-Down Drawer -->
+  <aside id="session-drawer" class="drawer hidden" aria-label="Session Step Drill-Down">
+    <div class="drawer-backdrop" id="drawer-backdrop"></div>
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <div>
+          <h2 id="drawer-title">Session Detail</h2>
+          <p id="drawer-subtitle" class="muted"></p>
+        </div>
+        <button id="drawer-close" type="button" class="btn btn-secondary">Close</button>
+      </div>
+      <div id="drawer-body" class="drawer-body"></div>
+    </div>
+  </aside>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

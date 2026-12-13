@@ -131,3 +131,18 @@ Exact token cost of pure Schemata recovery turns (turns containing only `schemat
 <!-- slide -->
 ![Large Tier Architecture Diagram](C:/Users/conno/.gemini/antigravity/brain/b4632e52-d79b-48c6-92b6-f0c790801176/large-diagram.svg)
 ````
+
+---
+
+## 6. Post-Fix Validation (3 Affected Phase 1 Runs Re-Tested)
+
+We patched `schemata_ctl.mjs` and `SKILL.md` with file-only headless mode (`--doc`) and foreground daemon mode (`--foreground`) and re-ran only the 3 affected Phase 1 Schemata tests against the locked Control baselines.
+All 3 runs finished with **0 failed commands** and **100% test pass rates** (`10/10` Small, `20/20` Medium, `19/19` Large).
+
+| Tier | Pre-Fix P1 Turns -> Post-Fix | Pre-Fix P1 Raw -> Post-Fix (% Change) | Post-Fix Combined Raw vs Control | Post-Fix Combined Cost-Equiv vs Control | Post-Fix Break-Even (Cost-Equiv) |
+|---|---:|---:|---:|---:|---|
+| **Small** | 21 -> **12** (-9) | 633,569 -> **269,305** (**-57.49%**) | **-29.53%** | **-19.28%** | **Immediate Win (0 handoffs)** |
+| **Medium** | 23 -> **14** (-9) | 1,035,606 -> **533,601** (**-48.47%**) | **-15.32%** | **-12.33%** | **Immediate Win (0 handoffs)** |
+| **Large** | 23 -> **16** (-7) | 949,616 -> **768,722** (**-19.05%**) | +4.26% (was +12.89%) | +3.48%* | 3.46 handoffs* |
+
+*\*Large Post-Fix P1 cut turns by 7, cut output tokens by `-11.75%` vs Control, and finished `31s` faster, but had a lower mid-run KV cache hit rate (`79.4%` vs `86.4%` Control) that added ~`62k` uncached input tokens.*
