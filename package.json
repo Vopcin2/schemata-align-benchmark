@@ -1,0 +1,12 @@
+{
+  "name": "schemata-align-benchmark",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test benchmark/harness/benchmark_integrity.test.mjs && npm --prefix ag-telemetry-studio test"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}
