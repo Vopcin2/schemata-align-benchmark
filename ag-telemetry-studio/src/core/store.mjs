@@ -19,10 +19,12 @@ export class TelemetryStore {
     this.sessions = new Map();
     this.updatedAt = null;
     this.loaded = false;
+    this.hasSavedStore = false;
   }
 
   async load() {
     this.sessions.clear();
+    this.hasSavedStore = false;
     try {
       const raw = await fs.readFile(this.storePath, 'utf8');
       const parsed = JSON.parse(raw);
@@ -33,6 +35,7 @@ export class TelemetryStore {
           }
         }
         this.updatedAt = parsed.updatedAt || null;
+        this.hasSavedStore = true;
       }
     } catch (err) {
       if (!err || (err.code !== 'ENOENT' && !(err instanceof SyntaxError))) {
@@ -53,8 +56,9 @@ export class TelemetryStore {
       sessions: Array.from(this.sessions.values()),
     };
     const tmpPath = `${this.storePath}.${process.pid}.${Date.now()}.tmp`;
-    await fs.writeFile(tmpPath, JSON.stringify(payload, null, 2), 'utf8');
+    await fs.writeFile(tmpPath, JSON.stringify(payload), 'utf8');
     await fs.rename(tmpPath, this.storePath);
+    this.hasSavedStore = true;
   }
 
   /**
@@ -67,7 +71,7 @@ export class TelemetryStore {
 
     const discovered = await discoverTranscripts(this.rootDir);
     const seenIds = new Set();
-    let parsedCount = 0;
+    const toParse = [];
     let cachedCount = 0;
     let removedCount = 0;
 
@@ -82,12 +86,22 @@ export class TelemetryStore {
 
       if (isUnchanged) {
         cachedCount += 1;
-        continue;
+      } else {
+        toParse.push(item);
       }
+    }
 
-      const parsed = await parseTranscriptFile(item.transcriptPath, item.sessionId, item);
-      this.sessions.set(item.sessionId, parsed);
-      parsedCount += 1;
+    const PARSE_BATCH = 8;
+    let parsedCount = 0;
+    for (let i = 0; i < toParse.length; i += PARSE_BATCH) {
+      const batch = toParse.slice(i, i + PARSE_BATCH);
+      const parsedBatch = await Promise.all(
+        batch.map((item) => parseTranscriptFile(item.transcriptPath, item.sessionId, item))
+      );
+      for (let j = 0; j < batch.length; j += 1) {
+        this.sessions.set(batch[j].sessionId, parsedBatch[j]);
+        parsedCount += 1;
+      }
     }
 
     for (const existingId of Array.from(this.sessions.keys())) {
@@ -97,8 +111,12 @@ export class TelemetryStore {
       }
     }
 
-    this.updatedAt = new Date().toISOString();
-    await this.save();
+    if (parsedCount > 0 || removedCount > 0 || !this.hasSavedStore) {
+      this.updatedAt = new Date().toISOString();
+      await this.save();
+    } else if (!this.updatedAt) {
+      this.updatedAt = new Date().toISOString();
+    }
 
     return {
       indexed: this.sessions.size,

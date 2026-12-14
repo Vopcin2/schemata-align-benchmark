@@ -16,29 +16,39 @@ export async function discoverTranscripts(rootDir) {
     throw err;
   }
 
+  const dirEntries = entries.filter((entry) => entry.isDirectory());
   const found = [];
-  for (const entry of entries) {
-    if (!entry.isDirectory()) continue;
-    const sessionId = entry.name;
-    const candidates = [
-      path.join(rootDir, sessionId, '.system_generated', 'logs', 'transcript.jsonl'),
-      path.join(rootDir, sessionId, 'transcript.jsonl'),
-    ];
-    for (const candidate of candidates) {
-      try {
-        const stat = await fs.stat(candidate);
-        if (stat.isFile()) {
-          found.push({
-            sessionId,
-            transcriptPath: candidate,
-            mtimeMs: stat.mtimeMs,
-            fileSize: stat.size,
-          });
-          break;
+  const BATCH_SIZE = 24;
+
+  for (let i = 0; i < dirEntries.length; i += BATCH_SIZE) {
+    const batch = dirEntries.slice(i, i + BATCH_SIZE);
+    const batchResults = await Promise.all(
+      batch.map(async (entry) => {
+        const sessionId = entry.name;
+        const candidates = [
+          path.join(rootDir, sessionId, '.system_generated', 'logs', 'transcript.jsonl'),
+          path.join(rootDir, sessionId, 'transcript.jsonl'),
+        ];
+        for (const candidate of candidates) {
+          try {
+            const stat = await fs.stat(candidate);
+            if (stat.isFile()) {
+              return {
+                sessionId,
+                transcriptPath: candidate,
+                mtimeMs: stat.mtimeMs,
+                fileSize: stat.size,
+              };
+            }
+          } catch {
+            // candidate absent
+          }
         }
-      } catch {
-        // candidate absent
-      }
+        return null;
+      })
+    );
+    for (const item of batchResults) {
+      if (item) found.push(item);
     }
   }
 
