@@ -97,13 +97,17 @@ describe('Config defaults, JSONL parser, and incremental mtime store', () => {
 
     const rawSaved = JSON.parse(await fs.readFile(storePath, 'utf8'));
     assert.equal(rawSaved.sessions.length, 8);
+    const statBeforeWarm = await fs.stat(storePath);
 
     // Reload into a fresh TelemetryStore instance and sync again: all 8 should be cache hits
+    // and the unchanged index file on disk must not be rewritten unnecessarily
     const store2 = new TelemetryStore({ rootDir: FIXTURES_DIR, storePath });
     const second = await store2.sync();
     assert.equal(second.indexed, 8);
     assert.equal(second.parsed, 0);
     assert.equal(second.cached, 8);
     assert.equal(second.removed, 0);
+    const statAfterWarm = await fs.stat(storePath);
+    assert.equal(statAfterWarm.mtimeMs, statBeforeWarm.mtimeMs);
   });
 });
